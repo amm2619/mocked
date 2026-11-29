@@ -1,0 +1,4 @@
+jira_issues.csv
+exports/
+__pycache__/
+*.tmp
