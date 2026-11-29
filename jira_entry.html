@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira Entry</title>
+<style>
+:root {
+  --bg: #f5f6f8; --surface: #ffffff; --surface-2: #f0f2f5; --border: #dde1e8;
+  --text: #1a1e26; --muted: #5c6574; --accent: #2563eb; --accent-ink: #ffffff;
+  --accent-soft: #e8effd; --accent-text: #1d4ed8; --danger: #c0352a; --danger-soft: #fdecea;
+  --ok: #1f8a4c; --warn: #a15c00; --warn-soft: #fff5e1; --focus: rgba(37, 99, 235, .32);
+  --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .07);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1217; --surface: #171b22; --surface-2: #1f242d; --border: #2b323d;
+    --text: #e6e9ef; --muted: #9aa3b1; --accent: #5b8cff; --accent-ink: #0a0f1c;
+    --accent-soft: #1b2743; --accent-text: #a9c1ff; --danger: #ff7064; --danger-soft: #3b1e1c;
+    --ok: #4cc38a; --warn: #f0b35a; --warn-soft: #362a15; --focus: rgba(91, 140, 255, .38);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1217; --surface: #171b22; --surface-2: #1f242d; --border: #2b323d;
+  --text: #e6e9ef; --muted: #9aa3b1; --accent: #5b8cff; --accent-ink: #0a0f1c;
+  --accent-soft: #1b2743; --accent-text: #a9c1ff; --danger: #ff7064; --danger-soft: #3b1e1c;
+  --ok: #4cc38a; --warn: #f0b35a; --warn-soft: #362a15; --focus: rgba(91, 140, 255, .38);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+}
+[hidden] { display: none !important; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px 48px; }
+code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; }
+a { color: var(--accent-text); }
+
+/* header */
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px;
+  flex-wrap: wrap; padding: 22px 0 14px; }
+.brand { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.logo { flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--accent);
+  color: var(--accent-ink); display: grid; place-items: center; }
+h1 { font-size: 20px; margin: 0; line-height: 1.2; letter-spacing: -.01em; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+.top-actions { display: flex; gap: 8px; }
+
+.status { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; font-size: 13.5px;
+  color: var(--muted); padding: 9px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; margin-bottom: 16px; }
+.dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.dot.ok { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent); }
+.dot.warn { background: var(--warn); }
+.status strong { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.status .spacer { flex: 1; }
+
+.banner { border-radius: 10px; padding: 10px 14px; font-size: 13.5px; margin: -6px 0 16px;
+  background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent); }
+.banner.error { background: var(--danger-soft); border-color: color-mix(in srgb, var(--danger) 35%, transparent); margin: 0 0 8px; }
+.banner ul { margin: 6px 0; padding-left: 20px; }
+.banner p { margin: 6px 0 10px; }
+
+/* layout */
+.layout { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: start; }
+@media (max-width: 880px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+@media (max-width: 520px) { .card { padding: 16px; } }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+h2 { font-size: 16px; margin: 0; letter-spacing: -.005em; }
+.count { display: inline-block; min-width: 22px; text-align: center; font-size: 12px; font-weight: 600;
+  color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 0 7px; margin-left: 6px; vertical-align: 1px; }
+
+/* form */
+.field { margin-bottom: 16px; }
+.field .label { display: block; font-weight: 600; font-size: 13.5px; margin-bottom: 6px; }
+.req { color: var(--danger); margin-left: 3px; }
+.hint { font-weight: 400; color: var(--muted); font-size: 12.5px; margin-left: 6px; }
+input[type=text], input[type=date], select, textarea {
+  width: 100%; font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; min-height: 38px;
+}
+textarea { min-height: 112px; resize: vertical; line-height: 1.45; display: block; }
+input::placeholder, textarea::placeholder { color: color-mix(in srgb, var(--muted) 75%, transparent); }
+input:focus, select:focus, textarea:focus, .chips:focus-within {
+  outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus);
+}
+.invalid input[type=text], .invalid input[type=date], .invalid textarea, .invalid select, .invalid .chips { border-color: var(--danger); }
+.invalid .pill span { border-color: color-mix(in srgb, var(--danger) 55%, var(--border)); }
+.err { color: var(--danger); font-size: 12.5px; margin-top: 5px; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { position: relative; display: inline-flex; }
+.pill input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pill span { padding: 6px 13px; border: 1px solid var(--border); border-radius: 999px; font-size: 13.5px;
+  background: var(--surface); user-select: none; transition: background .12s, border-color .12s; }
+.pill:hover span { background: var(--surface-2); }
+.pill input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+.pill input:focus-visible + span { box-shadow: 0 0 0 3px var(--focus); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 6px; min-height: 38px; background: var(--surface); cursor: text; }
+.chips input[type=text] { border: 0; box-shadow: none; flex: 1; min-width: 140px; padding: 2px 4px; min-height: 26px; background: transparent; }
+.chips input[type=text]:focus { box-shadow: none; }
+.chip { display: inline-flex; align-items: center; gap: 2px; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 1px 2px 1px 8px; font-size: 13px; max-width: 100%; overflow-wrap: anywhere; }
+.chip button { border: 0; background: none; color: var(--muted); cursor: pointer; width: 20px; height: 20px;
+  border-radius: 4px; font-size: 15px; line-height: 1; display: grid; place-items: center; }
+.chip button:hover { background: var(--border); color: var(--text); }
+
+.form-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+.kbd-hint { color: var(--muted); font-size: 12.5px; margin-left: auto; }
+@media (max-width: 520px) { .kbd-hint { display: none; } }
+kbd { font: 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px solid var(--border);
+  border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: var(--surface-2); }
+
+/* buttons */
+.btn { font: inherit; font-weight: 600; font-size: 14px; border-radius: 8px; padding: 7px 14px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; white-space: nowrap; }
+.btn:hover { background: var(--surface-2); }
+.btn:focus-visible, .link:focus-visible, .icon-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--focus); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.btn.ghost:hover { background: var(--surface-2); color: var(--text); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.link { border: 0; background: none; color: var(--accent-text); font: inherit; font-weight: 600; cursor: pointer; padding: 0; border-radius: 4px; }
+.link:hover { text-decoration: underline; }
+.icon-btn { flex: none; border: 0; background: none; color: var(--muted); width: 32px; height: 32px; border-radius: 8px;
+  display: grid; place-items: center; cursor: pointer; }
+.icon-btn:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+.icon-btn.danger:hover:not(:disabled) { color: var(--danger); background: var(--danger-soft); }
+.icon-btn:disabled { opacity: .3; cursor: default; }
+.ico { display: inline-flex; }
+
+/* entries */
+.entries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.entry { display: flex; gap: 8px; align-items: flex-start; padding: 10px 8px 10px 12px; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--surface); }
+.entry.editing { border-color: var(--accent); background: var(--accent-soft); }
+.entry-main { flex: 1; min-width: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.num { font-variant-numeric: tabular-nums; font-weight: 600; margin-right: 2px; }
+.badge { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 0 8px;
+  font-size: 12px; color: var(--text); line-height: 18px; }
+.badge[data-level="1"] { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--border)); }
+.badge[data-level="2"] { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--border)); }
+.entry-title { font-weight: 600; overflow-wrap: anywhere; }
+.extra { font-size: 12.5px; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+.preview { font-size: 12.5px; color: var(--muted); margin-top: 2px; overflow: hidden; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.entry-actions { display: flex; gap: 2px; }
+.empty { color: var(--muted); text-align: center; padding: 28px 8px; margin: 0; font-size: 14px; }
+
+/* connect */
+.connect { max-width: 660px; margin: 8px auto 0; }
+.connect h2 { font-size: 18px; margin-bottom: 8px; }
+.connect p { margin: 0 0 12px; }
+.files { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.files li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.connect-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.tip { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+
+/* dialogs */
+dialog { border: 1px solid var(--border); border-radius: 14px; padding: 0; background: var(--surface); color: var(--text);
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); box-shadow: 0 24px 60px rgba(0, 0, 0, .28); }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: rgba(10, 14, 20, .5); }
+.dlg-head { padding: 18px 20px 6px; }
+.dlg-head p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+.dlg-body { padding: 10px 20px; overflow: auto; flex: 1; }
+.dlg-foot { padding: 14px 20px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;
+  border-top: 1px solid var(--border); }
+.dlg-foot .left { margin-right: auto; }
+
+.frows { display: flex; flex-direction: column; gap: 8px; }
+.frow { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--surface); }
+.frow-main { display: grid; grid-template-columns: minmax(0, 1fr) 150px auto auto; gap: 8px; align-items: center; }
+.frow-sub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.frow-sub.single { grid-template-columns: minmax(0, 1fr); }
+.frow-btns { display: flex; }
+.mini { display: grid; gap: 3px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.mini input[type=text] { font-size: 14.5px; font-weight: 400; }
+.chips input::-webkit-calendar-picker-indicator { display: none !important; }
+@media (max-width: 600px) {
+  .frow-main { grid-template-columns: minmax(0, 1fr) auto; }
+  .frow-main select { grid-column: 1; }
+  .frow-main .check { grid-column: 2; grid-row: 2; }
+  .frow-btns { grid-column: 2; grid-row: 1; }
+  .frow-sub { grid-template-columns: minmax(0, 1fr); }
+}
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; white-space: nowrap; }
+.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.add-row { margin-top: 12px; }
+.add-row select { width: auto; max-width: 100%; }
+.steps { margin: 8px 0 16px; padding-left: 22px; display: grid; gap: 6px; }
+.export-where { overflow-wrap: anywhere; }
+
+/* toast */
+.toast { position: fixed; left: 50%; bottom: 20px; z-index: 10; transform: translate(-50%, 16px); opacity: 0;
+  pointer-events: none; background: var(--text); color: var(--bg); padding: 10px 12px 10px 16px; border-radius: 10px;
+  font-size: 14px; display: flex; gap: 14px; align-items: center; transition: opacity .18s, transform .18s;
+  max-width: calc(100vw - 32px); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast.error { background: var(--danger); color: #fff; }
+.toast button { flex: none; font: inherit; font-weight: 700; color: inherit; background: none; border: 1px solid currentColor;
+  border-radius: 6px; padding: 2px 10px; cursor: pointer; opacity: .9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4Z"/><path d="M14 6v2M14 11v2M14 16v2"/></svg>
+      </div>
+      <div>
+        <h1>Jira Entry</h1>
+        <p class="sub">Log issues on your computer, then bring them into Jira with its CSV importer</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="btn-fields" disabled>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        Fields
+      </button>
+      <button class="btn primary" id="btn-export" disabled>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Export CSV
+      </button>
+    </div>
+  </header>
+
+  <div class="status" id="status"><span class="dot"></span><span>Starting…</span></div>
+  <div class="banner" id="browser-banner" hidden></div>
+
+  <main>
+    <section class="card connect" id="connect-view" hidden>
+      <h2>Where should your entries be saved?</h2>
+      <p>Choose a folder on your computer. This page keeps two files in it and updates them every time you save:</p>
+      <ul class="files">
+        <li><code>jira_issues.csv</code> <span>your entries, ready for Jira's CSV importer</span></li>
+        <li><code>jira_fields.json</code> <span>the fields you've chosen</span></li>
+      </ul>
+      <div class="connect-actions">
+        <button class="btn primary" id="btn-reconnect" hidden></button>
+        <button class="btn primary" id="btn-pick">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          <span>Choose folder</span>
+        </button>
+        <button class="btn ghost" id="btn-connect-cancel" hidden>Cancel</button>
+      </div>
+      <p class="tip">
+        Give it a folder of its own, such as <em>Documents/Jira entries</em>. Browsers won't let a page use
+        Documents or Downloads itself. If you also use <code>jira_entry.py</code>, pick the folder it's in and both
+        will share the same files.<br><br>
+        Prefer not to use a folder? <button class="link" id="btn-use-browser">Keep entries in this browser</button>
+        instead, and download the CSV when you export.
+      </p>
+    </section>
+
+    <div class="layout" id="app-view" hidden>
+      <section class="card" id="form-card">
+        <div class="card-head">
+          <h2 id="form-title">New entry</h2>
+          <button class="link" id="btn-cancel-edit" type="button" hidden>Cancel edit</button>
+        </div>
+        <div id="fields-problem" hidden></div>
+        <form id="entry-form" novalidate autocomplete="off">
+          <div id="form-fields"></div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="btn-save">Save entry</button>
+            <button type="button" class="btn ghost" id="btn-clear">Clear</button>
+            <span class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves · <kbd>Enter</kbd> next field</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="list-card">
+        <div class="card-head"><h2>Entries<span class="count" id="count">0</span></h2></div>
+        <ol class="entries" id="entries"></ol>
+        <p class="empty" id="empty">No entries yet. Fill in the form to add your first one.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="fields-dialog" aria-labelledby="fields-dialog-title">
+  <div class="dlg-head">
+    <h2 id="fields-dialog-title">Fields</h2>
+    <p>Choose what each entry asks for, in this order. Use the column names you'll map in Jira's importer.</p>
+  </div>
+  <div class="dlg-body">
+    <div class="banner error" id="fields-errors" hidden></div>
+    <div class="frows" id="frows"></div>
+    <div class="add-row">
+      <select id="add-field" aria-label="Add a field"></select>
+    </div>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn ghost left" id="fields-reset" type="button">Reset to defaults</button>
+    <button class="btn" id="fields-cancel" type="button">Cancel</button>
+    <button class="btn primary" id="fields-save" type="button">Save fields</button>
+  </div>
+</dialog>
+
+<dialog id="export-dialog" aria-labelledby="export-dialog-title">
+  <div class="dlg-head">
+    <h2 id="export-dialog-title">Export ready</h2>
+    <p class="export-where" id="export-summary"></p>
+  </div>
+  <div class="dlg-body">
+    <strong>Import it into Jira</strong>
+    <ol class="steps">
+      <li>Open Jira's CSV importer and choose the exported file
+        (<a href="https://support.atlassian.com/jira-software-cloud/docs/create-issues-using-the-csv-importer/" target="_blank" rel="noopener">Atlassian's guide</a>).</li>
+      <li>Map each column to its Jira field. Repeated columns, such as Labels, all map to the same field.</li>
+      <li id="export-date-step">Set the importer's date format to <code>yyyy-MM-dd</code>.</li>
+      <li>Values such as Issue Type and Priority must match ones that exist in your Jira project.</li>
+    </ol>
+    <label class="check"><input type="checkbox" id="export-clear">
+      <span>Empty <span id="export-clear-name">jira_issues.csv</span> to start a fresh batch (the export keeps a copy)</span></label>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn left" id="export-download" type="button">Download a copy</button>
+    <button class="btn primary" id="export-done" type="button">Done</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="text-align:center">This page needs JavaScript turned on.</p></noscript>
+
+<script>
+"use strict";
+
+const CSV_FILE = "jira_issues.csv";
+const FIELDS_FILE = "jira_fields.json";
+const LS_PREFIX = "jiraEntry.";
+const FS_SUPPORTED = typeof window.showDirectoryPicker === "function";
+
+const TYPES = {
+  text: "One line",
+  multiline: "Several lines",
+  choice: "Pick one",
+  multi: "Several values",
+  date: "Date",
+  number: "Number",
+};
+
+// Same defaults and catalog as jira_entry.py.
+const DEFAULT_FIELDS = [
+  { name: "Summary", type: "text", required: true },
+  { name: "Issue Type", type: "choice", required: true, choices: ["Story", "Task", "Bug", "Epic"], default: "Task" },
+  { name: "Description", type: "multiline" },
+  { name: "Priority", type: "choice", choices: ["Highest", "High", "Medium", "Low", "Lowest"], default: "Medium" },
+  { name: "Labels", type: "multi", hint: "no spaces inside a label" },
+];
+const CATALOG = [
+  { name: "Assignee", type: "text", hint: "Jira user name or email" },
+  { name: "Reporter", type: "text", hint: "Jira user name or email" },
+  { name: "Component", type: "multi" },
+  { name: "Fix Version", type: "multi" },
+  { name: "Affects Version", type: "multi" },
+  { name: "Due Date", type: "date" },
+  { name: "Story Points", type: "number" },
+  { name: "Sprint", type: "text" },
+  { name: "Environment", type: "multiline" },
+  { name: "Status", type: "choice", choices: ["To Do", "In Progress", "Done"] },
+];
+const PRIORITY_LEVEL = { highest: 1, blocker: 1, critical: 1, high: 1, medium: 2, major: 2 };
+
+/* ------------------------------------------------------------------ helpers */
+
+const $ = (sel) => document.querySelector(sel);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const fmt = (v) => (Array.isArray(v) ? v.join(", ") : v == null ? "" : String(v));
+const isEmpty = (v) => (Array.isArray(v) ? v.length === 0 : !v);
+const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "html") n.innerHTML = v;
+    else if (k === "value") n.value = v;
+    else if (k === "checked") n.checked = !!v;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) n.append(kid.nodeType ? kid : String(kid));
+  return n;
+}
+
+const ICONS = {
+  edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/>',
+  up: '<path d="m18 15-6-6-6 6"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+};
+function icon(name) {
+  return el("span", { class: "ico", html: `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>` });
+}
+function iconBtn(name, label, onclick, opts = {}) {
+  return el("button", { type: "button", class: "icon-btn" + (opts.danger ? " danger" : ""), title: label,
+    "aria-label": label, disabled: !!opts.disabled, onclick }, icon(name));
+}
+
+const ls = {
+  get(k) { try { return localStorage.getItem(LS_PREFIX + k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(LS_PREFIX + k, v); return true; } catch { return false; } },
+  del(k) { try { localStorage.removeItem(LS_PREFIX + k); } catch { /* ignore */ } },
+};
+
+// IndexedDB keeps the folder handle so the page remembers your folder next time.
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open("jira-entry", 1);
+    req.onupgradeneeded = () => req.result.createObjectStore("kv");
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idb(mode, key, value) {
+  try {
+    const db = await idbOpen();
+    return await new Promise((resolve, reject) => {
+      const store = db.transaction("kv", mode).objectStore("kv");
+      const req = mode === "readonly" ? store.get(key) : store.put(value, key);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  } catch { return undefined; }
+}
+
+function download(name, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  const a = el("a", { href: url, download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+function stamp() {
+  const d = new Date(), p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+}
+
+/* ---------------------------------------------------------------------- CSV */
+
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  const rows = [];
+  let row = [], cell = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false;
+      } else cell += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else cell += c;
+  }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function toCSV(rows) {
+  const q = (c) => (/[",\r\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c);
+  return rows.map((r) => r.map(q).join(",")).join("\r\n") + "\r\n";
+}
+
+// Multi-value fields are stored the way Jira wants them: the same header repeated once per value.
+function loadEntries(text, fields) {
+  if (!text) return [];
+  const rows = parseCSV(text);
+  if (!rows.length) return [];
+  const header = rows[0].map((h) => h.trim());
+  const multi = new Set(fields.filter((f) => f.type === "multi").map((f) => f.name));
+  header.forEach((h, i) => { if (header.indexOf(h) !== i) multi.add(h); });
+  const out = [];
+  for (const row of rows.slice(1)) {
+    if (!row.some((c) => c.trim())) continue;
+    const cells = new Map();
+    header.forEach((h, i) => {
+      if (i >= row.length) return;
+      if (!cells.has(h)) cells.set(h, []);
+      cells.get(h).push(row[i]);
+    });
+    const entry = Object.create(null);
+    for (const [h, vals] of cells) {
+      entry[h] = multi.has(h) ? vals.map((v) => v.trim()).filter(Boolean) : (vals.find((v) => v.trim()) ?? "");
+    }
+    out.push(entry);
+  }
+  return out;
+}
+
+function entriesToCSV(entries, columns, fields) {
+  const multi = new Set(fields.filter((f) => f.type === "multi").map((f) => f.name));
+  for (const c of columns) if (entries.some((e) => Array.isArray(e[c]))) multi.add(c);
+  const asList = (v) => (Array.isArray(v) ? v : v ? [String(v)] : []);
+  const width = {};
+  for (const c of columns) width[c] = multi.has(c) ? Math.max(1, ...entries.map((e) => asList(e[c]).length)) : 1;
+  const rows = [columns.flatMap((c) => Array(width[c]).fill(c))];
+  for (const e of entries) {
+    const row = [];
+    for (const c of columns) {
+      if (multi.has(c)) {
+        const v = asList(e[c]);
+        row.push(...v, ...Array(width[c] - v.length).fill(""));
+      } else row.push(e[c] == null ? "" : String(e[c]));
+    }
+    rows.push(row);
+  }
+  return toCSV(rows);
+}
+
+// The working file keeps columns of fields you've removed, so no data is lost.
+function storeColumns(entries, fields) {
+  const cols = fields.map((f) => f.name);
+  for (const e of entries) for (const k of Object.keys(e)) if (!cols.includes(k)) cols.push(k);
+  return cols;
+}
+
+/* ------------------------------------------------------------------- fields */
+
+function checkFields(list) {
+  if (!Array.isArray(list)) return { fields: [], problems: ["it must contain a list of fields"] };
+  const problems = [], seen = new Set(), fields = [];
+  list.forEach((fd, i) => {
+    if (!fd || typeof fd !== "object" || Array.isArray(fd)) { problems.push(`item ${i + 1} is not an object`); return; }
+    const f = Object.assign({}, fd, { name: String(fd.name ?? "").trim(), type: fd.type || "text" });
+    if (Array.isArray(f.choices)) f.choices = f.choices.map(String);
+    if (!f.name) problems.push(`field ${i + 1} has no name`);
+    else if (seen.has(f.name)) problems.push(`"${f.name}" is listed twice`);
+    seen.add(f.name);
+    if (!hasOwn(TYPES, f.type)) problems.push(`"${f.name}" has unknown type "${f.type}" (use one of: ${Object.keys(TYPES).join(", ")})`);
+    if (f.type === "choice" && !(Array.isArray(f.choices) && f.choices.length)) problems.push(`"${f.name}" is a choice field but has no "choices" list`);
+    fields.push(f);
+  });
+  if (!seen.has("Summary")) problems.push('Jira requires a "Summary" field');
+  return { fields, problems };
+}
+
+const fieldsJSON = (fields) => JSON.stringify(fields, null, 2) + "\n";
+
+// Check and normalise one value. Returns [value, error message or null].
+function convert(fd, raw) {
+  if (fd.type === "multi") {
+    const text = Array.isArray(raw) ? raw.join(",") : String(raw ?? "");
+    const out = [];
+    for (let part of text.split(",")) { part = part.trim(); if (part && !out.includes(part)) out.push(part); }
+    return [out, null];
+  }
+  if (fd.type === "multiline") return [String(raw ?? "").replace(/^(\s*\n)+/, "").replace(/\s+$/, ""), null];
+  const s = String(raw ?? "").trim();
+  if (!s) return ["", null];
+  if (fd.type === "choice") {
+    const choices = fd.choices || [];
+    const hit = choices.find((c) => c === s) ?? choices.find((c) => c.toLowerCase() === s.toLowerCase());
+    if (hit != null) return [hit, null];
+    if (/^\d+$/.test(s) && +s >= 1 && +s <= choices.length) return [choices[+s - 1], null];
+    return [null, `Pick one of: ${choices.join(", ")}`];
+  }
+  if (fd.type === "date") {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    const d = m && new Date(+m[1], +m[2] - 1, +m[3]);
+    if (!m || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return [null, "Use the format YYYY-MM-DD, for example 2026-12-31"];
+    return [s, null];
+  }
+  if (fd.type === "number") {
+    if (!/^-?\d+(\.\d+)?$/.test(s)) return [null, "Enter a number, for example 3 or 0.5"];
+    return [s, null];
+  }
+  return [s, null];
+}
+
+/* ------------------------------------------------------------------ storage */
+
+class FolderStore {
+  constructor(dir) { this.dir = dir; this.kind = "folder"; }
+  get where() { return `${this.dir.name}/${CSV_FILE}`; }
+  async read(name) {
+    try {
+      const fh = await this.dir.getFileHandle(name);
+      return await (await fh.getFile()).text();
+    } catch (e) {
+      if (e.name === "NotFoundError") return null;
+      throw e;
+    }
+  }
+  async write(name, text, dir = this.dir) {
+    const fh = await dir.getFileHandle(name, { create: true });
+    const w = await fh.createWritable();
+    try { await w.write(text); await w.close(); }
+    catch (e) { try { await w.abort(); } catch { /* ignore */ } throw e; }
+  }
+  async exportFile(name, text) {
+    await this.write(name, text, await this.dir.getDirectoryHandle("exports", { create: true }));
+    return `${this.dir.name}/exports/${name}`;
+  }
+}
+
+class BrowserStore {
+  constructor() { this.kind = "browser"; }
+  get where() { return "this browser"; }
+  async read(name) { return ls.get("file:" + name); }
+  async write(name, text) {
+    if (!ls.set("file:" + name, text)) throw new Error("this browser wouldn't let the page store the data");
+  }
+  async exportFile(name, text) { download(name, text); return `your Downloads folder as ${name}`; }
+}
+
+async function hasPermission(handle, ask) {
+  if (typeof handle.queryPermission !== "function") return true;
+  const opts = { mode: "readwrite" };
+  if ((await handle.queryPermission(opts)) === "granted") return true;
+  return ask ? (await handle.requestPermission(opts)) === "granted" : false;
+}
+
+/* --------------------------------------------------------------------- state */
+
+let store = null;        // FolderStore | BrowserStore
+let fields = null;       // current field list
+let entries = [];        // entries as last read from the file
+let editing = -1;        // index of the entry being edited, or -1
+let controls = new Map();
+let busy = false;
+let lastExport = null;
+
+/* ------------------------------------------------------------------- toasts */
+
+let toastTimer = 0;
+function toast(msg, kind = "", action = null) {
+  const t = $("#toast");
+  t.replaceChildren(el("span", null, msg));
+  if (action) t.append(el("button", { type: "button", onclick: () => { hideToast(); action.run(); } }, action.label));
+  t.className = "toast show " + kind;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, action ? 7000 : kind === "error" ? 9000 : 3200);
+}
+function hideToast() { $("#toast").classList.remove("show"); }
+
+function storeError(e, doing) {
+  console.error(e);
+  if (e && (e.name === "NotAllowedError" || e.name === "SecurityError")) {
+    toast("The page lost permission to the folder. Reconnect to keep saving.", "error");
+    showConnect();
+    return;
+  }
+  const file = store && store.kind === "folder" ? CSV_FILE : "the entries";
+  toast(`Couldn't ${doing} ${file}. If it's open in Excel or another program, close it and try again. (${e && e.message ? e.message : e})`, "error");
+}
+
+/* ----------------------------------------------------------- connect / load */
+
+function renderStatus() {
+  const s = $("#status");
+  const banner = $("#browser-banner");
+  banner.hidden = true;
+  if (!store) {
+    s.replaceChildren(el("span", { class: "dot" }), el("span", null, "Not connected to a folder yet"));
+    return;
+  }
+  const change = FS_SUPPORTED ? [el("button", { class: "link", type: "button", onclick: () => showConnect() }, "Change")] : [];
+  if (store.kind === "folder") {
+    s.replaceChildren(el("span", { class: "dot ok" }), el("span", null, "Saving to ", el("strong", null, store.where)), el("span", { class: "spacer" }), ...change);
+  } else {
+    s.replaceChildren(el("span", { class: "dot warn" }), el("span", null, "Saving in ", el("strong", null, "this browser only")), el("span", { class: "spacer" }), ...change);
+    banner.hidden = false;
+    banner.replaceChildren(FS_SUPPORTED
+      ? "Entries stay in this browser until you export them. Export CSV downloads the file. To have every entry written straight to a file instead, choose Change and pick a folder."
+      : "This browser can't write to files on your computer, so entries stay in the browser until you export them. Export CSV downloads the file. To have every entry written straight to a file instead, open this page in Chrome or Edge.");
+  }
+}
+
+function setHeaderEnabled() {
+  const ready = !!(store && fields);
+  $("#btn-fields").disabled = !ready;
+  $("#btn-export").disabled = !ready || entries.length === 0;
+}
+
+async function showConnect(saved) {
+  saved = saved || (await idb("readonly", "dir"));
+  $("#app-view").hidden = true;
+  $("#connect-view").hidden = false;
+  const reconnect = $("#btn-reconnect");
+  const pick = $("#btn-pick");
+  reconnect.hidden = !saved;
+  if (saved) reconnect.textContent = `Reconnect to “${saved.name}”`;
+  pick.className = saved ? "btn" : "btn primary";
+  pick.querySelector("span").textContent = saved ? "Choose a different folder" : "Choose folder";
+  $("#btn-connect-cancel").hidden = !store;
+  reconnect.onclick = async () => {
+    try {
+      if (await hasPermission(saved, true)) await connectFolder(saved);
+      else toast("The page needs permission to edit files in that folder.", "error");
+    } catch (e) { toast(`Couldn't reconnect (${e.message}). Choose the folder again.`, "error"); }
+  };
+}
+
+function showApp() {
+  $("#connect-view").hidden = true;
+  $("#app-view").hidden = false;
+  renderStatus();
+}
+
+async function pickFolder() {
+  let dir;
+  try {
+    dir = await window.showDirectoryPicker({ id: "jira-entry", mode: "readwrite" });
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    toast(`This page can't open a folder here (${e.message}). Open jira_entry.html straight from your computer in Chrome or Edge, or keep entries in this browser.`, "error");
+    return;
+  }
+  try {
+    if (!(await hasPermission(dir, true))) return toast("The page needs permission to edit files in that folder.", "error");
+    await connectFolder(dir);
+  } catch (e) { storeError(e, "open"); }
+}
+
+async function connectFolder(dir) {
+  store = new FolderStore(dir);
+  await idb("readwrite", "dir", dir);
+  ls.set("mode", "folder");
+  await loadAll();
+}
+
+async function useBrowser() {
+  store = new BrowserStore();
+  ls.set("mode", "browser");
+  await loadAll();
+}
+
+async function loadAll() {
+  try {
+    endEdit(false);
+    let problems = [];
+    const text = await store.read(FIELDS_FILE);
+    if (text == null) {
+      fields = clone(DEFAULT_FIELDS);
+      await store.write(FIELDS_FILE, fieldsJSON(fields));
+    } else {
+      let parsed;
+      try { parsed = JSON.parse(text.replace(/^﻿/, "")); }
+      catch (e) { problems = [`it isn't valid JSON (${e.message})`]; }
+      if (!problems.length) ({ fields, problems } = checkFields(parsed));
+    }
+    showApp();
+    if (problems.length) {
+      fields = null;
+      entries = [];
+      showFieldsProblem(problems);
+      renderList();
+      return;
+    }
+    $("#fields-problem").hidden = true;
+    $("#entry-form").hidden = false;
+    entries = loadEntries(await store.read(CSV_FILE), fields);
+    renderForm();
+    restoreDraft();
+    renderList();
+  } catch (e) {
+    storeError(e, "read");
+  }
+}
+
+function showFieldsProblem(problems) {
+  $("#entry-form").hidden = true;
+  const box = $("#fields-problem");
+  box.hidden = false;
+  box.replaceChildren(el("div", { class: "banner error" },
+    el("strong", null, `${FIELDS_FILE} has a problem`),
+    el("ul", null, problems.map((p) => el("li", null, p))),
+    el("p", null, "Fix the file and choose Try again, or go back to the default fields."),
+    el("div", { class: "form-actions" },
+      el("button", { class: "btn", type: "button", onclick: loadAll }, "Try again"),
+      el("button", { class: "btn", type: "button", onclick: async () => {
+        try { await store.write(FIELDS_FILE, fieldsJSON(DEFAULT_FIELDS)); await loadAll(); }
+        catch (e) { storeError(e, "write"); }
+      } }, "Use default fields"))));
+  setHeaderEnabled();
+}
+
+/* --------------------------------------------------------------------- form */
+
+function makeControl(fd, i) {
+  const id = "f" + i;
+  const err = el("div", { class: "err", id: id + "-err", hidden: true });
+  const hints = [];
+  if (fd.type === "multi") hints.push("press Enter or comma after each");
+  if (fd.hint) hints.push(fd.hint);
+  const label = el(fd.type === "choice" ? "div" : "label", { class: "label", id: id + "-l", for: fd.type === "choice" ? null : id },
+    fd.name, fd.required ? el("span", { class: "req", "aria-hidden": "true" }, "*") : null,
+    hints.length ? el("span", { class: "hint" }, hints.join(" · ")) : null);
+  const wrap = el("div", { class: "field" }, label);
+  const changed = () => { setError(c, null); saveDraft(); };
+  let c;
+
+  if (fd.type === "choice" && fd.choices.length <= 7) {
+    const group = el("div", { class: "pills", role: "radiogroup", "aria-labelledby": id + "-l", "aria-describedby": id + "-err" });
+    const inputs = fd.choices.map((choice, j) => {
+      const input = el("input", { type: "radio", name: id, value: choice, id: `${id}-${j}` });
+      const pill = el("label", { class: "pill" }, input, el("span", null, choice));
+      if (!fd.required) {
+        // Clicking the selected pill again clears an optional choice.
+        let wasChecked = false;
+        pill.addEventListener("pointerdown", () => { wasChecked = input.checked; });
+        input.addEventListener("click", () => { if (wasChecked) { input.checked = false; wasChecked = false; changed(); } });
+      }
+      group.append(pill);
+      return input;
+    });
+    group.addEventListener("change", changed);
+    wrap.append(group);
+    c = {
+      get: () => (inputs.find((x) => x.checked) || {}).value || "",
+      set: (v) => inputs.forEach((x) => { x.checked = x.value === v; }),
+      focus: () => (inputs.find((x) => x.checked) || inputs[0]).focus(),
+    };
+  } else if (fd.type === "choice") {
+    const select = el("select", { id, "aria-describedby": id + "-err", onchange: changed },
+      el("option", { value: "" }, fd.required ? "Choose…" : "None"),
+      fd.choices.map((choice) => el("option", { value: choice }, choice)));
+    wrap.append(select);
+    c = { get: () => select.value, set: (v) => { select.value = fd.choices.includes(v) ? v : ""; }, focus: () => select.focus() };
+  } else if (fd.type === "multi") {
+    let values = [];
+    const input = el("input", { type: "text", id, list: id + "-dl", "aria-describedby": id + "-err" });
+    const box = el("div", { class: "chips" }, input);
+    const draw = () => {
+      box.querySelectorAll(".chip").forEach((n) => n.remove());
+      values.forEach((v, k) => box.insertBefore(el("span", { class: "chip" }, v,
+        el("button", { type: "button", "aria-label": `Remove ${v}`, onclick: (ev) => {
+          ev.stopPropagation(); values.splice(k, 1); draw(); changed(); input.focus();
+        } }, "×")), input));
+      input.placeholder = values.length ? "" : "Type a value and press Enter";
+    };
+    const take = () => {
+      for (const v of convert(fd, input.value)[0]) if (!values.includes(v)) values.push(v);
+      input.value = ""; draw(); changed();
+    };
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.ctrlKey && !e.metaKey && input.value.trim()) { e.preventDefault(); e.stopPropagation(); take(); }
+      else if (e.key === "Backspace" && !input.value && values.length) { values.pop(); draw(); changed(); }
+    });
+    input.addEventListener("input", () => { if (input.value.includes(",")) take(); });
+    input.addEventListener("blur", () => { if (input.value.trim()) take(); });
+    box.addEventListener("click", (e) => { if (e.target === box) input.focus(); });
+    wrap.append(box, el("datalist", { id: id + "-dl" }));
+    draw();
+    c = {
+      get: () => (input.value.trim() ? values.concat(input.value) : values.slice()),
+      set: (v) => { values = convert(fd, v)[0]; input.value = ""; draw(); },
+      focus: () => input.focus(),
+    };
+  } else if (fd.type === "multiline") {
+    const ta = el("textarea", { id, rows: 5, "aria-describedby": id + "-err", oninput: changed });
+    wrap.append(ta);
+    c = { get: () => ta.value, set: (v) => { ta.value = fmt(v); }, focus: () => ta.focus() };
+  } else {
+    const attrs = { id, "aria-describedby": id + "-err", oninput: changed, onchange: changed };
+    if (fd.type === "date") attrs.type = "date";
+    else {
+      attrs.type = "text";
+      if (fd.type === "number") attrs.inputmode = "decimal";
+      if (fd.type === "text" && fd.name !== "Summary") attrs.list = id + "-dl";
+    }
+    const input = el("input", attrs);
+    wrap.append(input);
+    if (attrs.list) wrap.append(el("datalist", { id: id + "-dl" }));
+    c = { get: () => input.value, set: (v) => { input.value = fmt(v); }, focus: () => input.focus() };
+  }
+  wrap.append(err);
+  c.wrap = wrap;
+  c.err = err;
+  c.fd = fd;
+  return c;
+}
+
+function setError(c, msg) {
+  c.wrap.classList.toggle("invalid", !!msg);
+  c.err.hidden = !msg;
+  c.err.textContent = msg || "";
+}
+
+function renderForm() {
+  const box = $("#form-fields");
+  box.replaceChildren();
+  controls = new Map();
+  fields.forEach((fd, i) => {
+    const c = makeControl(fd, i);
+    controls.set(fd.name, c);
+    box.append(c.wrap);
+  });
+  setDefaults();
+}
+
+function setDefaults() {
+  for (const c of controls.values()) {
+    c.set(c.fd.default ?? (c.fd.type === "multi" ? [] : ""));
+    setError(c, null);
+  }
+}
+
+function setForm(values) {
+  for (const c of controls.values()) {
+    if (values[c.fd.name] !== undefined) c.set(values[c.fd.name]);
+    setError(c, null);
+  }
+}
+
+function readForm() {
+  const entry = Object.create(null);
+  let firstBad = null;
+  for (const c of controls.values()) {
+    const fd = c.fd;
+    let [value, error] = convert(fd, c.get());
+    if (!error && fd.required && isEmpty(value)) error = `${fd.name} is required`;
+    setError(c, error);
+    if (error && !firstBad) firstBad = c;
+    entry[fd.name] = error ? "" : value;
+  }
+  if (firstBad) { firstBad.focus(); return null; }
+  return entry;
+}
+
+function saveDraft() {
+  if (editing >= 0 || !fields) return;
+  const draft = {};
+  for (const c of controls.values()) draft[c.fd.name] = c.get();
+  ls.set("draft", JSON.stringify(draft));
+}
+function restoreDraft() {
+  try {
+    const draft = JSON.parse(ls.get("draft") || "null");
+    if (draft && typeof draft === "object") setForm(draft);
+  } catch { /* ignore a broken draft */ }
+}
+const clearDraft = () => ls.del("draft");
+
+function focusNext(target) {
+  const list = [...controls.values()];
+  const i = list.findIndex((c) => c.wrap.contains(target));
+  if (i >= 0 && i < list.length - 1) list[i + 1].focus();
+  else $("#btn-save").focus();
+}
+
+async function onSubmit(e) {
+  e.preventDefault();
+  if (busy || !fields) return;
+  const entry = readForm();
+  if (!entry) return;
+  busy = true;
+  $("#btn-save").disabled = true;
+  try {
+    const wasEditing = editing;
+    const n = await commit((list) => {
+      if (wasEditing >= 0 && wasEditing < list.length) {
+        list[wasEditing] = Object.assign(Object.create(null), list[wasEditing], entry); // keep removed fields' data
+        return wasEditing + 1;
+      }
+      list.push(entry);
+      return list.length;
+    });
+    toast(wasEditing >= 0 ? `Updated entry #${n}` : `Saved entry #${n} to ${store.kind === "folder" ? CSV_FILE : "this browser"}`);
+    endEdit(false);
+    clearDraft();
+    setDefaults();
+    [...controls.values()][0].focus();
+  } catch (err) {
+    storeError(err, "save to");
+  } finally {
+    busy = false;
+    $("#btn-save").disabled = false;
+  }
+}
+
+// Re-read the file, change it, write it back. Keeps edits made elsewhere (e.g. by jira_entry.py).
+async function commit(mutate) {
+  const list = loadEntries(await store.read(CSV_FILE), fields);
+  const result = mutate(list);
+  await store.write(CSV_FILE, entriesToCSV(list, storeColumns(list, fields), fields));
+  entries = list;
+  renderList();
+  return result;
+}
+
+function startEdit(i) {
+  editing = i;
+  setDefaults();
+  setForm(entries[i]);
+  $("#form-title").textContent = `Editing entry #${i + 1}`;
+  $("#btn-save").textContent = "Update entry";
+  $("#btn-cancel-edit").hidden = false;
+  renderList();
+  $("#form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+  [...controls.values()][0].focus({ preventScroll: true });
+}
+
+function endEdit(restore) {
+  const was = editing;
+  editing = -1;
+  $("#form-title").textContent = "New entry";
+  $("#btn-save").textContent = "Save entry";
+  $("#btn-cancel-edit").hidden = true;
+  if (restore && was >= 0) { setDefaults(); restoreDraft(); }
+  if (was >= 0 && fields) renderList();
+}
+
+async function removeEntry(i) {
+  try {
+    let removed;
+    await commit((list) => { removed = list.splice(i, 1)[0]; });
+    if (!removed) return;
+    if (editing === i) endEdit(true);
+    else if (editing > i) { editing--; $("#form-title").textContent = `Editing entry #${editing + 1}`; renderList(); }
+    toast(`Deleted entry #${i + 1}`, "", { label: "Undo", run: async () => {
+      try { await commit((list) => { list.splice(Math.min(i, list.length), 0, removed); }); toast("Entry restored"); }
+      catch (e) { storeError(e, "save to"); }
+    } });
+  } catch (e) {
+    storeError(e, "save to");
+  }
+}
+
+/* --------------------------------------------------------------------- list */
+
+function renderList() {
+  const ol = $("#entries");
+  ol.replaceChildren();
+  $("#count").textContent = entries.length;
+  $("#empty").hidden = entries.length > 0;
+  setHeaderEnabled();
+  if (!fields) return;
+  const choiceFields = fields.filter((f) => f.type === "choice");
+  const otherFields = fields.filter((f) => f.name !== "Summary" && f.type !== "choice" && f.type !== "multiline");
+  const longField = fields.find((f) => f.type === "multiline");
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i];
+    const badges = choiceFields.filter((f) => e[f.name]).map((f) =>
+      el("span", { class: "badge", title: f.name, "data-level": f.name === "Priority" ? PRIORITY_LEVEL[String(e[f.name]).toLowerCase()] : null }, e[f.name]));
+    const extra = otherFields.filter((f) => !isEmpty(e[f.name])).map((f) => `${f.name}: ${fmt(e[f.name])}`).join("  ·  ");
+    const long = longField && e[longField.name];
+    ol.append(el("li", { class: "entry" + (i === editing ? " editing" : "") },
+      el("div", { class: "entry-main" },
+        el("div", { class: "meta" }, el("span", { class: "num" }, `#${i + 1}`), badges),
+        el("div", { class: "entry-title" }, e.Summary || "(no summary)"),
+        extra ? el("div", { class: "extra" }, extra) : null,
+        long ? el("div", { class: "preview" }, long.replace(/\s+/g, " ")) : null),
+      el("div", { class: "entry-actions" },
+        iconBtn("edit", `Edit entry #${i + 1}`, () => startEdit(i)),
+        iconBtn("trash", `Delete entry #${i + 1}`, () => removeEntry(i), { danger: true }))));
+  }
+  updateSuggestions();
+}
+
+// Offer values you've used before (assignees, labels, ...) as suggestions.
+function updateSuggestions() {
+  for (const c of controls.values()) {
+    const dl = c.wrap.querySelector("datalist");
+    if (!dl) continue;
+    const seen = new Set();
+    for (let i = entries.length - 1; i >= 0 && seen.size < 100; i--) {
+      const v = entries[i][c.fd.name];
+      for (const x of Array.isArray(v) ? v : v ? [v] : []) seen.add(x);
+    }
+    dl.replaceChildren(...[...seen].map((v) => el("option", { value: v })));
+  }
+}
+
+/* ------------------------------------------------------------------- export */
+
+async function doExport() {
+  try {
+    const list = loadEntries(await store.read(CSV_FILE), fields);
+    entries = list;
+    renderList();
+    if (!list.length) return toast("Nothing to export yet. Add some entries first.");
+    const name = `jira_import_${stamp()}.csv`;
+    const text = entriesToCSV(list, fields.map((f) => f.name), fields);
+    const where = await store.exportFile(name, text);
+    lastExport = { name, text };
+    $("#export-summary").textContent = `${list.length} entr${list.length === 1 ? "y" : "ies"} saved to ${where}.`;
+    $("#export-date-step").hidden = !fields.some((f) => f.type === "date");
+    $("#export-download").hidden = store.kind !== "folder";
+    $("#export-clear").checked = false;
+    $("#export-clear-name").textContent = store.kind === "folder" ? CSV_FILE : "the entry list";
+    $("#export-dialog").showModal();
+  } catch (e) {
+    storeError(e, "export");
+  }
+}
+
+async function finishExport() {
+  $("#export-dialog").close();
+  if (!$("#export-clear").checked) return;
+  try {
+    endEdit(false);
+    await commit((list) => { list.length = 0; });
+    toast("Fresh batch started. The export has your previous entries.");
+  } catch (e) {
+    storeError(e, "empty");
+  }
+}
+
+/* ------------------------------------------------------------ fields dialog */
+
+let fdraft = [];
+
+const toDraft = (f) => ({
+  name: f.name, type: f.type, required: !!f.required, hint: f.hint || "",
+  choicesText: (f.choices || []).join(", "), defaultText: fmt(f.default ?? ""),
+  locked: f.name === "Summary",
+});
+
+function openFields() {
+  fdraft = fields.map(toDraft);
+  $("#fields-errors").hidden = true;
+  renderFieldRows();
+  $("#fields-dialog").showModal();
+}
+
+function renderFieldRows(focusLast) {
+  const box = $("#frows");
+  box.replaceChildren();
+  fdraft.forEach((f, i) => {
+    const move = (d) => { const [x] = fdraft.splice(i, 1); fdraft.splice(i + d, 0, x); renderFieldRows(); };
+    const typeSelect = el("select", { "aria-label": `Type of ${f.name || "field"}`, onchange: (e) => { f.type = e.target.value; renderFieldRows(); } },
+      Object.entries(TYPES).map(([k, label]) => el("option", { value: k, selected: k === f.type }, label)));
+    typeSelect.value = f.type;
+    const sub = [];
+    if (f.type === "choice") sub.push(el("label", { class: "mini" }, el("span", null, "Allowed values"),
+      el("input", { type: "text", value: f.choicesText, placeholder: "Comma-separated, e.g. Web, Mobile",
+        oninput: (e) => { f.choicesText = e.target.value; } })));
+    sub.push(el("label", { class: "mini" }, el("span", null, "Default"),
+      el("input", { type: "text", value: f.defaultText,
+        placeholder: f.type === "multi" ? "Optional, comma-separated" : f.type === "date" ? "Optional, YYYY-MM-DD" : "Optional",
+        oninput: (e) => { f.defaultText = e.target.value; } })));
+    box.append(el("div", { class: "frow" },
+      el("div", { class: "frow-main" },
+        el("input", { type: "text", value: f.name, placeholder: "Field name, e.g. Team", "aria-label": "Field name",
+          disabled: f.locked, title: f.locked ? "Jira needs Summary, so it can't be renamed or removed" : null,
+          oninput: (e) => { f.name = e.target.value; } }),
+        typeSelect,
+        el("label", { class: "check" }, el("input", { type: "checkbox", checked: f.required,
+          disabled: f.locked, onchange: (e) => { f.required = e.target.checked; } }), "Required"),
+        el("div", { class: "frow-btns" },
+          iconBtn("up", "Move up", () => move(-1), { disabled: i === 0 }),
+          iconBtn("down", "Move down", () => move(1), { disabled: i === fdraft.length - 1 }),
+          iconBtn("x", "Remove field", () => { fdraft.splice(i, 1); renderFieldRows(); }, { danger: true, disabled: f.locked }))),
+      el("div", { class: "frow-sub" + (sub.length === 1 ? " single" : "") }, sub)));
+  });
+  if (focusLast) box.lastElementChild.querySelector("input").focus();
+
+  const names = new Set(fdraft.map((f) => f.name.trim()));
+  const available = CATALOG.filter((c) => !names.has(c.name));
+  $("#add-field").replaceChildren(
+    el("option", { value: "" }, "+ Add a field…"),
+    available.length ? el("optgroup", { label: "Common Jira fields" }, available.map((c) => el("option", { value: c.name }, `${c.name}  (${TYPES[c.type].toLowerCase()})`))) : null,
+    el("option", { value: "__custom" }, "Custom field…"));
+}
+
+function addField(value) {
+  if (!value) return;
+  fdraft.push(toDraft(value === "__custom" ? { name: "", type: "text" } : CATALOG.find((x) => x.name === value)));
+  renderFieldRows(value === "__custom");
+  $("#frows").lastElementChild.scrollIntoView({ block: "nearest" });
+}
+
+async function saveFieldsDialog() {
+  const out = [], problems = [];
+  fdraft.forEach((f, i) => {
+    const o = { name: f.name.trim(), type: f.type };
+    const label = o.name || `Field ${i + 1}`;
+    if (f.required) o.required = true;
+    if (f.type === "choice") o.choices = convert({ type: "multi" }, f.choicesText)[0];
+    if (f.defaultText.trim()) {
+      const [v, err] = convert(o, f.defaultText);
+      if (err) problems.push(`${label}: the default value doesn't fit. ${err}`);
+      else if (!isEmpty(v)) o.default = v;
+    }
+    if (f.hint) o.hint = f.hint;
+    out.push(o);
+  });
+  const checked = checkFields(out);
+  problems.unshift(...checked.problems);
+  const errBox = $("#fields-errors");
+  if (problems.length) {
+    errBox.hidden = false;
+    errBox.replaceChildren(el("strong", null, "Please fix:"), el("ul", null, problems.map((p) => el("li", null, p))));
+    errBox.scrollIntoView({ block: "nearest" });
+    return;
+  }
+  try {
+    const keep = {};
+    for (const c of controls.values()) keep[c.fd.name] = c.get();
+    const oldFields = fields;
+    await store.write(FIELDS_FILE, fieldsJSON(out));
+    const list = loadEntries(await store.read(CSV_FILE), oldFields);
+    fields = checked.fields;
+    if (list.length) await store.write(CSV_FILE, entriesToCSV(list, storeColumns(list, fields), fields));
+    entries = list;
+    endEdit(false);
+    renderForm();
+    setForm(keep);
+    saveDraft();
+    renderList();
+    $("#fields-dialog").close();
+    toast(store.kind === "folder" ? `Fields saved to ${FIELDS_FILE}` : "Fields saved");
+  } catch (e) {
+    storeError(e, "save");
+  }
+}
+
+/* --------------------------------------------------------------------- init */
+
+function wire() {
+  $("#btn-pick").addEventListener("click", pickFolder);
+  $("#btn-use-browser").addEventListener("click", useBrowser);
+  $("#btn-connect-cancel").addEventListener("click", showApp);
+  $("#btn-fields").addEventListener("click", openFields);
+  $("#btn-export").addEventListener("click", doExport);
+  $("#btn-cancel-edit").addEventListener("click", () => endEdit(true));
+  $("#btn-clear").addEventListener("click", () => {
+    if (editing >= 0) return endEdit(true);
+    clearDraft(); setDefaults(); [...controls.values()][0].focus();
+  });
+
+  const form = $("#entry-form");
+  form.addEventListener("submit", onSubmit);
+  form.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      if (form.requestSubmit) form.requestSubmit(); else $("#btn-save").click();
+    } else if (e.target.matches("input:not([type=checkbox])")) {
+      e.preventDefault();
+      focusNext(e.target);
+    }
+  });
+
+  $("#add-field").addEventListener("change", (e) => { addField(e.target.value); e.target.value = ""; });
+  $("#fields-save").addEventListener("click", saveFieldsDialog);
+  $("#fields-cancel").addEventListener("click", () => $("#fields-dialog").close());
+  $("#fields-reset").addEventListener("click", () => {
+    fdraft = DEFAULT_FIELDS.map(toDraft);
+    $("#fields-errors").hidden = true;
+    renderFieldRows();
+  });
+  $("#export-done").addEventListener("click", finishExport);
+  $("#export-download").addEventListener("click", () => lastExport && download(lastExport.name, lastExport.text));
+  $("#export-dialog").addEventListener("cancel", (e) => { e.preventDefault(); finishExport(); });
+}
+
+async function init() {
+  wire();
+  if (!FS_SUPPORTED || ls.get("mode") === "browser") return useBrowser();
+  const saved = await idb("readonly", "dir");
+  if (saved) {
+    try { if (await hasPermission(saved, false)) return await connectFolder(saved); }
+    catch { /* fall through to the connect screen */ }
+  }
+  renderStatus();
+  showConnect(saved);
+}
+
+init();
+</script>
+</body>
+</html>

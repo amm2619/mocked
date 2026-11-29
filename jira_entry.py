@@ -249,11 +249,14 @@ def convert(fd, raw):
         return "", None
     if kind == "choice":
         choices = fd["choices"]
-        if raw.isdigit() and 1 <= int(raw) <= len(choices):
-            return choices[int(raw) - 1], None
+        for choice in choices:  # an exact value wins over a list position ("3" in 1, 2, 3, 5, 8)
+            if choice == raw:
+                return choice, None
         for choice in choices:
             if choice.lower() == raw.lower():
                 return choice, None
+        if raw.isdigit() and 1 <= int(raw) <= len(choices):
+            return choices[int(raw) - 1], None
         return None, "pick a number from the list, or type one of: " + ", ".join(choices)
     if kind == "date":
         try:
