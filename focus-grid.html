@@ -118,8 +118,8 @@
   /* ---------- card (same markup and styling as simple-import-card.html) ---------- */
   .MuiCard-root {
     --surface: var(--card-bg);
-    position: relative; min-width: 0; min-height: 91px; background: var(--surface); border-radius: 4px; color: var(--text-primary);
-    transition: box-shadow 120ms ease;
+    position: relative; z-index: 0; min-width: 0; min-height: 91px; background: var(--surface); border-radius: 4px; color: var(--text-primary);
+    transition: box-shadow 120ms ease, z-index 0s linear 220ms; /* stay on top until the details finish closing */
   }
   .MuiCardContent-root { padding: 0; border-radius: 4px; overflow: hidden; }
   .MuiListItemButton-root {
@@ -144,7 +144,7 @@
   @keyframes ripple-enter { to { transform: scale(1); } }
 
   /* hover: the app's own grey outline; the card shown in the details panel gets a teal one */
-  .MuiCard-root:hover, .MuiCard-root:focus-within, .MuiCard-root.expanded { box-shadow: inset 0 0 0 1px var(--card-border-hover); }
+  .MuiCard-root:hover, .MuiCard-root:focus-within { box-shadow: inset 0 0 0 1px var(--card-border-hover); }
   /* selected (shown in the details panel): teal row, like the app's selected favourites */
   .MuiCard-root.selected { --surface: var(--card-selected); box-shadow: none; }
 
@@ -194,10 +194,29 @@
   @media (hover: none) { .info-btn, .star-btn, .actions-bottom { opacity: 1; transform: none; } }
 
   /* ---------- option 1: details expand inside the card ---------- */
-  .card-expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms cubic-bezier(0.4, 0, 0.2, 1); }
-  .MuiCard-root.expanded .card-expand { grid-template-rows: 1fr; }
-  .card-expand > div { overflow: hidden; }
-  .card-details { margin: 0 16px; padding: 12px 0 48px; border-top: 1px solid var(--divider); }
+  /* The card keeps its place in the grid; the details drop down over the cards below it. */
+  .MuiCard-root.expanded {
+    z-index: 5; transition: box-shadow 120ms ease, z-index 0s;
+    border-radius: 4px 4px 0 0;
+    box-shadow: inset 1px 0 0 var(--card-border-hover), inset -1px 0 0 var(--card-border-hover), inset 0 1px 0 var(--card-border-hover);
+    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.65));
+  }
+  .MuiCard-root.expanded .MuiCardContent-root { border-radius: 4px 4px 0 0; }
+  .MuiCard-root.expanded .actions-bottom { display: none; } /* Create query moves to the bottom of the details */
+  .card-expand {
+    position: absolute; left: 0; right: 0; top: 100%;
+    display: grid; grid-template-rows: 0fr; visibility: hidden;
+    background: var(--surface); border-radius: 0 0 4px 4px;
+    box-shadow: inset 1px 0 0 var(--card-border-hover), inset -1px 0 0 var(--card-border-hover), inset 0 -1px 0 var(--card-border-hover);
+    transition: grid-template-rows 220ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 220ms;
+  }
+  .MuiCard-root.expanded .card-expand {
+    grid-template-rows: 1fr; visibility: visible;
+    transition: grid-template-rows 220ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+  }
+  .card-expand > div { overflow: hidden; min-height: 0; }
+  .card-details { margin: 0 16px; padding: 12px 0 0; border-top: 1px solid var(--divider); }
+  .expand-foot { display: flex; justify-content: flex-end; padding: 12px 9px 9px; }
   .card-details .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
   .card-details .kv .wide { grid-column: 1 / -1; }
   .card-details .kv dt { margin: 0; }
@@ -309,12 +328,10 @@
   <button type="button" data-mode="panel" aria-pressed="false">Opens details panel</button>
 </div>
 
-<!-- One card: the app's MUI markup, a layer of hover actions, and the expandable details. -->
+<!-- One card: the app's MUI markup, a layer of hover actions, and details that drop down over the cards below. -->
 <template id="card-template">
   <div class="MuiPaper-root MuiCard-root">
-    <div class="MuiCardContent-root"><div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters" tabindex="0" role="button"><div class="MuiListItemIcon-root"><div class="MuiBox-root" data-testid="card-avatar"><div class="MuiBox-root" data-testid="card-gradient"></div><div class="MuiBox-root"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" focusable="false" aria-hidden="true" viewBox="0 0 24 24"></svg></div></div></div><div class="MuiListItemText-root MuiListItemText-multiline"><span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary"></span><p class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary"></p></div><span class="MuiTouchRipple-root"></span></div>
-      <div class="card-expand" aria-hidden="true"><div><div class="card-details"></div></div></div>
-    </div>
+    <div class="MuiCardContent-root"><div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters" tabindex="0" role="button"><div class="MuiListItemIcon-root"><div class="MuiBox-root" data-testid="card-avatar"><div class="MuiBox-root" data-testid="card-gradient"></div><div class="MuiBox-root"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" focusable="false" aria-hidden="true" viewBox="0 0 24 24"></svg></div></div></div><div class="MuiListItemText-root MuiListItemText-multiline"><span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary"></span><p class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary"></p></div><span class="MuiTouchRipple-root"></span></div></div>
     <div class="card-actions" data-testid="card-actions">
       <div class="actions-top">
         <button class="icon-btn info-btn" type="button">
@@ -332,6 +349,10 @@
         </button>
       </div>
     </div>
+    <div class="card-expand" aria-hidden="true"><div>
+      <div class="card-details"></div>
+      <div class="expand-foot"><button class="create-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg> Create query</button></div>
+    </div></div>
   </div>
 </template>
 
@@ -487,26 +508,43 @@
     const info = card.querySelector(".info-btn");
     info.setAttribute("aria-label", `Details for ${focus.title}`);
     card.querySelector(".star-btn").setAttribute("aria-label", `Favourite ${focus.title}`);
-    card.querySelector(".create-btn").setAttribute("aria-label", `Create query from ${focus.title}`);
+    card.querySelectorAll(".create-btn").forEach((b) => b.setAttribute("aria-label", `Create query from ${focus.title}`));
     cards.set(focus.id, card);
     grid.append(card);
     paintStar(focus);
 
     addRipple(card.querySelector(".MuiListItemButton-root"));
     card.querySelector(".star-btn").addEventListener("click", () => toggleFavourite(focus));
-    card.querySelector(".create-btn").addEventListener("click", () => createQuery(focus));
+    card.querySelectorAll(".create-btn").forEach((b) => b.addEventListener("click", () => createQuery(focus)));
     info.addEventListener("click", () => (mode === "expand" ? toggleExpand(focus) : showInPanel(focus)));
   }
 
   /* ---------- option 1: expand the card ---------- */
+  let expandedFocus = null; // only one card is expanded at a time
+
   function toggleExpand(focus, force) {
     const card = cards.get(focus.id);
     const open = force ?? !card.classList.contains("expanded");
+    if (open && expandedFocus && expandedFocus !== focus) toggleExpand(expandedFocus, false);
     card.classList.toggle("expanded", open);
-    card.querySelector(".card-expand").setAttribute("aria-hidden", String(!open));
+    const drop = card.querySelector(".card-expand");
+    drop.setAttribute("aria-hidden", String(!open));
     card.querySelector(".info-btn").setAttribute("aria-controls", `details-${focus.id}`);
     paintInfo(focus);
+    if (open) {
+      expandedFocus = focus;
+      setTimeout(() => card.classList.contains("expanded") && drop.scrollIntoView({ block: "nearest", behavior: "smooth" }), 240);
+    } else if (expandedFocus === focus) {
+      expandedFocus = null;
+    }
   }
+
+  // Clicking anywhere else closes the expanded card.
+  document.addEventListener("pointerdown", (e) => {
+    if (expandedFocus && !cards.get(expandedFocus.id).contains(e.target) && !e.target.closest(".mock-switch")) {
+      toggleExpand(expandedFocus, false);
+    }
+  });
 
   /* ---------- option 2: details panel ---------- */
   const panel = document.getElementById("panel");
@@ -608,6 +646,11 @@
   });
   addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== filterInput) { e.preventDefault(); filterInput.focus(); }
+    if (e.key === "Escape" && expandedFocus) {
+      const f = expandedFocus;
+      toggleExpand(f, false);
+      cards.get(f.id).querySelector(".info-btn").focus();
+    }
     if (e.key === "Escape" && panel.classList.contains("open") && document.activeElement !== filterInput) setPanelOpen(false);
   });
 
