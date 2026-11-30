@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Import Hover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --page-bg: #0a0a0a;
+    --card-bg: #262626;
+    --card-bg-hover: #2e2e2e;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    --divider: rgba(255, 255, 255, 0.12);
+    --accent: #81b6b6;
+    --accent-text: #b9e0e0;
+    --avatar-from: #81b6b6;
+    --avatar-to: #0c3b3b;
+    --star: #f5b83d;
+    --font: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px 48px; background: var(--page-bg); color: var(--text-primary); font-family: var(--font); }
+  .page { max-width: 1400px; margin: 0 auto; }
+  .page h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  .page > p { margin: 0 0 28px; color: var(--text-secondary); font-size: 15px; }
+  .page h2 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 12px; }
+  section { margin-bottom: 36px; }
+  .states { display: grid; gap: 24px 20px; grid-template-columns: repeat(auto-fill, minmax(min(436px, 100%), 436px)); }
+  .state-label { font-size: 13px; color: var(--text-secondary); margin: 0 0 8px; }
+
+  /* ---------- the card (same as simple-import-card.html) ---------- */
+  .MuiCard-root {
+    position: relative;
+    width: 436px;
+    max-width: 100%;
+    background: var(--card-bg);
+    border-radius: 4px;
+    overflow: hidden;
+    color: var(--text-primary);
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+  }
+  .MuiCardContent-root { padding: 0; }
+  .MuiListItemButton-root {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 10px 16px 11px;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .MuiListItemButton-root:focus-visible { box-shadow: inset 0 0 0 2px rgba(129, 182, 182, 0.6); border-radius: 4px; }
+  .MuiListItemIcon-root { flex: none; display: inline-flex; margin-top: 2px; }
+  [data-testid="card-avatar"] {
+    position: relative; width: 68px; height: 68px; border-radius: 4px; overflow: hidden;
+    display: grid; place-items: center;
+  }
+  [data-testid="card-gradient"] { position: absolute; inset: 0; background: linear-gradient(135deg, var(--avatar-from), var(--avatar-to)); }
+  [data-testid="card-avatar"] > .MuiBox-root:not([data-testid]) { position: relative; display: flex; }
+  [data-testid="card-avatar"] .MuiSvgIcon-root { width: 48px; height: 48px; fill: #fff; display: block; }
+  .MuiListItemText-root { flex: 1 1 auto; min-width: 0; margin: 0; }
+  .MuiListItemText-primary { display: block; font: 600 14px/1.5 var(--font); color: var(--text-primary); }
+  .MuiListItemText-secondary { margin: 0; font: 400 14px/1.43 var(--font); color: var(--text-secondary); }
+  .MuiTouchRipple-root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+  .MuiTouchRipple-root .ripple {
+    position: absolute; border-radius: 50%; background: currentColor; opacity: 0.3; transform: scale(0);
+    animation: ripple-enter 550ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  .MuiTouchRipple-root .ripple.exit { opacity: 0; transition: opacity 550ms cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes ripple-enter { to { transform: scale(1); } }
+
+  /* ---------- hover state ---------- */
+  .MuiCard-root:hover, .MuiCard-root.is-hover, .MuiCard-root:focus-within {
+    background: var(--card-bg-hover);
+    box-shadow: 0 0 0 1px rgba(129, 182, 182, 0.45), 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Hover actions sit on top of the card; they are siblings of the card's button, not inside it. */
+  .card-actions { position: absolute; inset: 0; pointer-events: none; }
+  .card-actions > * { pointer-events: auto; }
+  .actions-top {
+    position: absolute; top: 5px; right: 6px; display: flex; gap: 2px;
+  }
+  .icon-btn {
+    position: relative; width: 26px; height: 26px; border: 0; border-radius: 50%; padding: 0;
+    display: grid; place-items: center; background: transparent; color: var(--text-secondary); cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease, opacity 150ms ease;
+  }
+  .icon-btn svg { width: 18px; height: 18px; fill: currentColor; display: block; }
+  .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
+  .icon-btn:focus-visible, .create-btn:focus-visible, .dlg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .star-btn .star-filled { display: none; }
+  .star-btn[aria-pressed="true"] { color: var(--star); }
+  .star-btn[aria-pressed="true"] .star-filled { display: block; }
+  .star-btn[aria-pressed="true"] .star-outline { display: none; }
+
+  .create-btn {
+    position: absolute; right: 10px; bottom: 9px; height: 28px; padding: 0 10px 0 6px;
+    display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+    font: 600 13px/1 var(--font); color: var(--accent-text);
+    background: color-mix(in srgb, var(--accent) 16%, var(--card-bg-hover));
+    border: 1px solid rgba(129, 182, 182, 0.5); border-radius: 4px;
+    transition: background-color 120ms ease, opacity 150ms ease, transform 150ms ease;
+  }
+  .create-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .create-btn:hover { background: color-mix(in srgb, var(--accent) 28%, var(--card-bg-hover)); color: #fff; }
+
+  /* hidden until the card is hovered or focused; a favourited star always shows */
+  .info-btn, .star-btn, .create-btn { opacity: 0; }
+  .create-btn { transform: translateY(3px); }
+  .MuiCard-root:is(:hover, .is-hover, :focus-within) :is(.info-btn, .star-btn, .create-btn),
+  .star-btn[aria-pressed="true"] { opacity: 1; transform: none; }
+  @media (hover: none) { .info-btn, .star-btn, .create-btn { opacity: 1; transform: none; } }
+
+  /* tooltips */
+  [data-tip]::after {
+    content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 2;
+    padding: 4px 8px; border-radius: 4px; background: rgba(97, 97, 97, 0.95); color: #fff;
+    font: 500 11.5px/1.3 var(--font); white-space: nowrap; pointer-events: none;
+    opacity: 0; transform: translateY(-2px); transition: opacity 120ms ease 300ms, transform 120ms ease 300ms;
+  }
+  [data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; transform: none; }
+  .MuiCard-root { overflow: visible; }
+  .MuiCardContent-root { border-radius: 4px; overflow: hidden; }
+
+  /* ---------- details dialog ---------- */
+  dialog {
+    width: min(600px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0;
+    border: 1px solid #3a3a3a; border-radius: 8px; background: #232323; color: var(--text-primary);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .dlg-head { display: flex; gap: 14px; align-items: center; padding: 20px 20px 16px; border-bottom: 1px solid var(--divider); }
+  .dlg-avatar {
+    flex: none; width: 48px; height: 48px; border-radius: 4px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--avatar-from), var(--avatar-to));
+  }
+  .dlg-avatar svg { width: 32px; height: 32px; fill: #fff; }
+  .dlg-title { flex: 1; min-width: 0; }
+  .dlg-title h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  .dlg-title span { font-size: 13px; color: var(--text-muted); }
+  .dlg-body { padding: 4px 20px 8px; overflow: auto; }
+  .dlg-body h4 { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin: 18px 0 8px; }
+  .dlg-body p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.5; }
+  .meta { display: grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 0; font-size: 14px; }
+  .meta dt { color: var(--text-muted); }
+  .meta dd { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+  .meta code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent-text); }
+  .form-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .form-table th { text-align: left; font-weight: 600; color: var(--text-muted); padding: 6px 8px; border-bottom: 1px solid var(--divider); font-size: 12.5px; }
+  .form-table td { padding: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); vertical-align: top; color: var(--text-secondary); }
+  .form-table td:first-child { color: var(--text-primary); font-weight: 600; }
+  .req { font-size: 12px; padding: 1px 7px; border-radius: 999px; border: 1px solid rgba(129, 182, 182, 0.5); color: var(--accent-text); white-space: nowrap; }
+  .opt { font-size: 12px; color: var(--text-muted); }
+  .table-wrap { overflow-x: auto; }
+  .dlg-foot { display: flex; gap: 8px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--divider); flex-wrap: wrap; }
+  .dlg-foot .spacer { flex: 1; }
+  .dlg-btn {
+    height: 34px; padding: 0 14px; border-radius: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    font: 600 14px/1 var(--font); background: transparent; color: var(--text-secondary); border: 1px solid transparent;
+  }
+  .dlg-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .dlg-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--text-primary); }
+  .dlg-btn.primary { background: var(--accent); color: #0c2b2b; }
+  .dlg-btn.primary:hover { background: #95c6c6; }
+  .dlg-btn[aria-pressed="true"] { color: var(--star); }
+  .dlg-head .icon-btn { opacity: 1; width: 32px; height: 32px; }
+  .dlg-head .icon-btn svg { width: 20px; height: 20px; }
+
+  /* toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+    background: #323232; color: #fff; padding: 10px 16px; border-radius: 4px; font-size: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); transition: opacity 160ms ease, transform 160ms ease; max-width: calc(100vw - 32px);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Simple Import card: hover actions</h1>
+  <p>Mockup. Hover the card to show its actions. The star favourites the focus, the info icon opens the focus details, and Create query starts a query. All details are placeholder data.</p>
+
+  <section>
+    <h2>Try it</h2>
+    <div data-card></div>
+  </section>
+
+  <section>
+    <h2>States</h2>
+    <div class="states">
+      <div><p class="state-label">Default</p><div data-card></div></div>
+      <div><p class="state-label">Hover</p><div data-card data-state="hover"></div></div>
+      <div><p class="state-label">Favourited, not hovered</p><div data-card data-favorite></div></div>
+      <div><p class="state-label">Favourited, hovered</p><div data-card data-state="hover" data-favorite></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- One card: the original MUI markup, plus a layer of hover actions -->
+<template id="card-template">
+  <div class="MuiPaper-root MuiCard-root">
+    <div class="MuiCardContent-root css-10k0rwr"><div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters css-1ykbk6q" tabindex="0" role="button"><div class="MuiListItemIcon-root css-zo4cm9"><div class="MuiBox-root css-xpmp6e" data-testid="card-avatar"><div class="MuiBox-root css-ueqah1" data-testid="card-gradient"></div><div class="MuiBox-root css-79elbk"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1hj24ir" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="m21 5-9-4-9 4v6c0 5.55 3.84 10.74 9 12 2.3-.56 4.33-1.9 5.88-3.71l-3.12-3.12c-1.94 1.29-4.58 1.07-6.29-.64-1.95-1.95-1.95-5.12 0-7.07s5.12-1.95 7.07 0c1.71 1.71 1.92 4.35.64 6.29l2.9 2.9C20.29 15.69 21 13.38 21 11z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div></div><div aria-label="Simple Import: Dummy focus to support importing of arbitrary result sets" class="MuiListItemText-root MuiListItemText-multiline css-1rq4ylq"><span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-1i69hyc">Simple Import</span><p class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary css-1klf043">Dummy focus to support importing of arbitrary result sets</p></div><span class="MuiTouchRipple-root css-4mb1j7"></span></div></div>
+    <div class="card-actions" data-testid="card-actions">
+      <div class="actions-top">
+        <button class="icon-btn info-btn" type="button" data-tip="Focus details" aria-label="View details for Simple Import" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"/></svg>
+        </button>
+        <button class="icon-btn star-btn" type="button" data-tip="Add to favourites" aria-pressed="false" aria-label="Favourite Simple Import">
+          <svg class="star-outline" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 9.24-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28z"/></svg>
+          <svg class="star-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </button>
+      </div>
+      <button class="create-btn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
+        Create query
+      </button>
+    </div>
+  </div>
+</template>
+
+<dialog id="details" aria-labelledby="details-title">
+  <div class="dlg-head">
+    <div class="dlg-avatar" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="m21 5-9-4-9 4v6c0 5.55 3.84 10.74 9 12 2.3-.56 4.33-1.9 5.88-3.71l-3.12-3.12c-1.94 1.29-4.58 1.07-6.29-.64-1.95-1.95-1.95-5.12 0-7.07s5.12-1.95 7.07 0c1.71 1.71 1.92 4.35.64 6.29l2.9 2.9C20.29 15.69 21 13.38 21 11z"/><circle cx="12" cy="12" r="3"/></svg>
+    </div>
+    <div class="dlg-title">
+      <h3 id="details-title">Simple Import</h3>
+      <span>Focus details</span>
+    </div>
+    <button class="icon-btn" type="button" aria-label="Close" data-close>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body">
+    <h4>Description</h4>
+    <p>Dummy focus to support importing of arbitrary result sets. Use it to bring in results produced outside the platform so they can be queried alongside other foci.</p>
+
+    <h4>Details</h4>
+    <dl class="meta">
+      <dt>Focus ID</dt><dd><code>simple-import</code></dd>
+      <dt>Category</dt><dd>Import</dd>
+      <dt>Owner</dt><dd>Data Platform team</dd>
+      <dt>Version</dt><dd>1.2.0</dd>
+      <dt>Last updated</dt><dd>14 Nov 2026</dd>
+      <dt>Used by</dt><dd>12 saved queries</dd>
+    </dl>
+
+    <h4>Form fields</h4>
+    <div class="table-wrap">
+      <table class="form-table">
+        <thead><tr><th>Field</th><th>Type</th><th>Notes</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Result set</td><td>File upload</td><td>CSV, TSV, JSON or Parquet, up to 500 MB</td><td><span class="req">Required</span></td></tr>
+          <tr><td>Name</td><td>Text</td><td>Shown in query results</td><td><span class="req">Required</span></td></tr>
+          <tr><td>Delimiter</td><td>Choice</td><td>Comma, tab or pipe. CSV and TSV only</td><td><span class="opt">Optional</span></td></tr>
+          <tr><td>First row is a header</td><td>Yes / no</td><td>Defaults to yes</td><td><span class="opt">Optional</span></td></tr>
+          <tr><td>Description</td><td>Long text</td><td>Notes for other users</td><td><span class="opt">Optional</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="dlg-foot">
+    <button class="dlg-btn" type="button" id="dlg-star" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path id="dlg-star-path" d=""/></svg>
+      <span>Add to favourites</span>
+    </button>
+    <span class="spacer"></span>
+    <button class="dlg-btn" type="button" data-close>Close</button>
+    <button class="dlg-btn primary" type="button" id="dlg-create">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
+      Create query
+    </button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const STAR_OUTLINE = "m22 9.24-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28z";
+  const STAR_FILLED = "M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z";
+  const dialog = document.getElementById("details");
+  const dlgStar = document.getElementById("dlg-star");
+  let openedFrom = null; // the card whose details are showing
+
+  let toastTimer;
+  function toast(message) {
+    const t = document.getElementById("toast");
+    t.textContent = message;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function setFavorite(card, on) {
+    const star = card.querySelector(".star-btn");
+    star.setAttribute("aria-pressed", String(on));
+    star.dataset.tip = on ? "Remove from favourites" : "Add to favourites";
+    if (card === openedFrom) syncDialogStar();
+  }
+  function syncDialogStar() {
+    const on = openedFrom.querySelector(".star-btn").getAttribute("aria-pressed") === "true";
+    dlgStar.setAttribute("aria-pressed", String(on));
+    document.getElementById("dlg-star-path").setAttribute("d", on ? STAR_FILLED : STAR_OUTLINE);
+    dlgStar.querySelector("span").textContent = on ? "Favourited" : "Add to favourites";
+  }
+
+  function addRipple(button) {
+    const host = button.querySelector(".MuiTouchRipple-root");
+    const ripple = (x, y) => {
+      const rect = button.getBoundingClientRect();
+      const size = 2 * Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y));
+      const dot = document.createElement("span");
+      dot.className = "ripple";
+      dot.style.cssText = `width:${size}px;height:${size}px;left:${x - size / 2}px;top:${y - size / 2}px`;
+      host.append(dot);
+      return () => { dot.classList.add("exit"); setTimeout(() => dot.remove(), 600); };
+    };
+    button.addEventListener("pointerdown", (e) => {
+      const rect = button.getBoundingClientRect();
+      const end = ripple(e.clientX - rect.left, e.clientY - rect.top);
+      addEventListener("pointerup", end, { once: true });
+      addEventListener("pointercancel", end, { once: true });
+    });
+    button.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      const rect = button.getBoundingClientRect();
+      setTimeout(ripple(rect.width / 2, rect.height / 2), 150);
+      button.click();
+    });
+  }
+
+  // Build every card from the template.
+  const template = document.getElementById("card-template");
+  document.querySelectorAll("[data-card]").forEach((slot) => {
+    const card = template.content.firstElementChild.cloneNode(true);
+    if (slot.dataset.state === "hover") card.classList.add("is-hover");
+    slot.replaceWith(card);
+    addRipple(card.querySelector(".MuiListItemButton-root"));
+    if ("favorite" in slot.dataset) setFavorite(card, true);
+
+    card.querySelector(".star-btn").addEventListener("click", (e) => {
+      const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
+      setFavorite(card, on);
+      toast(on ? "Simple Import added to favourites" : "Simple Import removed from favourites");
+    });
+    card.querySelector(".info-btn").addEventListener("click", () => {
+      openedFrom = card;
+      syncDialogStar();
+      dialog.showModal();
+    });
+    card.querySelector(".create-btn").addEventListener("click", () => toast("Create query from Simple Import (mock action)"));
+  });
+
+  dialog.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => dialog.close()));
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); }); // click on backdrop
+  dlgStar.addEventListener("click", () => {
+    const on = dlgStar.getAttribute("aria-pressed") !== "true";
+    setFavorite(openedFrom, on);
+    toast(on ? "Simple Import added to favourites" : "Simple Import removed from favourites");
+  });
+  document.getElementById("dlg-create").addEventListener("click", () => {
+    dialog.close();
+    toast("Create query from Simple Import (mock action)");
+  });
+</script>
+</body>
+</html>
