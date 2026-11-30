@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simple Import Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Styles target the stable MUI class names and data-testids, not the generated css-xxxx classes. */
+  :root {
+    --page-bg: #0a0a0a;
+    --card-bg: #262626;
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --avatar-from: #81b6b6;
+    --avatar-to: #0c3b3b;
+    --font: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 16px; background: var(--page-bg); font-family: var(--font); }
+
+  .MuiCard-root {
+    width: 436px;
+    max-width: 100%;
+    background: var(--card-bg);
+    border-radius: 4px;
+    overflow: hidden;
+    color: var(--text-primary);
+  }
+  .MuiCardContent-root { padding: 0; }
+
+  .MuiListItemButton-root {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 10px 16px 11px;
+    cursor: pointer;
+    user-select: none;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .MuiListItemButton-root:hover { background-color: rgba(255, 255, 255, 0.04); }
+  .MuiListItemButton-root:focus-visible { background-color: rgba(255, 255, 255, 0.08); box-shadow: inset 0 0 0 2px rgba(129, 182, 182, 0.6); }
+
+  .MuiListItemIcon-root { flex: none; display: inline-flex; margin-top: 2px; }
+
+  [data-testid="card-avatar"] {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  [data-testid="card-gradient"] {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--avatar-from), var(--avatar-to));
+  }
+  [data-testid="card-avatar"] > .MuiBox-root:not([data-testid]) { position: relative; display: flex; }
+  [data-testid="card-avatar"] .MuiSvgIcon-root { width: 48px; height: 48px; fill: #fff; display: block; }
+
+  .MuiListItemText-root { flex: 1 1 auto; min-width: 0; margin: 0; }
+  .MuiListItemText-primary {
+    display: block;
+    font: 600 14px/1.5 var(--font);
+    color: var(--text-primary);
+  }
+  .MuiListItemText-secondary {
+    margin: 0;
+    font: 400 14px/1.43 var(--font);
+    color: var(--text-secondary);
+  }
+
+  /* Click ripple, like MUI's TouchRipple */
+  .MuiTouchRipple-root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+  .MuiTouchRipple-root .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.3;
+    transform: scale(0);
+    animation: ripple-enter 550ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  .MuiTouchRipple-root .ripple.exit { opacity: 0; transition: opacity 550ms cubic-bezier(0.4, 0, 0.2, 1); }
+  @keyframes ripple-enter { to { transform: scale(1); } }
+</style>
+</head>
+<body>
+
+<div class="MuiPaper-root MuiCard-root">
+<div class="MuiCardContent-root css-10k0rwr"><div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters MuiListItemButton-root MuiListItemButton-gutters css-1ykbk6q" tabindex="0" role="button"><div class="MuiListItemIcon-root css-zo4cm9"><div class="MuiBox-root css-xpmp6e" data-testid="card-avatar"><div class="MuiBox-root css-ueqah1" data-testid="card-gradient"></div><div class="MuiBox-root css-79elbk"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1hj24ir" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="m21 5-9-4-9 4v6c0 5.55 3.84 10.74 9 12 2.3-.56 4.33-1.9 5.88-3.71l-3.12-3.12c-1.94 1.29-4.58 1.07-6.29-.64-1.95-1.95-1.95-5.12 0-7.07s5.12-1.95 7.07 0c1.71 1.71 1.92 4.35.64 6.29l2.9 2.9C20.29 15.69 21 13.38 21 11z"></path><circle cx="12" cy="12" r="3"></circle></svg></div></div></div><div aria-label="Simple Import: Dummy focus to support importing of arbitrary result sets" class="MuiListItemText-root MuiListItemText-multiline css-1rq4ylq"><span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary css-1i69hyc">Simple Import</span><p class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary css-1klf043">Dummy focus to support importing of arbitrary result sets</p></div><span class="MuiTouchRipple-root css-4mb1j7"></span></div></div>
+</div>
+
+<script>
+  // Ripple on click, and Enter/Space activate the button like MUI's ButtonBase.
+  document.querySelectorAll(".MuiListItemButton-root").forEach((button) => {
+    const host = button.querySelector(".MuiTouchRipple-root");
+    const ripple = (x, y) => {
+      const rect = button.getBoundingClientRect();
+      const size = 2 * Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y));
+      const dot = document.createElement("span");
+      dot.className = "ripple";
+      dot.style.cssText = `width:${size}px;height:${size}px;left:${x - size / 2}px;top:${y - size / 2}px`;
+      host.append(dot);
+      return () => { dot.classList.add("exit"); setTimeout(() => dot.remove(), 600); };
+    };
+    button.addEventListener("pointerdown", (e) => {
+      const rect = button.getBoundingClientRect();
+      const end = ripple(e.clientX - rect.left, e.clientY - rect.top);
+      addEventListener("pointerup", end, { once: true });
+      addEventListener("pointercancel", end, { once: true });
+    });
+    button.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      const rect = button.getBoundingClientRect();
+      setTimeout(ripple(rect.width / 2, rect.height / 2), 150);
+      button.click();
+    });
+  });
+</script>
+</body>
+</html>
