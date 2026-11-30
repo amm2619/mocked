@@ -11,6 +11,7 @@
   :root {
     --page-bg: #0a0a0a;
     --card-bg: #262626;
+    --card-selected: #2c4a48;
     --card-border-hover: #404040;
     --field-border: #424242;
     --rail-bg: #1e1e1e;
@@ -21,13 +22,15 @@
     --text-muted: rgba(255, 255, 255, 0.5);
     --divider: rgba(255, 255, 255, 0.12);
     --teal-line: #2e7a7a;
-    --teal-label: #2f8080;
+    --teal-label: #3a8f8f;
     --accent: #81b6b6;
     --accent-text: #b9e0e0;
+    --pill-text: #8cc6c6;
+    --pill-border: #3f7f7f;
+    --classification: #6cc47a;
     --avatar-from: #81b6b6;
     --avatar-to: #0c3b3b;
     --star: #ffffff;
-    --card-selected: #2c4a48;
     --nav-indicator: #1e88e5;
     --font: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
     color-scheme: dark;
@@ -40,6 +43,7 @@
   }
   svg { display: block; fill: currentColor; }
   button { font-family: inherit; }
+  a { color: var(--accent-text); }
 
   /* ---------- app shell: icon rail + details panel + content ---------- */
   .rail {
@@ -57,7 +61,6 @@
   .rail-btn[aria-pressed="true"]::after {
     content: ""; position: absolute; right: -6px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--nav-indicator);
   }
-  .rail-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
   .panel {
     flex: none; width: 0; overflow: hidden; background: var(--panel-bg); border-right: 1px solid transparent;
@@ -71,18 +74,8 @@
   }
   .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 12px 6px 16px; }
   .panel-head h2 { margin: 0; font-size: 19px; font-weight: 700; }
-  .panel-body { flex: 1; overflow: auto; padding: 10px 16px 20px; }
-  .panel-title { margin: 6px 0 0; font-size: 19px; font-weight: 600; color: var(--teal-label); overflow-wrap: anywhere; }
-  .panel-sub { margin: 0; font-size: 15px; color: var(--text-secondary); }
-  .kv { margin: 6px 0 0; }
-  .kv dt { margin-top: 14px; font-size: 13.5px; font-weight: 600; color: var(--teal-label); }
-  .kv dd { margin: 2px 0 0; font-size: 14px; color: var(--text-primary); overflow-wrap: anywhere; }
-  .kv code, .card-details code { font: 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent-text); }
-  .field-list { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
-  .field-list li { font-size: 14px; }
-  .field-list .ftype { color: var(--text-muted); }
-  .field-list .req { color: var(--accent-text); font-size: 12px; margin-left: 4px; }
-  .panel-empty { color: var(--text-secondary); font-size: 15px; line-height: 1.5; margin: 18px 0 0; }
+  .panel-body { flex: 1; overflow: auto; padding: 8px 0 20px; }
+  .panel-empty { color: var(--text-secondary); font-size: 15px; line-height: 1.5; margin: 10px 16px 0; }
   .panel-foot { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--divider); background: var(--panel-bg); }
 
   .content { flex: 1; min-width: 0; overflow: auto; padding: 9px 12px 32px; }
@@ -112,29 +105,35 @@
   .filter-star:hover { background: rgba(255, 255, 255, 0.08); }
 
   /* ---------- grid ---------- */
-  .grid { display: grid; gap: 8px; align-items: start; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); }
+  .grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); }
   .empty { grid-column: 1 / -1; padding: 48px 16px; text-align: center; color: var(--text-secondary); font-size: 15px; }
 
-  /* ---------- card (same markup and styling as simple-import-card.html) ---------- */
+  /* ---------- card ---------- */
   .MuiCard-root {
     --surface: var(--card-bg);
-    position: relative; z-index: 0; min-width: 0; min-height: 91px; background: var(--surface); border-radius: 4px; color: var(--text-primary);
-    transition: box-shadow 120ms ease, z-index 0s linear 220ms; /* stay on top until the details finish closing */
+    position: relative; z-index: 0; min-width: 0; background: var(--surface); border-radius: 4px; color: var(--text-primary);
+    transition: box-shadow 120ms ease, z-index 0s linear 220ms; /* stays on top until its details finish closing */
   }
-  .MuiCardContent-root { padding: 0; border-radius: 4px; overflow: hidden; }
+  .MuiCardContent-root { padding: 0; height: 100%; border-radius: 4px; overflow: hidden; }
   .MuiListItemButton-root {
-    position: relative; display: flex; align-items: flex-start; gap: 7px; min-height: 91px;
+    position: relative; display: flex; align-items: flex-start; gap: 7px; height: 100%;
     padding: 10px 16px 11px; cursor: pointer; user-select: none; outline: none; -webkit-tap-highlight-color: transparent;
   }
   .MuiListItemButton-root:focus-visible { box-shadow: inset 0 0 0 2px rgba(129, 182, 182, 0.6); }
   .MuiListItemIcon-root { flex: none; display: inline-flex; margin-top: 2px; }
-  [data-testid="card-avatar"] { position: relative; width: 68px; height: 68px; border-radius: 4px; overflow: hidden; display: grid; place-items: center; }
-  [data-testid="card-gradient"] { position: absolute; inset: 0; background: linear-gradient(135deg, var(--avatar-from), var(--avatar-to)); }
-  [data-testid="card-avatar"] > .MuiBox-root:not([data-testid]) { position: relative; display: flex; }
-  [data-testid="card-avatar"] .MuiSvgIcon-root { width: 48px; height: 48px; fill: #fff; }
+  .avatar { position: relative; flex: none; width: 68px; height: 68px; border-radius: 4px; overflow: hidden; display: grid; place-items: center; }
+  .avatar .gradient { position: absolute; inset: 0; background: linear-gradient(135deg, var(--avatar-from), var(--avatar-to)); }
+  .avatar svg { position: relative; width: 48px; height: 48px; fill: #fff; }
   .MuiListItemText-root { flex: 1 1 auto; min-width: 0; margin: 0; }
-  .MuiListItemText-primary { display: block; font: 600 14px/1.5 var(--font); padding-right: 24px; /* room for a favourited star */ }
-  .MuiListItemText-secondary { margin: 0; font: 400 14px/1.43 var(--font); color: var(--text-secondary); overflow-wrap: anywhere; }
+  .MuiListItemText-primary {
+    display: block; font: 600 14px/1.5 var(--font); padding-right: 24px; /* room for a favourited star */
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* On the card the description stops after two lines; the details show all of it. */
+  .MuiListItemText-secondary {
+    margin: 0; font: 400 14px/1.43 var(--font); color: var(--text-secondary); overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.86em;
+  }
   .MuiTouchRipple-root { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   .MuiTouchRipple-root .ripple {
     position: absolute; border-radius: 50%; background: currentColor; opacity: 0.3; transform: scale(0);
@@ -143,13 +142,19 @@
   .MuiTouchRipple-root .ripple.exit { opacity: 0; transition: opacity 550ms cubic-bezier(0.4, 0, 0.2, 1); }
   @keyframes ripple-enter { to { transform: scale(1); } }
 
-  /* hover: the app's own grey outline; the card shown in the details panel gets a teal one */
+  /* tag pills */
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .MuiChip-root {
+    display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 11px;
+    border: 1px solid var(--pill-border); color: var(--pill-text); font: 400 13px/1 var(--font); white-space: nowrap;
+  }
+
+  /* hover: the app's own grey outline; selected (shown in the details panel): teal */
   .MuiCard-root:hover, .MuiCard-root:focus-within { box-shadow: inset 0 0 0 1px var(--card-border-hover); }
-  /* selected (shown in the details panel): teal row, like the app's selected favourites */
   .MuiCard-root.selected { --surface: var(--card-selected); box-shadow: none; }
 
   /* ---------- hover actions ---------- */
-  .card-actions { position: absolute; inset: 0; pointer-events: none; }
+  .card-actions { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
   .card-actions > * { pointer-events: auto; }
   .actions-top { position: absolute; top: 5px; right: 6px; display: flex; }
   .actions-top::before { /* fades out the end of a long title under the buttons */
@@ -158,7 +163,7 @@
   }
   .MuiCard-root:is(:hover, :focus-within, .expanded, .selected) .actions-top::before { opacity: 1; }
   .actions-bottom { position: absolute; right: 9px; bottom: 9px; padding-left: 28px; }
-  .actions-bottom::before { /* fades out any description text under the button */
+  .actions-bottom::before { /* fades out anything under the button */
     content: ""; position: absolute; inset: -3px -8px -8px 0; border-radius: 0 0 4px 0;
     background: linear-gradient(to right, transparent, var(--surface) 24px);
   }
@@ -170,7 +175,7 @@
   .icon-btn svg { width: 18px; height: 18px; }
   .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
   .info-btn[aria-expanded="true"], .info-btn.active { background: rgba(129, 182, 182, 0.22); color: #fff; }
-  .icon-btn:focus-visible, .create-btn:focus-visible, .panel-btn:focus-visible, .filter-star:focus-visible, .mock-switch button:focus-visible {
+  :is(.icon-btn, .create-btn, .panel-btn, .filter-star, .rail-btn, .mock-switch button):focus-visible, .fd a:focus-visible {
     outline: 2px solid var(--accent); outline-offset: 1px;
   }
   .star-filled { display: none; }
@@ -186,46 +191,53 @@
   .create-btn svg { width: 18px; height: 18px; }
   .create-btn:hover { background: color-mix(in srgb, var(--accent) 28%, var(--surface)); color: #fff; }
 
-  /* hidden until the card is hovered, focused or expanded; a favourited star always shows */
+  /* hidden until the card is hovered, focused or open; a favourited star always shows */
   .info-btn, .star-btn, .actions-bottom { opacity: 0; transition: opacity 150ms ease, transform 150ms ease; }
   .actions-bottom { transform: translateY(3px); }
   .MuiCard-root:is(:hover, :focus-within, .expanded, .selected) :is(.info-btn, .star-btn, .actions-bottom),
   .star-btn[aria-pressed="true"] { opacity: 1; transform: none; }
   @media (hover: none) { .info-btn, .star-btn, .actions-bottom { opacity: 1; transform: none; } }
 
-  /* ---------- option 1: details expand inside the card ---------- */
-  /* The card keeps its place in the grid; the details drop down over the cards below it. */
-  .MuiCard-root.expanded {
-    z-index: 5; transition: box-shadow 120ms ease, z-index 0s;
-    border-radius: 4px 4px 0 0;
-    box-shadow: inset 1px 0 0 var(--card-border-hover), inset -1px 0 0 var(--card-border-hover), inset 0 1px 0 var(--card-border-hover);
-    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.65));
+  /* ---------- focus details (used by the expanded card and by the panel) ---------- */
+  .fd { font-size: 14px; }
+  .fd-head { display: flex; align-items: flex-start; gap: 7px; padding: 10px 16px 0; }
+  .fd-head .avatar { margin-top: 2px; }
+  .fd-text { flex: 1; min-width: 0; }
+  .fd-title { margin: 0; font: 600 14px/1.5 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fd-class { font: 700 12px/1.5 var(--font); letter-spacing: .06em; color: var(--classification); }
+  .fd-desc { margin: 2px 0 0; font: 400 14px/1.43 var(--font); color: var(--text-secondary); overflow-wrap: anywhere; } /* full text, never cut off */
+  .fd-body { padding: 14px 16px 0; }
+  .fd-props { margin: 0; display: grid; gap: 4px; }
+  .fd-props > div { display: flex; flex-wrap: wrap; column-gap: 6px; line-height: 1.45; }
+  .fd-props dt { font-weight: 600; color: var(--teal-label); }
+  .fd-props dd { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+  .fd-props + .fd-props { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
+  .fd-props > .stack { display: block; }
+  .fd-links { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+  .fd-links li { display: flex; align-items: center; gap: 8px; }
+  .fd-links a { color: var(--accent-text); text-decoration: underline; text-decoration-color: rgba(185, 224, 224, 0.4); text-underline-offset: 2px; }
+  .fd-links a:hover { color: #fff; text-decoration-color: currentColor; }
+  .th-icon { /* placeholder for the Tradecraft Hub icon */
+    flex: none; width: 20px; height: 20px; border-radius: 4px; display: grid; place-items: center;
+    background: #3d5f7f; color: #fff; font: 700 9px/1 var(--font); letter-spacing: .02em;
   }
-  .MuiCard-root.expanded .MuiCardContent-root { border-radius: 4px 4px 0 0; }
+  .panel .fd-head { padding-top: 6px; }
+  .panel .fd-title { font-size: 16px; }
+
+  /* ---------- option 1: the card expands over the cards below ---------- */
+  .MuiCard-root.expanded { z-index: 5; transition: box-shadow 120ms ease, z-index 0s; box-shadow: none; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.65)); }
   .MuiCard-root.expanded .actions-bottom { display: none; } /* Create query moves to the bottom of the details */
   .card-expand {
-    position: absolute; left: 0; right: 0; top: 100%;
-    display: grid; grid-template-rows: 0fr; visibility: hidden;
-    background: var(--surface); border-radius: 0 0 4px 4px;
-    box-shadow: inset 1px 0 0 var(--card-border-hover), inset -1px 0 0 var(--card-border-hover), inset 0 -1px 0 var(--card-border-hover);
-    transition: grid-template-rows 220ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 220ms;
+    position: absolute; left: 0; right: 0; top: 0; z-index: 1;
+    background: var(--surface); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--card-border-hover);
+    visibility: hidden; opacity: 0; transition: opacity 150ms ease, visibility 0s linear 220ms;
   }
-  .MuiCard-root.expanded .card-expand {
-    grid-template-rows: 1fr; visibility: visible;
-    transition: grid-template-rows 220ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
-  }
-  .card-expand > div { overflow: hidden; min-height: 0; }
-  .card-details { margin: 0 16px; padding: 12px 0 0; border-top: 1px solid var(--divider); }
-  .expand-foot { display: flex; justify-content: flex-end; padding: 12px 9px 9px; }
-  .card-details .kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
-  .card-details .kv .wide { grid-column: 1 / -1; }
-  .card-details .kv dt { margin: 0; }
-  .card-details .kv dd { margin: 1px 0 0; }
-  .card-details h5 { margin: 12px 0 6px; font-size: 13.5px; font-weight: 600; color: var(--teal-label); }
-  .field-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .field-chips li { font-size: 13px; padding: 2px 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); }
-  .field-chips .ftype { color: var(--text-muted); }
-  .field-chips .req { color: var(--accent-text); }
+  .MuiCard-root.expanded .card-expand { visibility: visible; opacity: 1; transition: opacity 150ms ease, visibility 0s; }
+  .card-expand .fd-title { padding-right: 52px; } /* room for the info + star buttons */
+  .expand-rest { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .MuiCard-root.expanded .expand-rest { grid-template-rows: 1fr; }
+  .expand-rest > div { overflow: hidden; min-height: 0; }
+  .expand-foot { display: flex; justify-content: flex-end; padding: 14px 9px 9px; }
 
   /* tooltips */
   [data-tip]::after {
@@ -252,9 +264,7 @@
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); font-size: 13px; max-width: calc(100vw - 32px);
   }
   .mock-switch strong { margin-right: 4px; font-weight: 700; }
-  .mock-switch button {
-    border: 0; border-radius: 999px; padding: 6px 12px; font: 600 13px/1 var(--font); background: transparent; color: #444; cursor: pointer;
-  }
+  .mock-switch button { border: 0; border-radius: 999px; padding: 6px 12px; font: 600 13px/1 var(--font); background: transparent; color: #444; cursor: pointer; }
   .mock-switch button:hover { background: #e2e2e2; }
   .mock-switch button[aria-pressed="true"] { background: #1a1a1a; color: #fff; }
 
@@ -328,10 +338,11 @@
   <button type="button" data-mode="panel" aria-pressed="false">Opens details panel</button>
 </div>
 
-<!-- One card: the app's MUI markup, a layer of hover actions, and details that drop down over the cards below. -->
+<!-- One card: MUI card markup with tag chips, hover actions, and details that open over the cards below. -->
 <template id="card-template">
   <div class="MuiPaper-root MuiCard-root">
-    <div class="MuiCardContent-root"><div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters" tabindex="0" role="button"><div class="MuiListItemIcon-root"><div class="MuiBox-root" data-testid="card-avatar"><div class="MuiBox-root" data-testid="card-gradient"></div><div class="MuiBox-root"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" focusable="false" aria-hidden="true" viewBox="0 0 24 24"></svg></div></div></div><div class="MuiListItemText-root MuiListItemText-multiline"><span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary"></span><p class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary"></p></div><span class="MuiTouchRipple-root"></span></div></div>
+    <div class="MuiCardContent-root"><div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters" tabindex="0" role="button"><div class="MuiListItemIcon-root"><div class="MuiBox-root avatar" data-testid="card-avatar"><div class="MuiBox-root gradient" data-testid="card-gradient"></div><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" focusable="false" aria-hidden="true" viewBox="0 0 24 24"></svg></div></div><div class="MuiListItemText-root MuiListItemText-multiline"><span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary"></span><p class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary"></p><div class="tags"></div></div><span class="MuiTouchRipple-root"></span></div></div>
+    <div class="card-expand" aria-hidden="true"></div>
     <div class="card-actions" data-testid="card-actions">
       <div class="actions-top">
         <button class="icon-btn info-btn" type="button">
@@ -349,10 +360,6 @@
         </button>
       </div>
     </div>
-    <div class="card-expand" aria-hidden="true"><div>
-      <div class="card-details"></div>
-      <div class="expand-foot"><button class="create-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg> Create query</button></div>
-    </div></div>
   </div>
 </template>
 
@@ -365,48 +372,63 @@
     polyline: '<path d="M15 16v1.26l-6-3v-3.17L11.7 8H16V2h-6v4.9L7.3 10H3v6h5l7 3.5V22h6v-6z"/>',
     explore: '<path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m2.19 12.19L6 18l3.81-8.19L18 6z"/>',
   };
+  const CREATE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>';
 
-  // [field, type, required]
-  const FORMS = {
-    search: [["Search terms", "text", true], ["Date range", "date range", false], ["Max results", "number", false]],
-    fielded: [["Field", "choice", true], ["Operator", "choice", true], ["Value", "text", true], ["More conditions", "repeatable group", false], ["Date range", "date range", false]],
-    syntax: [["Criteria", "JSON", true], ["Max results", "number", false]],
-    lookup: [["Record IDs", "list of IDs", true]],
-    import: [["Result set", "file: CSV, TSV, JSON or Parquet", true], ["Name", "text", true], ["Delimiter", "choice", false], ["First row is a header", "yes / no", false]],
-  };
-  const KIND_LABEL = { search: "Search", fielded: "Fielded search", syntax: "Syntax search", lookup: "ID lookup", import: "Import" };
-
+  const ANSWERLAKE = { source: "ANSWERLAKE", strategy: "Component Search (All)", tokenization: "Tokenized", view: "RAW" };
   const FOCI = [
-    { title: "FRONTIER", desc: "Search form querying FRONTIER", icon: "policy", kind: "search", source: "FRONTIER" },
-    { title: "MOCK ANSWERLAKE: CS Event", desc: "Search form querying the v3_cs_event index in ANSWERLAKE (mock).", icon: "policy", kind: "search", index: "v3_cs_event" },
-    { title: "MOCK ANSWERLAKE: cs_device_summary (fielded)", desc: "Fielded search form querying the cs_device_summary index in ANSWERLAKE (mock).", icon: "polyline", kind: "fielded", index: "cs_device_summary" },
-    { title: "MOCK ANSWERLAKE: cs_geo_summary (fielded)", desc: "Fielded search form querying the cs_geo_summary index in ANSWERLAKE (mock)", icon: "explore", kind: "fielded", index: "cs_geo_summary" },
-    { title: "MOCK ANSWERLAKE: ug_event", desc: "Search form querying the ug_event index in ANSWERLAKE (mock) .", icon: "policy", kind: "search", index: "ug_event" },
-    { title: "MOCK ANSWERLAKE: ug_summary", desc: "Search form querying the ug_summary index in ANSWERLAKE (mock)", icon: "policy", kind: "search", index: "ug_summary" },
-    { title: "MOCK ANSWERLAKE: ug_summary (fielded)", desc: "Fielded search form querying the ug_summary index in ANSWERLAKE (mock)", icon: "polyline", kind: "fielded", index: "ug_summary" },
-    { title: "MOCK ANSWERLAKE: ug_summary (syntax)", desc: 'Syntax search form querying the ug_summary index in ANSWERLAKE (mock). Example criteria: {"match_all": {}}', icon: "policy", kind: "syntax", index: "ug_summary" },
-    { title: "MOCK ANSWERLAKE: ug_summary ID lookup", desc: "Record ID lookup form querying the ug_summary index in ANSWERLAKE (mock). ??", icon: "policy", kind: "lookup", index: "ug_summary" },
-    { title: "rc-prod MOCK ANSWERLAKE: ug_event", desc: "Search form querying the ug_event index in ANSWERLAKE (mock).", icon: "policy", kind: "search", index: "ug_event", env: "rc-prod" },
-    { title: "rc-prod MOCK ANSWERLAKE: ug_summary", desc: "Search form querying the ug_summary index in ANSWERLAKE (mock).", icon: "policy", kind: "search", index: "ug_summary", env: "rc-prod" },
-    { title: "Simple Import", desc: "Dummy focus to support importing of arbitrary result sets", icon: "policy", kind: "import" },
-  ].map((f) => ({ ...f, id: f.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") }));
+    { title: "FRONTIER", desc: "Search form querying FRONTIER", icon: "policy", ...ANSWERLAKE, source: "FRONTIER", tags: ["frontier"] },
+    { title: "MOCK ANSWERLAKE: CS Event", desc: "Search form querying the v3_cs_event index in ANSWERLAKE (mock).", icon: "policy", ...ANSWERLAKE, index: "v3_cs_event", tags: ["answerlake", "event"] },
+    { title: "MOCK ANSWERLAKE: cs_device_summary (fielded)", desc: "Fielded search form querying the cs_device_summary index in ANSWERLAKE (mock).", icon: "polyline", ...ANSWERLAKE, strategy: "Fielded Search", view: "SUMMARY", index: "cs_device_summary", tags: ["answerlake", "summary", "fielded"] },
+    { title: "MOCK ANSWERLAKE: cs_geo_summary (fielded)", desc: "Fielded search form querying the cs_geo_summary index in ANSWERLAKE (mock)", icon: "explore", ...ANSWERLAKE, strategy: "Fielded Search", view: "SUMMARY", index: "cs_geo_summary", tags: ["answerlake", "summary", "geo"] },
+    { title: "MOCK ANSWERLAKE: ug_event", desc: "Search form querying the ug_event index in ANSWERLAKE to produced test data for DX4 use cases. Primarily used for validating DX4 search and export workflows before they are released.", icon: "policy", ...ANSWERLAKE, index: "ug_event", tags: ["answerlake", "summary"] },
+    { title: "MOCK ANSWERLAKE: ug_summary", desc: "Search form querying the ug_summary index in ANSWERLAKE (mock)", icon: "policy", ...ANSWERLAKE, view: "SUMMARY", index: "ug_summary", tags: ["answerlake", "summary"] },
+    { title: "MOCK ANSWERLAKE: ug_summary (fielded)", desc: "Fielded search form querying the ug_summary index in ANSWERLAKE (mock)", icon: "polyline", ...ANSWERLAKE, strategy: "Fielded Search", view: "SUMMARY", index: "ug_summary", tags: ["answerlake", "summary", "fielded"] },
+    { title: "MOCK ANSWERLAKE: ug_summary (syntax)", desc: 'Syntax search form querying the ug_summary index in ANSWERLAKE (mock). Example criteria: {"match_all": {}}', icon: "policy", ...ANSWERLAKE, strategy: "Syntax (Query DSL)", tokenization: "Not tokenized", view: "SUMMARY", index: "ug_summary", tags: ["answerlake", "summary", "syntax"] },
+    { title: "MOCK ANSWERLAKE: ug_summary ID lookup", desc: "Record ID lookup form querying the ug_summary index in ANSWERLAKE (mock). ??", icon: "policy", ...ANSWERLAKE, strategy: "Record ID Lookup", tokenization: "Not tokenized", view: "SUMMARY", index: "ug_summary", tags: ["answerlake", "summary", "id lookup"] },
+    { title: "rc-prod MOCK ANSWERLAKE: ug_event", desc: "Search form querying the ug_event index in ANSWERLAKE (mock).", icon: "policy", ...ANSWERLAKE, index: "ug_event", tags: ["answerlake", "rc-prod"] },
+    { title: "rc-prod MOCK ANSWERLAKE: ug_summary", desc: "Search form querying the ug_summary index in ANSWERLAKE (mock).", icon: "policy", ...ANSWERLAKE, view: "SUMMARY", index: "ug_summary", tags: ["answerlake", "summary", "rc-prod"] },
+    { title: "Simple Import", desc: "Dummy focus to support importing of arbitrary result sets", icon: "policy", source: "Uploaded result sets", strategy: "Import", tokenization: "Not applicable", view: "RAW", tags: ["import"] },
+  ].map((f) => ({
+    classification: "UNCLASSIFIED",
+    providedBy: "DataXplorer",
+    poc: "Contact DataXplorer Support to Help",
+    links: [
+      f.index ? `${f.index} index: field reference and example queries` : `${f.title}: getting started`,
+      `How to write ${f.strategy} queries`,
+    ],
+    ...f,
+    id: f.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+  }));
 
   /* ---------- helpers ---------- */
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const code = (s) => `<code>${esc(s)}</code>`;
+  const chips = (focus) => focus.tags.map((t) => `<span class="MuiChip-root MuiChip-outlined MuiChip-sizeSmall"><span class="MuiChip-label">${esc(t)}</span></span>`).join("");
+  const avatar = (focus) => `<div class="avatar" aria-hidden="true"><div class="gradient"></div><svg viewBox="0 0 24 24">${ICONS[focus.icon]}</svg></div>`;
 
-  function detailRows(focus) {
-    const rows = [
-      ["Focus ID", code(focus.id)],
-      ["Type", `${KIND_LABEL[focus.kind]} form`],
-      ["Data source", esc(focus.source || (focus.index ? `${focus.env ? focus.env + " " : ""}ANSWERLAKE (mock)` : "Uploaded files"))],
-    ];
-    if (focus.index) rows.push(["Index", code(focus.index)]);
-    rows.push(["Environment", esc(focus.env || "default")], ["Owner", "Data Platform team"], ["Last updated", "14 Nov 2026"]);
-    return rows;
+  // The details shown when a card expands and in the details panel. The description is always shown in full.
+  function detailsHead(focus) {
+    return `<div class="fd-head">${avatar(focus)}<div class="fd-text">
+      <h3 class="fd-title" title="${esc(focus.title)}">${esc(focus.title)}</h3>
+      <div class="fd-class">${esc(focus.classification)}</div>
+      <p class="fd-desc">${esc(focus.desc)}</p>
+      <div class="tags">${chips(focus)}</div></div></div>`;
   }
-  const fieldList = (focus) => `<ul class="field-list">${FORMS[focus.kind].map(([name, type, req]) =>
-    `<li>${esc(name)} <span class="ftype">· ${esc(type)}</span>${req ? '<span class="req">required</span>' : ""}</li>`).join("")}</ul>`;
+  function detailsBody(focus) {
+    const row = (k, v) => `<div><dt>${k}:</dt><dd>${v}</dd></div>`;
+    return `<div class="fd-body">
+      <dl class="fd-props">
+        ${row("Data source", esc(focus.source))}
+        ${row("Query strategy", esc(focus.strategy))}
+        ${row("Query string tokenization", esc(focus.tokenization))}
+        ${row("Data view", esc(focus.view))}
+      </dl>
+      <dl class="fd-props">
+        ${row("Provided by", esc(focus.providedBy))}
+        ${row("POC", esc(focus.poc))}
+        <div class="stack"><dt>More Info:</dt><dd><ul class="fd-links">${focus.links.map((l) =>
+          `<li><span class="th-icon" title="Tradecraft Hub" aria-label="Tradecraft Hub">TH</span><a href="#" data-mock-link>${esc(l)}</a></li>`).join("")}</ul></dd></div>
+      </dl></div>`;
+  }
 
   let toastTimer;
   function toast(message) {
@@ -416,6 +438,10 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
   }
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-mock-link]");
+    if (link) { e.preventDefault(); toast(`Tradecraft Hub link (mock): ${link.textContent}`); }
+  });
 
   function addRipple(button) {
     const host = button.querySelector(".MuiTouchRipple-root");
@@ -452,7 +478,8 @@
 
   /* ---------- state ---------- */
   let mode = location.hash === "#panel" ? "panel" : "expand";
-  let panelFocus = null; // focus shown in the details panel
+  let panelFocus = null;    // focus shown in the details panel
+  let expandedFocus = null; // only one card is expanded at a time
   const cards = new Map();
 
   /* ---------- cards ---------- */
@@ -499,29 +526,32 @@
     card.querySelector(".MuiSvgIcon-root").innerHTML = ICONS[focus.icon];
     card.querySelector(".MuiListItemText-root").setAttribute("aria-label", `${focus.title}: ${focus.desc}`);
     card.querySelector(".MuiListItemText-primary").textContent = focus.title;
+    card.querySelector(".MuiListItemText-primary").title = focus.title;
     card.querySelector(".MuiListItemText-secondary").textContent = focus.desc;
-    const details = card.querySelector(".card-details");
-    details.id = `details-${focus.id}`;
-    details.innerHTML = `<dl class="kv">${detailRows(focus).map(([k, v], i) => `<div${i === 0 ? ' class="wide"' : ""}><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-      <h5>Form fields <span class="ftype" style="font-weight:400;color:var(--text-muted)">(* required)</span></h5>
-      <ul class="field-chips">${FORMS[focus.kind].map(([name, type, req]) => `<li>${esc(name)}${req ? '<span class="req"> *</span>' : ""} <span class="ftype">· ${esc(type)}</span></li>`).join("")}</ul>`;
+    card.querySelector(".tags").innerHTML = chips(focus);
+
+    const drop = card.querySelector(".card-expand");
+    drop.id = `details-${focus.id}`;
+    drop.innerHTML = `<div class="fd">${detailsHead(focus)}<div class="expand-rest"><div>${detailsBody(focus)}
+      <div class="expand-foot"><button class="create-btn" type="button">${CREATE_ICON} Create query</button></div></div></div></div>`;
+
     const info = card.querySelector(".info-btn");
     info.setAttribute("aria-label", `Details for ${focus.title}`);
     card.querySelector(".star-btn").setAttribute("aria-label", `Favourite ${focus.title}`);
-    card.querySelectorAll(".create-btn").forEach((b) => b.setAttribute("aria-label", `Create query from ${focus.title}`));
+    card.querySelectorAll(".create-btn").forEach((b) => {
+      b.setAttribute("aria-label", `Create query from ${focus.title}`);
+      b.addEventListener("click", () => createQuery(focus));
+    });
     cards.set(focus.id, card);
     grid.append(card);
     paintStar(focus);
 
     addRipple(card.querySelector(".MuiListItemButton-root"));
     card.querySelector(".star-btn").addEventListener("click", () => toggleFavourite(focus));
-    card.querySelectorAll(".create-btn").forEach((b) => b.addEventListener("click", () => createQuery(focus)));
     info.addEventListener("click", () => (mode === "expand" ? toggleExpand(focus) : showInPanel(focus)));
   }
 
-  /* ---------- option 1: expand the card ---------- */
-  let expandedFocus = null; // only one card is expanded at a time
-
+  /* ---------- option 1: the card expands over the cards below ---------- */
   function toggleExpand(focus, force) {
     const card = cards.get(focus.id);
     const open = force ?? !card.classList.contains("expanded");
@@ -529,7 +559,7 @@
     card.classList.toggle("expanded", open);
     const drop = card.querySelector(".card-expand");
     drop.setAttribute("aria-hidden", String(!open));
-    card.querySelector(".info-btn").setAttribute("aria-controls", `details-${focus.id}`);
+    card.querySelector(".info-btn").setAttribute("aria-controls", drop.id);
     paintInfo(focus);
     if (open) {
       expandedFocus = focus;
@@ -557,7 +587,12 @@
     panel.classList.toggle("open", open);
     panel.inert = !open;
     railDetails.setAttribute("aria-pressed", String(open));
-    if (!open) { const was = panelFocus; panelFocus = null; if (was) { cards.get(was.id).classList.remove("selected"); paintInfo(was); } }
+    if (!open && panelFocus) {
+      const was = panelFocus;
+      panelFocus = null;
+      cards.get(was.id).classList.remove("selected");
+      paintInfo(was);
+    }
   }
 
   function renderPanel() {
@@ -566,11 +601,7 @@
       panelFoot.hidden = true;
       return;
     }
-    const f = panelFocus;
-    panelBody.innerHTML = `<h3 class="panel-title">${esc(f.title)}</h3><p class="panel-sub">${KIND_LABEL[f.kind]} form</p>
-      <dl class="kv"><dt>Description:</dt><dd>${esc(f.desc)}</dd>
-      ${detailRows(f).map(([k, v]) => `<dt>${k}:</dt><dd>${v}</dd>`).join("")}
-      <dt>Form fields:</dt><dd>${fieldList(f)}</dd></dl>`;
+    panelBody.innerHTML = `<div class="fd">${detailsHead(panelFocus)}${detailsBody(panelFocus)}</div>`;
     panelFoot.hidden = false;
     paintPanelStar();
   }
@@ -607,7 +638,7 @@
     mode = next;
     history.replaceState(null, "", next === "panel" ? "#panel" : "#expand");
     document.querySelectorAll(".mock-switch [data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
-    for (const focus of FOCI) toggleExpand(focus, false);
+    if (expandedFocus) toggleExpand(expandedFocus, false);
     setPanelOpen(false);
     FOCI.forEach(paintInfo);
   }
@@ -624,7 +655,8 @@
     const onlyFav = favOnly.getAttribute("aria-pressed") === "true";
     let shown = 0;
     for (const focus of FOCI) {
-      const match = (!q || `${focus.title} ${focus.desc}`.toLowerCase().includes(q)) && (!onlyFav || favourites.has(focus.id));
+      const text = `${focus.title} ${focus.desc} ${focus.tags.join(" ")}`.toLowerCase();
+      const match = (!q || text.includes(q)) && (!onlyFav || favourites.has(focus.id));
       cards.get(focus.id).hidden = !match;
       if (match) shown++;
     }
