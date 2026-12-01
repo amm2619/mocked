@@ -99,9 +99,9 @@ Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/
 11,1,Story,Click a tag to filter focuses by that tag,"As a user, I want to click a tag to see every focus with that tag.
 
 Acceptance criteria:
-- Clicking a tag pill on a card or in the drawer adds a tag filter, shown as a pill under the filter bar at the top.
+- Clicking a tag pill on a card or in the drawer adds that tag to the Tag group in the filter row under the filter bar.
 - The grid then shows only focuses that have that tag.
-- The pill reads ""Tag: <name>"" with a trash can button next to it (the same pills the Filter drawer uses); the trash can removes that tag filter.
+- The tag shows as a chip in the Tag group (the same groups the Filter drawer uses); its (x) removes that tag, and the group's trash can removes all tag filters.
 - Clicking a tag does not open the drawer.
 - The tag filter combines with the text and favorites-only filters.
 
@@ -213,10 +213,11 @@ Acceptance criteria:
 - The drawer has a ""Filter type"" dropdown with the options Data source and Tag.
 - Below it, a second section lists the values for the chosen filter type, taken from the focus data, each with a checkbox and the number of focuses that have it. For example, Data source lists ANSWERLAKE and FRONTIER.
 - Checking or unchecking a value filters the grid straight away.
+- A selected value shows a teal square with a dark filter (funnel) icon; an unselected value shows an empty outlined square. Rows are separated by thin dividers.
 - Within one filter type, a focus matches if it has any of the checked values. Filters of different types must all match (for example Data source: ANSWERLAKE and Tag: summary).
-- The user can add filters of more than one type: for example choose Data source: ANSWERLAKE, then switch Filter type to Tag and choose summary. Both filters apply together and each shows as its own pill.
+- The user can add filters of more than one type: for example choose Data source: ANSWERLAKE, then switch Filter type to Tag and choose summary. Both filters apply together and each type shows as its own group.
 - Checked values are kept when the user switches filter type, and the Filter type dropdown shows how many values are selected for each type (for example ""Data source · 1 selected"").
-- Each active filter shows as a pill in a row just under the filter bar, for example ""Data source: ANSWERLAKE"", with a trash can button next to it that removes that filter. The pill outline matches the filter bar's outline.
+- Active filters show in a row just under the filter bar, starting with ""Filters:"". Each filter type is one outlined group (same outline as the filter bar) holding the type name, a chip for each selected value with an (x) that removes that value, and a trash can that removes the whole filter type. This follows the filter style of the results grid.
 - The Filter button in the left toolbar does not show a count badge.
 - Each filter type has a Clear button, the drawer has Clear all, and the footer reads ""Showing N of M focuses"".
 - These filters combine with the text filter and with the Recent and favorites-only views.
