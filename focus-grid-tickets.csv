@@ -8,7 +8,7 @@ Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/
 
 Acceptance criteria:
 - Step 1, browse: the page shows all focuses as cards in a grid.
-- Step 2, narrow down: the user can type in the filter bar, click a tag to filter by it, or turn on favorites only or recent only.
+- Step 2, narrow down: the user can type in the filter bar, click a tag to filter by it, use the Filter drawer to filter by data source or tag, or turn on favorites only or recent only.
 - Step 3, inspect: clicking the info button, or clicking the card anywhere except a tag, the star or Create query, opens the details drawer for that focus.
 - Step 4, favorite (optional): the star on the card or in the drawer adds or removes the focus from favorites.
 - Step 5, create query: Create query, on the card or in the drawer, opens the focus form in the current view.
@@ -101,12 +101,12 @@ Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/
 Acceptance criteria:
 - Clicking a tag pill on a card or in the drawer adds the tag to the filter toolbar at the top.
 - The grid then shows only focuses that have that tag.
-- The tag shows in the toolbar as a removable chip; removing it clears that tag filter.
+- The tag shows in the toolbar as a removable chip reading ""Tag: <name>"" (the same chips the Filter drawer uses); removing it clears that tag filter.
 - Clicking a tag does not open the drawer.
 - The tag filter combines with the text and favorites-only filters.
 
 Notes:
-- Open question: when several tags are added, should a focus match all of them (AND) or any of them (OR)?
+- Open question: when several tags are added, should a focus match all of them (AND) or any of them (OR)? The mockup matches any of them, the same as the Filter drawer.
 
 Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,filter,tags,
 12,1,Story,Open the details drawer from the info button or a card click,"As a user, I want to open a focus's full details without leaving the page.
@@ -203,3 +203,24 @@ Acceptance criteria:
 - Older entries beyond the limit are dropped.
 
 Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,backend,api,recent
+20,1,Story,Filter drawer in the left toolbar to filter focuses by data source or tag,"As a user, I want a filter drawer so I can narrow the focuses by data source or tag.
+
+Acceptance criteria:
+- A Filter button (filter icon) sits in the left toolbar, just above Details.
+- Clicking it opens the Filters drawer on the left. Clicking it again, the X, or Esc closes it.
+- Only one drawer is open at a time: opening Filters closes Focus Details, and opening a focus's details closes Filters.
+- The drawer has a ""Filter type"" dropdown with the options Data source and Tag.
+- Below it, a second section lists the values for the chosen filter type, taken from the focus data, each with a checkbox and the number of focuses that have it. For example, Data source lists ANSWERLAKE and FRONTIER.
+- Checking or unchecking a value filters the grid straight away.
+- Within one filter type, a focus matches if it has any of the checked values. Filters of different types must all match (for example Data source: ANSWERLAKE and Tag: summary).
+- Checked values are kept when the user switches filter type.
+- Each active filter shows as a chip in the filter bar at the top, for example ""Data source: ANSWERLAKE"", with an x to remove it.
+- The Filter button shows a badge with the number of active filters.
+- Each filter type has a Clear button, the drawer has Clear all, and the footer reads ""Showing N of M focuses"".
+- These filters combine with the text filter and with the Recent and favorites-only views.
+
+Notes:
+- The mock data also has a third data source, ""Uploaded result sets"" (Simple Import). The real values come from the focus data (see the focus metadata API task).
+- Open question: confirm the matching rule (any value within a type, all types together).
+
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,filter,drawer,
