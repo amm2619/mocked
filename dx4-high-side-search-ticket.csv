@@ -1,16 +1,13 @@
 Issue Type,Summary,Description,Labels,Labels,Labels
-Story,Disable the Search button in the left toolbar on the high side version of DX4,"As a high side DX4 user, I should not be able to open Search, because it isn't supported on the high side version of DX4.
+Story,Hide the Search button in the left toolbar on the high side version of DX4,"On the high side version of DX4, Search isn't useful, so its button in the left toolbar should not be shown.
 
-Where: the Search button in the left toolbar (icon rail), above the Details button.
+Where: the Search button in the left toolbar (icon rail), above the Details button. It opens the Search drawer.
 
 Acceptance criteria:
-- On the high side version of DX4, the Search button in the left toolbar is disabled.
-- It stays visible but looks disabled (dimmed), like other disabled controls in DX4.
-- It cannot be activated by mouse click or by keyboard (Enter/Space), and is marked as disabled for screen readers (aria-disabled).
-- Hovering it shows a tooltip explaining why, for example ""Search isn't available on the high side"".
-- On the low side, the Search button works exactly as it does today.
-- Whether Search is disabled comes from the deployment's configuration (for example a feature flag), not a separate build.
+- On the high side, the Search button is not shown in the left toolbar, and the buttons below it move up to close the gap.
+- There is no other way to open the Search drawer on the high side.
+- On the low side, the Search button and drawer work exactly as they do today.
+- DX4's existing high side / low side setting decides which applies.
 
 Notes:
-- Open question: should going straight to the Search page by its URL on the high side also be blocked (for example redirect to Focuses)?
-- Open question: confirm the tooltip wording.",dx4,high-side,search
+- Search is a drawer, not a standalone page, so there is no direct URL to block.",dx4,high-side,search
