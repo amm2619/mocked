@@ -207,7 +207,7 @@ Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/
 20,1,Story,Filter drawer in the left toolbar to filter focuses by data source or tag,"As a user, I want a filter drawer so I can narrow the focuses by data source or tag.
 
 Acceptance criteria:
-- A Filter button (filter icon) sits in the left toolbar, just above Details.
+- A Filter button sits in the left toolbar, just above Details, using the Material UI filled filter icon (FilterAlt, the funnel) in white.
 - Clicking it opens the Filters drawer on the left. Clicking it again, the X, or Esc closes it.
 - Only one drawer is open at a time: opening Filters closes Focus Details, and opening a focus's details closes Filters.
 - The drawer has a ""Filter type"" dropdown with the options Data source and Tag.
