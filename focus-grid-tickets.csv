@@ -252,15 +252,17 @@ See attached mockup.",focus-browser,filter,tags,
 23,6,Sub-task,"Suggestions under the filter bar: search the text everywhere, in tags or in data sources","As a user, I want to choose where my search text applies, so I can narrow the focuses by tag or data source right from the filter bar.
 
 Acceptance criteria:
-- While the filter bar has focus and text in it, a list opens just under it (left-aligned, up to 480px wide) with three options, each with an icon: ""Search <text> everywhere"" (search icon), ""Search <text> in tags"" (tag icon) and ""Search <text> in data sources"" (data source icon). The typed text is shown in bold.
+- While the filter bar has focus and text in it, a list opens just under it (left-aligned, up to 480px wide) under the heading ""Add a filter"", with three options: ""Search <text> everywhere"", ""Search <text> in tags"" and ""Search <text> in data sources"". The typed text is shown in bold.
+- The list looks like the app's existing search list: #0a0a0a background, 2px #196d6d border with rounded corners, the heading on a #1a1a1a band in grey bold text, and white Material UI icons: Search (everywhere), LocalOfferOutlined (tags) and Storage (data sources).
+- Each option has two lines: the option on the first line, and on the second, in grey, how many focuses it would show (""8 focuses"", ""1 focus"", ""No focuses"").
+- The highlighted option (by hover or arrow keys) gets the same background as the existing search list's hover: #196d6d14.
 - Everywhere means title, full description, tags and data source, with every word appearing somewhere in any order (same as the text filter). In tags means any tag that contains the text. In data sources means the data source name contains the text. All ignore upper/lower case.
-- Each option shows, on the right, how many focuses it would show, counting the pills already on and the Recent or favorites-only view. An option with 0 can still be picked.
+- The counts include the pills already on and the Recent or favorites-only view. An option with no focuses can still be picked.
 - The first option (everywhere) is highlighted when the list opens, so Enter searches everywhere.
 - Up/Down arrows move the highlight (wrapping at the ends). Hovering an option highlights it. Enter or a click picks the highlighted option.
 - Picking an option adds the text as a pill of that type (Everywhere, Tag or Data source; see the filter pills sub-task), clears the box and keeps focus in it, ready for the next one.
 - The same pill can't be added twice (same type and text, ignoring case).
 - Esc closes the list and leaves the text in the box; a second Esc clears the text. Clicking elsewhere or tabbing away also closes the list. It opens again when the user goes back to the box with text in it.
-- A hint line at the bottom of the list reads: ""Up Down to choose · Enter to add as a filter · Esc to close"" (shown with arrow keys).
 - While the list is open, the grid already filters by the text (everywhere), as the text filter does.
 
 Notes:

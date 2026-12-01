@@ -123,25 +123,21 @@
   .link-btn:hover { text-decoration: underline; }
   .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
-  /* ---------- suggestions under the filter bar (like the app's search bar) ---------- */
+  /* ---------- suggestions under the filter bar: same look as the app's search list ---------- */
   .suggest {
     position: absolute; top: calc(100% + 4px); left: -1px; z-index: 6; width: min(480px, calc(100% + 2px));
-    border-radius: 4px; background: #2b2b2b; overflow: hidden; /* Material UI dark paper, raised */
-    box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+    border: 2px solid #196d6d; border-radius: 10px; background: #0a0a0a; overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
   }
-  .suggest ul { list-style: none; margin: 0; padding: 6px 0; }
-  .sg-option {
-    display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 6px 16px;
-    font-size: 14px; color: var(--text-secondary); cursor: pointer;
-  }
-  .sg-option svg { flex: none; width: 20px; height: 20px; color: var(--text-muted); }
-  .sg-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sg-option b { color: #fff; font-weight: 600; }
-  .sg-option .count { margin-left: auto; padding-left: 12px; color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
-  .sg-option[aria-selected="true"] { background: rgba(255, 255, 255, 0.09); } /* highlighted: mouse or arrow keys */
-  .sg-option[aria-selected="true"] svg { color: var(--text-secondary); }
-  .sg-hint { padding: 7px 16px 8px; border-top: 1px solid var(--divider); font-size: 12px; color: var(--text-muted); }
-  .sg-hint kbd { font: inherit; padding: 0 4px; border: 1px solid #4a4a4a; border-radius: 3px; color: var(--text-secondary); }
+  .sg-head { padding: 7px 16px 8px; background: #1a1a1a; color: #b7b7b7; font: 600 13px/1.3 var(--font); }
+  .suggest ul { list-style: none; margin: 0; padding: 0; }
+  .sg-option { display: flex; align-items: center; gap: 16px; padding: 7px 16px 8px; cursor: pointer; }
+  .sg-option svg { flex: none; width: 22px; height: 22px; color: #fff; } /* Material UI icons */
+  .sg-lines { min-width: 0; }
+  .sg-text { display: block; color: #fff; font: 400 15px/1.35 var(--font); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sg-text b { font-weight: 700; }
+  .sg-count { display: block; color: #9e9e9e; font: 400 13.5px/1.35 var(--font); }
+  .sg-option[aria-selected="true"] { background: #196d6d14; } /* highlighted (hover or arrow keys): the app's search list hover */
 
   /* active filters, under the filter bar: "Filters:" then one outlined group per filter type,
      with a chip per value (x removes that value) and a trash can that removes the whole type */
@@ -423,8 +419,8 @@
       <svg class="star-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
     </button>
     <div class="suggest" id="suggest" hidden>
-      <ul role="listbox" id="suggest-list" aria-label="Filter suggestions"></ul>
-      <div class="sg-hint" aria-hidden="true"><kbd>↑</kbd> <kbd>↓</kbd> to choose · <kbd>Enter</kbd> to add as a filter · <kbd>Esc</kbd> to close</div>
+      <div class="sg-head" id="suggest-head">Add a filter</div>
+      <ul role="listbox" id="suggest-list" aria-labelledby="suggest-head"></ul>
     </div>
   </div>
   <div class="filter-pills" id="active-filters" aria-label="Active filters"></div>
@@ -466,6 +462,7 @@
     explore: '<path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m2.19 12.19L6 18l3.81-8.19L18 6z"/>',
   };
   const STAR_ICONS = '<svg class="star-outline" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 9.24-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28z"/></svg><svg class="star-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+  // Material UI icons: Search, LocalOfferOutlined (tag), Storage (data source)
   const SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>';
   const TAG_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.41 11.58-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58s1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41s-.23-1.06-.59-1.42M13 20.01 4 11V4h7v-.01l9 9z"/><circle cx="6.5" cy="6.5" r="1.5"/></svg>';
   const SOURCE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20v-4H2zm2-3h2v2H4zM2 4v4h20V4zm4 3H4V5h2zm-4 7h20v-4H2zm2-3h2v2H4z"/></svg>';
@@ -881,8 +878,9 @@
     suggestList.innerHTML = OPTION_TYPES.map((type, i) => {
       const t = FILTER_TYPES[type];
       const n = base.filter((f) => t.test(f, text)).length;
+      const count = n ? `${n} focus${n === 1 ? "" : "es"}` : "No focuses";
       return `<li class="sg-option" role="option" id="sg-${type}" data-type="${type}" aria-selected="${i === active}">
-        ${t.icon}<span class="sg-text">Search <b>${esc(text)}</b> ${t.option}</span><span class="count" aria-label="${n} focuses">${n}</span></li>`;
+        ${t.icon}<span class="sg-lines"><span class="sg-text">Search <b>${esc(text)}</b> ${t.option}</span><span class="sg-count">${count}</span></span></li>`;
     }).join("");
     suggest.hidden = false;
     filterInput.setAttribute("aria-expanded", "true");
