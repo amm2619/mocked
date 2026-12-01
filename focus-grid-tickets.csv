@@ -8,7 +8,7 @@ Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/
 
 Acceptance criteria:
 - Step 1, browse: the page shows all focuses as cards in a grid.
-- Step 2, narrow down: the user can type in the filter bar, click a tag to filter by it, or turn on favorites only.
+- Step 2, narrow down: the user can type in the filter bar, click a tag to filter by it, or turn on favorites only or recent only.
 - Step 3, inspect: clicking the info button, or clicking the card anywhere except a tag, the star or Create query, opens the details drawer for that focus.
 - Step 4, favorite (optional): the star on the card or in the drawer adds or removes the focus from favorites.
 - Step 5, create query: Create query, on the card or in the drawer, opens the focus form in the current view.
@@ -83,6 +83,7 @@ Acceptance criteria:
 - A star toggle at the right end of the filter bar shows favorites only.
 - When on, the star is white filled and only favorited focuses are shown.
 - It combines with the text and tag filters.
+- Turning it on turns off the Recent filter (only one quick view at a time).
 - With no favorites, the grid shows: ""No favorites yet. Hover a card and select its star.""
 
 Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,favorites,filter,
@@ -176,3 +177,29 @@ Acceptance criteria:
 - Changes made from a card or the drawer are saved immediately.
 
 Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,backend,api,favorites
+18,1,Story,Recent button in the filter bar to show recently used focuses,"As a user, I want to jump back to the focuses I used most recently.
+
+Acceptance criteria:
+- A Recent button (clock icon) sits in the filter bar, just left of the favorites star.
+- Turning it on shows only the user's recently used focuses, most recent first.
+- Each card shows when it was last used, for example ""Used 2 hours ago"".
+- A focus counts as used when the user creates a query from it; it moves to the top of Recent.
+- Recent keeps the user's last 10 focuses.
+- Recent and favorites-only are quick views: turning one on turns the other off.
+- Recent combines with the text and tag filters.
+- When on, the button is highlighted and its tooltip reads ""Show all""; when off, ""Show recently used"".
+- With no recent focuses, the grid shows: ""No recently used focuses yet. Focuses you create queries from will show here.""
+
+Notes:
+- Open question: should opening a focus's details also count as using it, or only creating a query?
+- Open question: confirm the limit of 10 recent focuses.
+
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,filter,recent,
+19,1,Task,API: record and return recently used focuses per user,"Recent must be stored per user and kept between sessions and devices.
+
+Acceptance criteria:
+- Record a use (focus and time) when the user creates a query from a focus.
+- Return the user's recently used focuses with their last-used time, most recent first, up to the limit.
+- Older entries beyond the limit are dropped.
+
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,backend,api,recent

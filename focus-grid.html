@@ -101,12 +101,16 @@
   .filter input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: 400 14px var(--font); }
   .filter input::placeholder { color: rgba(255, 255, 255, 0.5); }
   .filter input::-webkit-search-cancel-button { filter: invert(1) opacity(.6); cursor: pointer; }
-  .filter-star {
+  .filter-star, .filter-toggle {
     position: relative; flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; display: grid; place-items: center;
     background: transparent; color: #fff; cursor: pointer;
   }
-  .filter-star svg { width: 20px; height: 20px; }
-  .filter-star:hover { background: rgba(255, 255, 255, 0.08); }
+  :is(.filter-star, .filter-toggle) svg { width: 20px; height: 20px; }
+  :is(.filter-star, .filter-toggle):hover { background: rgba(255, 255, 255, 0.08); }
+  :is(.filter-star, .filter-toggle)[aria-pressed="true"] { background: rgba(255, 255, 255, 0.16); }
+  .filter-star { margin-left: -4px; } /* keep the two quick filters together */
+  .used-ago { display: none; margin-left: auto; align-self: center; padding-left: 8px; font-size: 12.5px; color: var(--text-muted); white-space: nowrap; }
+  .grid.recent-mode .used-ago { display: inline; }
 
   /* ---------- grid ---------- */
   .grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); }
@@ -179,7 +183,7 @@
   .icon-btn svg { width: 18px; height: 18px; }
   .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
   .info-btn[aria-expanded="true"], .info-btn.active { background: rgba(129, 182, 182, 0.22); color: #fff; }
-  :is(.icon-btn, .create-btn, .panel-btn, .filter-star, .rail-btn, .mock-switch button):focus-visible, .fd a:focus-visible {
+  :is(.icon-btn, .create-btn, .panel-btn, .filter-star, .filter-toggle, .rail-btn, .mock-switch button):focus-visible, .fd a:focus-visible {
     outline: 2px solid var(--accent); outline-offset: 1px;
   }
   .star-filled { display: none; }
@@ -325,6 +329,9 @@
   <div class="filter" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>
     <input type="search" id="filter" placeholder="Filter" aria-label="Filter foci" autocomplete="off">
+    <button class="filter-toggle" id="recent-only" type="button" aria-pressed="false" aria-label="Show recently used focuses" data-tip="Show recently used">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"/></svg>
+    </button>
     <button class="filter-star" id="favorites-only" type="button" aria-pressed="false" aria-label="Show favorites only" data-tip="Show favorites only">
       <svg class="star-outline" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 9.24-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28z"/></svg>
       <svg class="star-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
@@ -478,6 +485,35 @@
   try { favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY)) ?? DEFAULT_FAVS); } catch { favorites = new Set(DEFAULT_FAVS); }
   const saveFavorites = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch { /* fine without it */ } };
 
+  /* ---------- recently used focuses (remembered in this browser) ---------- */
+  // "Used" means the user created a query from the focus. Seeded with a few so the view isn't empty.
+  const RECENT_KEY = "focusGridMock.recent";
+  const RECENT_LIMIT = 10;
+  const HOUR = 3600e3;
+  const DEFAULT_RECENT = {
+    "mock-answerlake-ug-event": Date.now() - 2 * HOUR,
+    "mock-answerlake-cs-geo-summary-fielded": Date.now() - 26 * HOUR,
+    "mock-answerlake-ug-summary-syntax": Date.now() - 3 * 24 * HOUR,
+    "frontier": Date.now() - 8 * 24 * HOUR,
+  };
+  let recent;
+  try { recent = JSON.parse(localStorage.getItem(RECENT_KEY)) ?? DEFAULT_RECENT; } catch { recent = DEFAULT_RECENT; }
+  const saveRecent = () => { try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch { /* fine without it */ } };
+  function markUsed(focus) {
+    recent[focus.id] = Date.now();
+    recent = Object.fromEntries(Object.entries(recent).sort((a, b) => b[1] - a[1]).slice(0, RECENT_LIMIT));
+    saveRecent();
+  }
+  function ago(ts) {
+    const min = Math.round((Date.now() - ts) / 60000);
+    if (min < 1) return "just now";
+    if (min < 60) return `${min} min ago`;
+    const h = Math.round(min / 60);
+    if (h < 24) return `${h} hour${h > 1 ? "s" : ""} ago`;
+    const d = Math.round(h / 24);
+    return `${d} day${d > 1 ? "s" : ""} ago`;
+  }
+
   /* ---------- state ---------- */
   let mode = location.hash === "#panel" ? "panel" : "expand";
   let panelFocus = null;    // focus shown in the details panel
@@ -520,7 +556,11 @@
     applyFilter();
   }
 
-  const createQuery = (focus) => toast(`Create query from ${focus.title} (mock action)`);
+  function createQuery(focus) {
+    markUsed(focus);
+    toast(`Create query from ${focus.title} (mock action). Added to Recent.`);
+    applyFilter();
+  }
 
   for (const focus of FOCI) {
     const card = template.content.firstElementChild.cloneNode(true);
@@ -530,7 +570,7 @@
     card.querySelector(".MuiListItemText-primary").textContent = focus.title;
     card.querySelector(".MuiListItemText-primary").title = focus.title;
     card.querySelector(".MuiListItemText-secondary").textContent = focus.desc;
-    card.querySelector(".tags").innerHTML = chips(focus);
+    card.querySelector(".tags").innerHTML = chips(focus) + '<span class="used-ago"></span>';
 
     const drop = card.querySelector(".card-expand");
     drop.id = `details-${focus.id}`;
@@ -654,35 +694,60 @@
   /* ---------- filter ---------- */
   const filterInput = document.getElementById("filter");
   const favOnly = document.getElementById("favorites-only");
+  const recentOnly = document.getElementById("recent-only");
   const empty = document.createElement("p");
   empty.className = "empty";
+  const isOn = (btn) => btn.getAttribute("aria-pressed") === "true";
 
   function applyFilter() {
     const q = filterInput.value.trim().toLowerCase();
-    const onlyFav = favOnly.getAttribute("aria-pressed") === "true";
+    const onlyFav = isOn(favOnly);
+    const onlyRecent = isOn(recentOnly);
+    grid.classList.toggle("recent-mode", onlyRecent);
+
+    // Recent shows the most recently used first; otherwise the normal order.
+    const order = onlyRecent ? [...FOCI].sort((a, b) => (recent[b.id] || 0) - (recent[a.id] || 0)) : FOCI;
+    const inDom = [...grid.querySelectorAll(":scope > .MuiCard-root")].map((c) => c.dataset.focus);
+    if (order.some((f, i) => f.id !== inDom[i])) order.forEach((f) => grid.append(cards.get(f.id)));
+
     let shown = 0;
-    for (const focus of FOCI) {
+    for (const focus of order) {
+      const card = cards.get(focus.id);
       const text = `${focus.title} ${focus.desc} ${focus.tags.join(" ")}`.toLowerCase();
-      const match = (!q || text.includes(q)) && (!onlyFav || favorites.has(focus.id));
-      cards.get(focus.id).hidden = !match;
+      const match = (!q || text.includes(q)) && (!onlyFav || favorites.has(focus.id)) && (!onlyRecent || recent[focus.id]);
+      card.hidden = !match;
       if (match) shown++;
+      if (match && onlyRecent) card.querySelector(".used-ago").textContent = `Used ${ago(recent[focus.id])}`;
     }
     empty.remove();
     if (!shown) {
       empty.textContent = onlyFav && !favorites.size
         ? "No favorites yet. Hover a card and select its star."
-        : `No foci match${q ? ` “${filterInput.value.trim()}”` : ""}${onlyFav ? " in your favorites" : ""}.`;
+        : onlyRecent && !Object.keys(recent).length
+          ? "No recently used focuses yet. Focuses you create queries from will show here."
+          : `No foci match${q ? ` “${filterInput.value.trim()}”` : ""}${onlyFav ? " in your favorites" : onlyRecent ? " in your recent focuses" : ""}.`;
       grid.append(empty);
     }
   }
-  filterInput.addEventListener("input", applyFilter);
-  favOnly.addEventListener("click", () => {
-    const on = favOnly.getAttribute("aria-pressed") !== "true";
-    favOnly.setAttribute("aria-pressed", String(on));
-    favOnly.dataset.tip = on ? "Show all" : "Show favorites only";
-    favOnly.setAttribute("aria-label", on ? "Show all foci" : "Show favorites only");
+
+  // Favorites and Recent are quick views: turning one on turns the other off.
+  function setQuickView(btn, on) {
+    for (const b of [favOnly, recentOnly]) {
+      const active = b === btn && on;
+      b.setAttribute("aria-pressed", String(active));
+      if (b === favOnly) {
+        b.dataset.tip = active ? "Show all" : "Show favorites only";
+        b.setAttribute("aria-label", active ? "Show all foci" : "Show favorites only");
+      } else {
+        b.dataset.tip = active ? "Show all" : "Show recently used";
+        b.setAttribute("aria-label", active ? "Show all foci" : "Show recently used focuses");
+      }
+    }
     applyFilter();
-  });
+  }
+  filterInput.addEventListener("input", applyFilter);
+  favOnly.addEventListener("click", () => setQuickView(favOnly, !isOn(favOnly)));
+  recentOnly.addEventListener("click", () => setQuickView(recentOnly, !isOn(recentOnly)));
   addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== filterInput) { e.preventDefault(); filterInput.focus(); }
     if (e.key === "Escape" && expandedFocus) {
