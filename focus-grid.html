@@ -31,6 +31,10 @@
     --avatar-from: #81b6b6;
     --avatar-to: #0c3b3b;
     --star: #ffffff;
+    --cta-bg: #2b7572;        /* Create query: opaque teal with cream text (4.6:1 contrast) */
+    --cta-bg-hover: #2f7d79;
+    --cta-border: #5aa7a3;    /* lighter edge so it stands out on the teal selected card */
+    --cream: #f4ecd6;
     --nav-indicator: #1e88e5;
     --font: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
     color-scheme: dark;
@@ -184,12 +188,12 @@
   :is(.star-btn, .filter-star, .fd-star)[aria-pressed="true"] .star-outline { display: none; }
   .create-btn {
     position: relative; height: 28px; padding: 0 10px 0 6px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
-    font: 600 13px/1 var(--font); color: var(--accent-text);
-    background: color-mix(in srgb, var(--accent) 16%, var(--surface));
-    border: 1px solid rgba(129, 182, 182, 0.5); border-radius: 4px; transition: background-color 120ms ease;
+    font: 600 13px/1 var(--font); color: var(--cream);
+    background: var(--cta-bg); border: 1px solid var(--cta-border); border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); transition: background-color 120ms ease;
   }
   .create-btn svg { width: 18px; height: 18px; }
-  .create-btn:hover { background: color-mix(in srgb, var(--accent) 28%, var(--surface)); color: #fff; }
+  .create-btn:hover { background: var(--cta-bg-hover); }
 
   /* hidden until the card is hovered, focused or open; a favorited star always shows */
   .info-btn, .star-btn, .actions-bottom { opacity: 0; transition: opacity 150ms ease, transform 150ms ease; }
@@ -256,8 +260,8 @@
   }
   .panel-btn svg { width: 18px; height: 18px; }
   .panel-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--text-primary); }
-  .panel-btn.primary { margin-left: auto; background: var(--accent); border-color: var(--accent); color: #0c2b2b; }
-  .panel-btn.primary:hover { background: #95c6c6; }
+  .panel-btn.primary { margin-left: auto; background: var(--cta-bg); border-color: var(--cta-border); color: var(--cream); }
+  .panel-btn.primary:hover { background: var(--cta-bg-hover); color: var(--cream); }
 
   /* ---------- mockup-only controls (not part of the design) ---------- */
   .mock-switch {
