@@ -168,6 +168,7 @@ Acceptance criteria:
 - Each focus returns: icon, title, classification, description, tags.
 - Each focus returns: data source, query strategy, query string tokenization, data view.
 - Each focus returns: provided by, POC, and a list of More Info links (title and URL).
+- The Filter drawer can get the full list of data sources (about 650) and tags, each with how many focuses use it. Consider server-side search if the list is too big to send at once.
 
 Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,backend,api,
 17,1,Task,API: save and load favorite focuses per user,"Favorites must be stored per user and kept between sessions and devices.
@@ -212,6 +213,11 @@ Acceptance criteria:
 - Only one drawer is open at a time: opening Filters closes Focus Details, and opening a focus's details closes Filters.
 - The drawer has a ""Filter type"" dropdown with the options Data source and Tag.
 - Below it, a second section lists the values for the chosen filter type, taken from the focus data, each with a checkbox and the number of focuses that have it. For example, Data source lists ANSWERLAKE and FRONTIER.
+- Above the value list is a Search field (""Search data sources"" / ""Search tags""), styled like the app's other Search fields. Typing narrows the list to values containing the text, case-insensitive. DX4 has about 650 data sources, so the list must not depend on scrolling alone.
+- The list shows a total (""650 data sources"") or, while searching, how many match (""3 of 650 data sources match""), and a message when nothing matches.
+- Selected values are listed first, so they stay easy to find in a long list.
+- The list scrolls inside the drawer while the Filter type, the Search field and the footer stay in view.
+- Pressing Esc in a Search field that has text clears the text instead of closing the drawer.
 - Checking or unchecking a value filters the grid straight away.
 - A selected value shows a teal square with a dark filter (funnel) icon; an unselected value shows an empty outlined square. Rows are separated by thin dividers.
 - Within one filter type, a focus matches if it has any of the checked values. Filters of different types must all match (for example Data source: ANSWERLAKE and Tag: summary).

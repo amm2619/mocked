@@ -119,6 +119,22 @@
   .fp-box svg { width: 14px; height: 14px; }
   .fp-option input:checked + .fp-box { background: var(--filter-on); border-color: var(--filter-on); color: #141414; } /* teal tile, dark funnel */
   .fp-option input:focus-visible + .fp-box { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* search for the value list (DX4 has ~650 data sources); styled like the app's Search fields */
+  .panel-body.is-filters { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+  .panel-body.is-filters .fp { flex: 1; min-height: 0; display: flex; flex-direction: column; padding-bottom: 0; }
+  .fp-search { position: relative; margin: 8px 0 6px; }
+  .fp-search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; color: rgba(255, 255, 255, 0.5); pointer-events: none; }
+  .fp-search input {
+    width: 100%; height: 38px; padding: 0 10px 0 38px; border: 1px solid var(--field-border); border-radius: 4px;
+    background: #1b1b1b; color: var(--text-primary); font: 400 14px var(--font);
+  }
+  .fp-search input::placeholder { color: rgba(255, 255, 255, 0.5); }
+  .fp-search input:hover { border-color: #5a5a5a; }
+  .fp-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(129, 182, 182, 0.3); }
+  .fp-search input::-webkit-search-cancel-button { filter: invert(1) opacity(.6); cursor: pointer; }
+  .fp-total { margin: 2px 0 6px; font-size: 12.5px; color: var(--text-muted); }
+  .panel-body.is-filters .fp-values { flex: 1; min-height: 0; overflow-y: auto; margin-bottom: 0; }
+  .fp-none { padding: 14px 8px; color: var(--text-secondary); font-size: 14px; }
   .fp-option .count { margin-left: auto; color: var(--text-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
   .link-btn { border: 0; background: none; padding: 2px 4px; border-radius: 4px; color: var(--accent-text); font: 600 13px var(--font); cursor: pointer; }
   .link-btn:hover { text-decoration: underline; }
@@ -734,6 +750,7 @@
 
   function renderPanel() {
     filtersFoot.hidden = true;
+    panelBody.classList.remove("is-filters");
     if (!panelFocus) {
       panelBody.innerHTML = '<p class="panel-empty">Select the <strong>ⓘ</strong> button on a focus to see its details here.</p>';
       panelFoot.hidden = true;
@@ -775,19 +792,25 @@
 
   /* ---------- filter drawer ---------- */
   const FILTER_TYPES = {
-    source: { label: "Data source", values: (f) => [f.source] },
-    tag: { label: "Tag", values: (f) => f.tags },
+    source: { label: "Data source", plural: "data sources", values: (f) => [f.source] },
+    tag: { label: "Tag", plural: "tags", values: (f) => f.tags },
   };
   const selectedFilters = { source: new Set(), tag: new Set() };
   let filterType = "source";
   let lastShown = FOCI.length;
 
   // Values come from the focus data, with how many focuses have each one.
+  // DX4 has about 650 data sources. The mock only has 3 with focuses, so pad the list with
+  // placeholder sources (no focuses) to show how the search copes with a long list.
+  const MOCK_EXTRA_SOURCES = Array.from({ length: 647 }, (_, i) => `MOCK_SOURCE_${String(i + 1).padStart(3, "0")}`);
+
   function filterOptions(type) {
     const counts = new Map();
     for (const f of FOCI) for (const v of FILTER_TYPES[type].values(f)) counts.set(v, (counts.get(v) || 0) + 1);
+    if (type === "source") for (const v of MOCK_EXTRA_SOURCES) if (!counts.has(v)) counts.set(v, 0);
     return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }
+  let valueQuery = ""; // text typed in the drawer's search, for the current filter type
   // Within a filter type a focus may match any selected value; different types must all match.
   const matchesDrawerFilters = (focus) => Object.entries(selectedFilters).every(([type, set]) =>
     !set.size || FILTER_TYPES[type].values(focus).some((v) => set.has(v)));
@@ -796,6 +819,7 @@
   function renderFilters() {
     panelFoot.hidden = true;
     filtersFoot.hidden = false;
+    panelBody.classList.add("is-filters");
     const t = FILTER_TYPES[filterType];
     panelBody.innerHTML = `<div class="fp">
       <label class="fp-label" for="fp-type">Filter type</label>
@@ -803,25 +827,51 @@
         `<option value="${k}"${k === filterType ? " selected" : ""}>${FILTER_TYPES[k].label}</option>`).join("")}</select>
       <div class="fp-values-head"><span class="fp-label" id="fp-values-label">${t.label}</span>
         <button class="link-btn" type="button" id="fp-clear-type">Clear</button></div>
-      <ul class="fp-values" aria-labelledby="fp-values-label">${filterOptions(filterType).map(([v, n]) =>
-        `<li><label class="fp-option"><input type="checkbox" value="${esc(v)}"${selectedFilters[filterType].has(v) ? " checked" : ""}>
-          <span class="fp-box" aria-hidden="true">${FUNNEL_ICON}</span><span>${esc(v)}</span><span class="count" aria-label="${n} focuses">${n}</span></label></li>`).join("")}</ul>
+      <div class="fp-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>
+        <input type="search" id="fp-search" placeholder="Search ${t.plural}" aria-label="Search ${t.plural}" autocomplete="off"></div>
+      <p class="fp-total" id="fp-total" aria-live="polite"></p>
+      <ul class="fp-values" id="fp-values" aria-labelledby="fp-values-label"></ul>
     </div>`;
+    const search = panelBody.querySelector("#fp-search");
+    search.value = valueQuery;
+    search.addEventListener("input", () => { valueQuery = search.value; renderValueList(); });
     panelBody.querySelector("#fp-type").addEventListener("change", (e) => {
       filterType = e.target.value;
+      valueQuery = "";
       renderFilters();
       panelBody.querySelector("#fp-type").focus();
     });
-    panelBody.querySelectorAll(".fp-option input").forEach((box) => box.addEventListener("change", () => {
+    panelBody.querySelector("#fp-values").addEventListener("change", (e) => {
+      const box = e.target;
       box.checked ? selectedFilters[filterType].add(box.value) : selectedFilters[filterType].delete(box.value);
       applyFilter();
-    }));
+    });
     panelBody.querySelector("#fp-clear-type").addEventListener("click", () => {
       selectedFilters[filterType].clear();
       applyFilter();
       renderFilters();
     });
+    renderValueList();
     updateFilterUI();
+  }
+
+  // Selected values first, then the rest; the search matches anywhere in the name.
+  function renderValueList() {
+    const list = document.getElementById("fp-values");
+    if (!list) return;
+    const t = FILTER_TYPES[filterType];
+    const sel = selectedFilters[filterType];
+    const all = filterOptions(filterType);
+    const q = valueQuery.trim().toLowerCase();
+    const shown = all.filter(([v]) => !q || v.toLowerCase().includes(q))
+      .sort((a, b) => (sel.has(b[0]) - sel.has(a[0])));
+    list.innerHTML = shown.length
+      ? shown.map(([v, n]) => `<li><label class="fp-option"><input type="checkbox" value="${esc(v)}"${sel.has(v) ? " checked" : ""}>
+          <span class="fp-box" aria-hidden="true">${FUNNEL_ICON}</span><span>${esc(v)}</span><span class="count" aria-label="${n} focuses">${n}</span></label></li>`).join("")
+      : `<li class="fp-none">No ${t.plural} match “${esc(valueQuery.trim())}”.</li>`;
+    document.getElementById("fp-total").textContent = q
+      ? `${shown.length} of ${all.length} ${t.plural} match`
+      : `${all.length} ${t.plural}`;
   }
 
   function removeFilter(type, value) {
@@ -957,12 +1007,13 @@
   favOnly.addEventListener("click", () => setQuickView(favOnly, !isOn(favOnly)));
   recentOnly.addEventListener("click", () => setQuickView(recentOnly, !isOn(recentOnly)));
   addEventListener("keydown", (e) => {
-    if (e.key === "/" && document.activeElement !== filterInput) { e.preventDefault(); filterInput.focus(); }
+    if (e.key === "/" && !e.target.closest("input, textarea, select")) { e.preventDefault(); filterInput.focus(); }
     if (e.key === "Escape" && expandedFocus) {
       const f = expandedFocus;
       toggleExpand(f, false);
       cards.get(f.id).querySelector(".info-btn").focus();
     }
+    if (e.key === "Escape" && e.target.id === "fp-search" && e.target.value) return; // Esc clears the search first
     if (e.key === "Escape" && panelView && document.activeElement !== filterInput) closePanel();
   });
 
