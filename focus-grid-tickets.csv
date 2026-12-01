@@ -70,17 +70,7 @@ Acceptance criteria:
 - The drawer star and the card star always stay in sync.
 
 See attached mockup.",focus-browser,favorites,drawer,
-7,1,Story,Favorites-only filter in the filter bar,"As a user, I want to show only my favorite focuses.
-
-Acceptance criteria:
-- A star toggle at the right end of the filter bar shows favorites only.
-- When on, the star is filled teal on a faint teal circle, and only favorited focuses are shown.
-- It combines with the text and tag filters.
-- Turning it on turns off the Recent filter (only one quick view at a time).
-- With no favorites, the grid shows: ""No favorites yet. Hover a card and select its star.""
-
-See attached mockup.",focus-browser,favorites,filter,
-8,1,Story,Filter focuses by text,"As a user, I want to type in the filter bar to narrow the focuses.
+7,1,Story,Filter focuses by text,"As a user, I want to type in the filter bar to narrow the focuses.
 
 Acceptance criteria:
 - Typing filters cards by title, full description (not just the two visible lines), tags and data source, ignoring upper/lower case.
@@ -89,7 +79,7 @@ Acceptance criteria:
 - Clearing the field shows all focuses again.
 
 See attached mockup.",focus-browser,filter,,
-9,1,Story,Click a tag to filter focuses by that tag,"As a user, I want to click a tag to see every focus with that tag.
+8,1,Story,Click a tag to filter focuses by that tag,"As a user, I want to click a tag to see every focus with that tag.
 
 Acceptance criteria:
 - Clicking a tag pill on a card or in the drawer adds that tag to the Tag group in the filter row under the filter bar.
@@ -101,7 +91,7 @@ Acceptance criteria:
 - The tag filter combines with the text and favorites-only filters.
 
 See attached mockup.",focus-browser,filter,tags,
-10,1,Story,Open the details drawer from the info button or a card click,"As a user, I want to open a focus's full details without leaving the page.
+9,1,Story,Open the details drawer from the info button or a card click,"As a user, I want to open a focus's full details without leaving the page.
 
 Acceptance criteria:
 - Clicking the info button on a card opens the details drawer for that focus.
@@ -115,7 +105,7 @@ Acceptance criteria:
 - The drawer always takes its own space and pushes the grid, even in a narrow window.
 
 See attached mockup.",focus-browser,drawer,,
-11,1,Story,Details drawer content,"As a user, I want the drawer to show everything I need to know about a focus.
+10,1,Story,Details drawer content,"As a user, I want the drawer to show everything I need to know about a focus.
 
 Acceptance criteria:
 - Header: focus icon and title on one line, with the classification as a subheading below the title, shown with DX4's existing classification marking style.
@@ -133,7 +123,7 @@ Notes:
 - Example values: Data source: ANSWERLAKE; Query strategy: Component Search (All); Query string tokenization: Tokenized; Data view: RAW; Provided by: DataXplorer; POC: Contact DataXplorer Support to Help.
 
 See attached mockup.",focus-browser,drawer,,
-12,1,Story,CREATE QUERY opens the focus form in the current view,"As a user, I want CREATE QUERY to take me straight to the focus form without leaving the page.
+11,1,Story,CREATE QUERY opens the focus form in the current view,"As a user, I want CREATE QUERY to take me straight to the focus form without leaving the page.
 
 Acceptance criteria:
 - CREATE QUERY on a card (hover or selected) and in the drawer opens DX4's existing focus form for that focus.
@@ -146,7 +136,7 @@ Acceptance criteria:
 - Clicking CREATE QUERY does not open the drawer.
 
 See attached mockup.",focus-browser,create-query,workflow,
-13,1,Story,Keyboard and screen reader support for the focus browser (Section 508),"As a keyboard or screen reader user, I want to use every new feature without a mouse.
+12,1,Story,Keyboard and screen reader support for the focus browser (Section 508),"As a keyboard or screen reader user, I want to use every new feature without a mouse.
 
 Acceptance criteria:
 - Everything in this epic meets Section 508 (WCAG 2.0 AA).
@@ -160,7 +150,7 @@ Acceptance criteria:
 - Filter results are announced to screen readers, for example ""8 of 12 focuses"".
 
 See attached mockup.",focus-browser,accessibility,,
-14,1,Task,API: give the focus browser the focus details and the full data source list,"The focus browser's cards, details drawer and Filter drawer need focus details that DX4 already stores, plus the full list of data sources.
+13,1,Task,API: give the focus browser the focus details and the full data source list,"The focus browser's cards, details drawer and Filter drawer need focus details that DX4 already stores, plus the full list of data sources.
 
 Acceptance criteria:
 - The focus list the focus browser loads includes, for each focus: icon, title, classification, description, tags, data source, query strategy, query string tokenization, data view, provided by, POC text and link, and More Info links (title and URL). All of these already exist in the focus data.
@@ -172,7 +162,7 @@ Notes:
 - Consider server-side search for the data source list if it is too big to send at once.
 
 See attached mockup.",focus-browser,backend,api,
-15,1,Task,Use the existing favorite focuses (QUERY menu) for the focus browser stars,"The QUERY menu already lists the user's ""Favorite focuses"". The focus browser's stars must use those same favorites, not a new store.
+14,1,Task,Use the existing favorite focuses (QUERY menu) for the focus browser stars,"The QUERY menu already lists the user's ""Favorite focuses"". The focus browser's stars must use those same favorites, not a new store.
 
 Acceptance criteria:
 - The focus browser reads the user's favorite focuses from the same storage the QUERY menu's ""Favorite focuses"" list uses today.
@@ -185,7 +175,7 @@ Notes:
 - The existing favorites API already supports adding and removing favorites (confirmed by testing).
 
 See attached mockup.",focus-browser,backend,api,favorites
-16,1,Story,Recent button in the filter bar shows the user's recent focuses,"As a user, I want to jump back to the focuses I used in the last week.
+15,1,Story,Recent button in the filter bar shows the user's recent focuses,"As a user, I want to jump back to the focuses I used in the last week.
 
 Acceptance criteria:
 - A Recent button (clock icon) sits in the filter bar, just left of the favorites star.
@@ -195,13 +185,13 @@ Acceptance criteria:
 - Focuses not used in the last 7 days drop out of Recent. Users who want to keep a focus handy should favorite it.
 - Recent belongs to the user's account (PKI login), so it is the same on any computer.
 - Cards do not show when they were last used.
-- Recent and favorites-only are quick views: turning one on turns the other off.
+- Recent and the existing favorites-only filter are quick views: turning one on turns the other off.
 - Recent combines with the text and tag filters.
-- When on, the clock icon turns teal on a faint teal circle (same style as the favorites-only star when on), and its tooltip reads ""Show all""; when off, ""Show recently used"".
+- When on, the clock icon turns teal on a faint teal circle (same style as the existing favorites-only star when on), and its tooltip reads ""Show all""; when off, ""Show recently used"".
 - With nothing used in the last 7 days, the grid shows: ""No focuses used in the last 7 days. Focuses you run queries from will show here. Favorite a focus to keep it handy.""
 
 See attached mockup.",focus-browser,filter,recent,
-17,1,Task,Use the existing Recent focuses (QUERY menu) for the Recent button,"The QUERY menu already lists the user's ""Recent focuses"" (last 7 days, per account). The focus browser's Recent button must use that same list, not a new one.
+16,1,Task,Use the existing Recent focuses (QUERY menu) for the Recent button,"The QUERY menu already lists the user's ""Recent focuses"" (last 7 days, per account). The focus browser's Recent button must use that same list, not a new one.
 
 Acceptance criteria:
 - The focus browser reads the same Recent focuses the QUERY menu shows.
@@ -212,7 +202,7 @@ Notes:
 - Open question: does the existing Recent focuses API return when each focus was last used? For now Recent is listed alphabetically like the rest of DX4, so the time is not needed.
 
 See attached mockup.",focus-browser,backend,api,recent
-18,1,Story,Filter drawer in the left toolbar to filter focuses by data source or tag,"As a user, I want a filter drawer so I can narrow the focuses by data source or tag.
+17,1,Story,Filter drawer in the left toolbar to filter focuses by data source or tag,"As a user, I want a filter drawer so I can narrow the focuses by data source or tag.
 
 Acceptance criteria:
 - A Filter button sits in the left toolbar, just above Details, using the Material UI filled filter icon (FilterAlt, the funnel) in white.
@@ -239,7 +229,7 @@ Notes:
 - The real lists come from the focus data API task.
 
 See attached mockup.",focus-browser,filter,drawer,
-19,1,Story,Top toolbar: only QUERY and IMPORT menus are enabled in the focus browser,"As a user browsing focuses, I should only be offered the menus that apply to this page.
+18,1,Story,Top toolbar: only QUERY and IMPORT menus are enabled in the focus browser,"As a user browsing focuses, I should only be offered the menus that apply to this page.
 
 Acceptance criteria:
 - While the focus browser is shown, the QUERY and IMPORT menus in the top toolbar are enabled, with all their items available.
