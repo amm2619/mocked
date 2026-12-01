@@ -238,13 +238,14 @@ See attached mockup.",focus-browser,filter,,
 22,6,Sub-task,Click a tag to filter focuses by that tag,"As a user, I want to click a tag to see every focus with that tag.
 
 Acceptance criteria:
-- Clicking a tag pill on a card or in the drawer adds that tag to the Tag group in the filter row under the filter bar.
+- Clicking a tag pill on a card or in the details drawer does exactly the same as checking that tag in the Filter drawer: the tag shows as a pill with the tag name in the Tag group of the Filters row under the filter bar, and its checkbox is checked in the Filter drawer.
+- The tag is not typed into the filter bar. The filter bar stays free, so the user can type to narrow the results further (for example Tag: summary plus the text ""ug event"").
 - The grid then shows only focuses that have that tag.
 - With several tags added, a focus must have all of them: summary and fielded shows only focuses tagged with both.
 - Clicking a tag that is already in the filter removes that tag filter (it toggles off).
 - The tag shows as a chip in the Tag group (the same groups the Filter drawer uses); its (x) removes that tag, and the group's trash can removes all tag filters.
 - Clicking a tag does not open the drawer.
-- The tag filter combines with the text and favorites-only filters.
+- The tag filter combines with the text filter, the Filter drawer's data source filters, and the Recent and favorites-only views.
 
 See attached mockup.",focus-browser,filter,tags,
 23,6,Sub-task,Filter drawer in the left toolbar to filter focuses by data source or tag,"As a user, I want a filter drawer so I can narrow the focuses by data source or tag.
