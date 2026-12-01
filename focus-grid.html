@@ -94,6 +94,8 @@
   .rail-btn svg { width: 24px; height: 24px; }
   .rail-btn:hover { background: rgba(255, 255, 255, 0.06); }
   .rail-btn[aria-pressed="true"] { background: #3a3a3a; }
+  .rail-btn:disabled { color: rgba(255, 255, 255, 0.38); cursor: default; }
+  .rail-btn:disabled:hover { background: transparent; }
   .rail-btn[aria-pressed="true"]::after {
     content: ""; position: absolute; right: -6px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--nav-indicator);
   }
@@ -116,11 +118,6 @@
 
   .content { flex: 1; min-width: 0; overflow: auto; padding: 9px 12px 32px; }
 
-  @media (max-width: 760px) {
-    .panel { position: fixed; left: 60px; top: 36px; bottom: 0; }
-    .panel.open { width: min(400px, calc(100vw - 60px)); box-shadow: 12px 0 30px rgba(0, 0, 0, 0.5); }
-    .panel-inner { width: min(400px, calc(100vw - 60px)); }
-  }
 
   /* ---------- filter drawer ---------- */
   .fp { padding: 4px 16px 16px; }
@@ -218,8 +215,6 @@
   .filter :is(.filter-star, .filter-toggle)[aria-pressed="true"] { color: var(--toggle-on); background: var(--toggle-on-bg); }
   .filter :is(.filter-star, .filter-toggle)[aria-pressed="true"]:hover { background: rgba(77, 182, 172, 0.28); }
   .filter-star { margin-left: -4px; } /* keep the two quick filters together */
-  .used-ago { display: none; margin-left: auto; align-self: center; padding-left: 8px; font-size: 12.5px; color: var(--text-muted); white-space: nowrap; }
-  .grid.recent-mode .used-ago { display: inline; }
 
   /* ---------- grid ---------- */
   .grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); }
@@ -278,7 +273,7 @@
     content: ""; position: absolute; inset: -5px -6px -2px -16px; border-radius: 0 4px 0 0; opacity: 0; transition: opacity 150ms ease;
     background: linear-gradient(to right, transparent, var(--surface) 16px);
   }
-  .MuiCard-root:is(:hover, :focus-within, .expanded, .selected) .actions-top::before { opacity: 1; }
+  .MuiCard-root:is(:hover, :focus-within, .selected) .actions-top::before { opacity: 1; }
   .actions-bottom { position: absolute; right: 9px; bottom: 9px; padding-left: 28px; }
   .actions-bottom::before { /* fades out anything under the button */
     content: ""; position: absolute; inset: -3px -8px -8px 0; border-radius: 0 0 4px 0;
@@ -292,28 +287,30 @@
   .icon-btn svg { width: 18px; height: 18px; }
   .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: var(--text-primary); }
   .info-btn[aria-expanded="true"], .info-btn.active { background: rgba(129, 182, 182, 0.22); color: #fff; }
-  :is(.icon-btn, .create-btn, .panel-btn, .filter-star, .filter-toggle, .rail-btn, .mock-switch button):focus-visible, .fd a:focus-visible {
+  :is(.icon-btn, .create-btn, .panel-btn, .filter-star, .filter-toggle, .rail-btn):focus-visible, .fd a:focus-visible {
     outline: 2px solid var(--accent); outline-offset: 1px;
   }
   .star-filled { display: none; }
   :is(.star-btn, .filter-star, .fd-star)[aria-pressed="true"] { color: var(--star); }
   :is(.star-btn, .filter-star, .fd-star)[aria-pressed="true"] .star-filled { display: block; }
   :is(.star-btn, .filter-star, .fd-star)[aria-pressed="true"] .star-outline { display: none; }
+  /* CREATE QUERY: the app's primary button (same as its APPLY button) everywhere */
   .create-btn {
-    position: relative; height: 28px; padding: 0 10px 0 6px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
-    font: 600 13px/1 var(--font); color: var(--cream);
-    background: var(--cta-bg); border: 1px solid var(--cta-border); border-radius: 4px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); transition: background-color 120ms ease;
+    position: relative; height: 28px; padding: 0 10px; display: inline-flex; align-items: center; cursor: pointer;
+    font: 600 13px/1 var(--font); letter-spacing: .03em; text-transform: uppercase; color: #fff;
+    background: var(--teal-line); border: 1px solid var(--teal-line); border-radius: 4px;
+    box-shadow: 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
+    transition: background-color 120ms ease;
   }
-  .create-btn svg { width: 18px; height: 18px; }
-  .create-btn:hover { background: var(--cta-bg-hover); }
+  .create-btn:hover { background: #358787; border-color: #358787; }
+  .MuiCard-root.selected .create-btn { border-color: #8fcac5; } /* light edge so it stands out on the teal selected card */
 
   /* hidden until the card is hovered, focused or open; a favorited star always shows */
   .info-btn, .star-btn, .actions-bottom { opacity: 0; transition: opacity 150ms ease, transform 150ms ease; }
   .actions-bottom { transform: translateY(3px); }
-  .MuiCard-root:is(:hover, :focus-within, .expanded, .selected) :is(.info-btn, .star-btn, .actions-bottom),
+  .MuiCard-root:is(:hover, :focus-within, .selected) :is(.info-btn, .star-btn, .actions-bottom),
   .star-btn[aria-pressed="true"] { opacity: 1; transform: none; }
-  @media (hover: none) { .info-btn, .star-btn, .actions-bottom { opacity: 1; transform: none; } }
+  .MuiCard-root:hover:not(:focus-within, .selected) :is(.info-btn, .star-btn, .actions-bottom) { transition-delay: 150ms; }
 
   /* ---------- focus details (used by the expanded card and by the panel) ---------- */
   .fd { font-size: 14px; }
@@ -343,21 +340,6 @@
   .fd-star svg { width: 20px; height: 20px; }
   .panel .fd-title { font-size: 16px; }
 
-  /* ---------- option 1: the card expands over the cards below ---------- */
-  .MuiCard-root.expanded { z-index: 5; transition: box-shadow 120ms ease, z-index 0s; box-shadow: none; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.65)); }
-  .MuiCard-root.expanded .actions-bottom { display: none; } /* Create query moves to the bottom of the details */
-  .card-expand {
-    position: absolute; left: 0; right: 0; top: 0; z-index: 1;
-    background: var(--surface); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--card-border-hover);
-    visibility: hidden; opacity: 0; transition: opacity 150ms ease, visibility 0s linear 220ms;
-  }
-  .MuiCard-root.expanded .card-expand { visibility: visible; opacity: 1; transition: opacity 150ms ease, visibility 0s; }
-  .card-expand .fd-title { padding-right: 52px; } /* room for the info + star buttons */
-  .expand-rest { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms cubic-bezier(0.4, 0, 0.2, 1); }
-  .MuiCard-root.expanded .expand-rest { grid-template-rows: 1fr; }
-  .expand-rest > div { overflow: hidden; min-height: 0; }
-  .expand-foot { display: flex; justify-content: flex-end; padding: 14px 9px 9px; }
-
   /* tooltips */
   [data-tip]::after {
     content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 4;
@@ -379,17 +361,8 @@
     box-shadow: 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
   }
   .panel-btn.primary:hover { background: #358787; border-color: #358787; color: #fff; }
+  .panel-btn.primary { text-transform: uppercase; letter-spacing: .03em; }
 
-  /* ---------- mockup-only controls (not part of the design) ---------- */
-  .mock-switch {
-    position: fixed; right: 16px; bottom: 16px; z-index: 6; display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-    padding: 6px 6px 6px 12px; border-radius: 999px; background: #f2f2f2; color: #1a1a1a;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); font-size: 13px; max-width: calc(100vw - 32px);
-  }
-  .mock-switch strong { margin-right: 4px; font-weight: 700; }
-  .mock-switch button { border: 0; border-radius: 999px; padding: 6px 12px; font: 600 13px/1 var(--font); background: transparent; color: #444; cursor: pointer; }
-  .mock-switch button:hover { background: #e2e2e2; }
-  .mock-switch button[aria-pressed="true"] { background: #1a1a1a; color: #fff; }
 
   .toast {
     position: fixed; left: 50%; bottom: 72px; transform: translate(-50%, 12px); opacity: 0; pointer-events: none; z-index: 7;
@@ -439,7 +412,7 @@
   <button class="rail-btn" type="button" id="rail-filters" aria-pressed="false" aria-controls="panel">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.25 5.61C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6s3.72-4.8 5.74-7.39c.51-.66.04-1.61-.79-1.61H5.04c-.83 0-1.3.95-.79 1.61"/></svg>Filter
   </button>
-  <button class="rail-btn" type="button" id="rail-details" aria-pressed="false" aria-controls="panel">
+  <button class="rail-btn" type="button" id="rail-details" aria-pressed="false" aria-controls="panel" disabled title="Pick a focus to see its details">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>Details
   </button>
 </nav>
@@ -455,7 +428,6 @@
     <div class="panel-body" id="panel-body"></div>
     <div class="panel-foot" id="panel-foot" hidden>
       <button class="panel-btn primary" type="button" id="panel-create">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
         Create query
       </button>
     </div>
@@ -469,7 +441,7 @@
 <div class="content">
   <div class="filter" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>
-    <input type="search" id="filter" placeholder="Filter" aria-label="Filter foci" autocomplete="off">
+    <input type="search" id="filter" placeholder="Filter" aria-label="Filter focuses" autocomplete="off">
     <button class="filter-toggle" id="recent-only" type="button" aria-pressed="false" aria-label="Show recently used focuses" data-tip="Show recently used">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"/></svg>
     </button>
@@ -479,21 +451,15 @@
     </button>
   </div>
   <div class="filter-pills" id="active-filters" aria-label="Active filters"></div>
-  <main class="grid" id="grid" aria-label="Foci"></main>
+  <main class="grid" id="grid" aria-label="Focuses"></main>
 </div>
 </div><!-- /shell -->
 
-<div class="mock-switch" role="group" aria-label="Mockup option: what the info button does">
-  <strong>Mockup · Info button:</strong>
-  <button type="button" data-mode="expand" aria-pressed="true">Expands the card</button>
-  <button type="button" data-mode="panel" aria-pressed="false">Opens details panel</button>
-</div>
 
-<!-- One card: MUI card markup with tag chips, hover actions, and details that open over the cards below. -->
+<!-- One card: MUI card markup with tag chips and a layer of hover actions. -->
 <template id="card-template">
   <div class="MuiPaper-root MuiCard-root">
     <div class="MuiCardContent-root"><div class="MuiButtonBase-root MuiListItemButton-root MuiListItemButton-gutters" tabindex="0" role="button"><div class="MuiListItemIcon-root"><div class="MuiBox-root avatar" data-testid="card-avatar"><div class="MuiBox-root gradient" data-testid="card-gradient"></div><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium" focusable="false" aria-hidden="true" viewBox="0 0 24 24"></svg></div></div><div class="MuiListItemText-root MuiListItemText-multiline"><span class="MuiTypography-root MuiTypography-body1 MuiListItemText-primary"></span><p class="MuiTypography-root MuiTypography-body2 MuiListItemText-secondary"></p><div class="tags"></div></div><span class="MuiTouchRipple-root"></span></div></div>
-    <div class="card-expand" aria-hidden="true"></div>
     <div class="card-actions" data-testid="card-actions">
       <div class="actions-top">
         <button class="icon-btn info-btn" type="button">
@@ -506,7 +472,6 @@
       </div>
       <div class="actions-bottom">
         <button class="create-btn" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
           Create query
         </button>
       </div>
@@ -569,7 +534,7 @@
       <div class="tags">${chips(focus)}</div></div></div>`;
   }
   function detailsBody(focus) {
-    const row = (k, v) => `<div><dt>${k}:</dt><dd>${v}</dd></div>`;
+    const row = (k, v) => `<div><dt>${k}:</dt><dd>${v || "-"}</dd></div>`;
     return `<div class="fd-body">
       <dl class="fd-props">
         ${row("Data source", esc(focus.source))}
@@ -634,9 +599,10 @@
   const saveFavorites = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favorites])); } catch { /* fine without it */ } };
 
   /* ---------- recently used focuses (remembered in this browser) ---------- */
-  // "Used" means the user created a query from the focus. Seeded with a few so the view isn't empty.
+  // Same list as "Recent focuses" in the QUERY menu: focuses the user submitted a query from in the last 7 days.
+  // Seeded so the view isn't empty; FRONTIER (8 days ago) is too old to show.
   const RECENT_KEY = "focusGridMock.recent";
-  const RECENT_LIMIT = 10;
+  const RECENT_DAYS = 7;
   const HOUR = 3600e3;
   const DEFAULT_RECENT = {
     "mock-answerlake-ug-event": Date.now() - 2 * HOUR,
@@ -649,9 +615,9 @@
   const saveRecent = () => { try { localStorage.setItem(RECENT_KEY, JSON.stringify(recent)); } catch { /* fine without it */ } };
   function markUsed(focus) {
     recent[focus.id] = Date.now();
-    recent = Object.fromEntries(Object.entries(recent).sort((a, b) => b[1] - a[1]).slice(0, RECENT_LIMIT));
     saveRecent();
   }
+  const isRecent = (id) => recent[id] && Date.now() - recent[id] <= RECENT_DAYS * 24 * HOUR;
   function ago(ts) {
     const min = Math.round((Date.now() - ts) / 60000);
     if (min < 1) return "just now";
@@ -663,9 +629,7 @@
   }
 
   /* ---------- state ---------- */
-  let mode = location.hash === "#panel" ? "panel" : "expand";
-  let panelFocus = null;    // focus shown in the details panel
-  let expandedFocus = null; // only one card is expanded at a time
+  let panelFocus = null; // focus shown in the details drawer
   const cards = new Map();
 
   /* ---------- cards ---------- */
@@ -682,16 +646,8 @@
   function paintInfo(focus) {
     const card = cards.get(focus.id);
     const info = card.querySelector(".info-btn");
-    if (mode === "expand") {
-      const open = card.classList.contains("expanded");
-      info.setAttribute("aria-expanded", String(open));
-      info.classList.remove("active");
-      info.dataset.tip = open ? "Hide details" : "Show details";
-    } else {
-      info.removeAttribute("aria-expanded");
-      info.classList.toggle("active", panelFocus === focus);
-      info.dataset.tip = "Show in details panel";
-    }
+    info.classList.toggle("active", panelFocus === focus);
+    info.dataset.tip = "Show details";
   }
 
   function toggleFavorite(focus) {
@@ -705,9 +661,8 @@
   }
 
   function createQuery(focus) {
-    markUsed(focus);
-    toast(`Create query from ${focus.title} (mock action). Added to Recent.`);
-    applyFilter();
+    if (panelView === "details") closePanel();
+    toast(`CREATE QUERY: opens the focus form for ${focus.title} (mock)`);
   }
 
   for (const focus of FOCI) {
@@ -718,12 +673,8 @@
     card.querySelector(".MuiListItemText-primary").textContent = focus.title;
     card.querySelector(".MuiListItemText-primary").title = focus.title;
     card.querySelector(".MuiListItemText-secondary").textContent = focus.desc;
-    card.querySelector(".tags").innerHTML = chips(focus) + '<span class="used-ago"></span>';
+    card.querySelector(".tags").innerHTML = chips(focus);
 
-    const drop = card.querySelector(".card-expand");
-    drop.id = `details-${focus.id}`;
-    drop.innerHTML = `<div class="fd">${detailsHead(focus)}<div class="expand-rest"><div>${detailsBody(focus)}
-      <div class="expand-foot"><button class="create-btn" type="button">${CREATE_ICON} Create query</button></div></div></div></div>`;
 
     const info = card.querySelector(".info-btn");
     info.setAttribute("aria-label", `Details for ${focus.title}`);
@@ -737,36 +688,14 @@
     paintStar(focus);
 
     addRipple(card.querySelector(".MuiListItemButton-root"));
+    card.querySelector(".MuiListItemButton-root").addEventListener("click", (e) => {
+      if (!e.target.closest("[data-tag]")) showInPanel(focus);
+    });
     card.querySelector(".star-btn").addEventListener("click", () => toggleFavorite(focus));
-    info.addEventListener("click", () => (mode === "expand" ? toggleExpand(focus) : showInPanel(focus)));
+    info.addEventListener("click", () => showInPanel(focus));
   }
 
-  /* ---------- option 1: the card expands over the cards below ---------- */
-  function toggleExpand(focus, force) {
-    const card = cards.get(focus.id);
-    const open = force ?? !card.classList.contains("expanded");
-    if (open && expandedFocus && expandedFocus !== focus) toggleExpand(expandedFocus, false);
-    card.classList.toggle("expanded", open);
-    const drop = card.querySelector(".card-expand");
-    drop.setAttribute("aria-hidden", String(!open));
-    card.querySelector(".info-btn").setAttribute("aria-controls", drop.id);
-    paintInfo(focus);
-    if (open) {
-      expandedFocus = focus;
-      setTimeout(() => card.classList.contains("expanded") && drop.scrollIntoView({ block: "nearest", behavior: "smooth" }), 240);
-    } else if (expandedFocus === focus) {
-      expandedFocus = null;
-    }
-  }
-
-  // Clicking anywhere else closes the expanded card.
-  document.addEventListener("pointerdown", (e) => {
-    if (expandedFocus && !cards.get(expandedFocus.id).contains(e.target) && !e.target.closest(".mock-switch")) {
-      toggleExpand(expandedFocus, false);
-    }
-  });
-
-  /* ---------- option 2: details panel ---------- */
+  /* ---------- details drawer ---------- */
   const panel = document.getElementById("panel");
   const panelBody = document.getElementById("panel-body");
   const panelFoot = document.getElementById("panel-foot");
@@ -837,13 +766,18 @@
     if (was && was !== focus) { cards.get(was.id).classList.remove("selected"); paintInfo(was); }
     cards.get(focus.id).classList.add("selected");
     paintInfo(focus);
+    lastFocus = focus;
+    railDetails.disabled = false;
+    railDetails.removeAttribute("title");
     openPanel("details");
+    setTimeout(() => cards.get(focus.id).scrollIntoView({ block: "nearest", behavior: "smooth" }), 220); // after the grid reflows
   }
 
   document.getElementById("panel-close").addEventListener("click", closePanel);
+  let lastFocus = null; // Details in the rail reopens the last focus shown
   railDetails.addEventListener("click", () => {
-    if (mode !== "panel") return toast("Switch the mockup to “Opens details panel” to use this");
-    panelView === "details" ? closePanel() : openPanel("details");
+    if (panelView === "details") closePanel();
+    else if (lastFocus) showInPanel(lastFocus);
   });
   railFilters.addEventListener("click", () => (panelView === "filters" ? closePanel() : openPanel("filters")));
 
@@ -865,12 +799,12 @@
     const counts = new Map();
     for (const f of FOCI) for (const v of FILTER_TYPES[type].values(f)) counts.set(v, (counts.get(v) || 0) + 1);
     if (type === "source") for (const v of MOCK_EXTRA_SOURCES) if (!counts.has(v)) counts.set(v, 0);
-    return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    return [...counts].sort((a, b) => a[0].localeCompare(b[0], undefined, { sensitivity: "base" }));
   }
   let valueQuery = ""; // text typed in the drawer's search, for the current filter type
-  // Within a filter type a focus may match any selected value; different types must all match.
+  // A focus must have every selected value, within a type and across types (two data sources may match nothing).
   const matchesDrawerFilters = (focus) => Object.entries(selectedFilters).every(([type, set]) =>
-    !set.size || FILTER_TYPES[type].values(focus).some((v) => set.has(v)));
+    [...set].every((v) => FILTER_TYPES[type].values(focus).includes(v)));
   const activeFilterCount = () => selectedFilters.source.size + selectedFilters.tag.size;
 
   function renderFilters() {
@@ -942,10 +876,11 @@
     if (panelView === "filters") renderFilters();
   }
   function addTagFilter(tag) {
-    selectedFilters.tag.add(tag);
+    const on = !selectedFilters.tag.has(tag);
+    on ? selectedFilters.tag.add(tag) : selectedFilters.tag.delete(tag);
     applyFilter();
     if (panelView === "filters") { filterType = "tag"; renderFilters(); }
-    toast(`Filtering by tag: ${tag}`);
+    toast(on ? `Filtering by tag: ${tag}` : `Removed tag filter: ${tag}`);
   }
 
   // The filter groups under the filter bar, and the drawer footer.
@@ -995,16 +930,6 @@
   document.querySelectorAll(".app-menu:not(:disabled), .app-bell").forEach((b) => b.addEventListener("click", () =>
     toast(`${b.dataset.menu || "Notifications"} menu (mock)`)));
 
-  /* ---------- mockup switch ---------- */
-  function setMode(next) {
-    mode = next;
-    history.replaceState(null, "", next === "panel" ? "#panel" : "#expand");
-    document.querySelectorAll(".mock-switch [data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
-    if (expandedFocus) toggleExpand(expandedFocus, false);
-    setPanelOpen(false);
-    FOCI.forEach(paintInfo);
-  }
-  document.querySelectorAll(".mock-switch [data-mode]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
 
   /* ---------- filter ---------- */
   const filterInput = document.getElementById("filter");
@@ -1018,6 +943,7 @@
     const q = filterInput.value.trim().toLowerCase();
     const onlyFav = isOn(favOnly);
     const onlyRecent = isOn(recentOnly);
+    const words = q.split(/\s+/).filter(Boolean); // every word must appear, in any order
     grid.classList.toggle("recent-mode", onlyRecent);
 
     // Recent shows the most recently used first; otherwise the normal order.
@@ -1028,19 +954,18 @@
     let shown = 0;
     for (const focus of order) {
       const card = cards.get(focus.id);
-      const text = `${focus.title} ${focus.desc} ${focus.tags.join(" ")}`.toLowerCase();
-      const match = (!q || text.includes(q)) && (!onlyFav || favorites.has(focus.id)) && (!onlyRecent || recent[focus.id]) && matchesDrawerFilters(focus);
+      const text = `${focus.title} ${focus.desc} ${focus.tags.join(" ")} ${focus.source}`.toLowerCase();
+      const match = words.every((w) => text.includes(w)) && (!onlyFav || favorites.has(focus.id)) && (!onlyRecent || isRecent(focus.id)) && matchesDrawerFilters(focus);
       card.hidden = !match;
       if (match) shown++;
-      if (match && onlyRecent) card.querySelector(".used-ago").textContent = `Used ${ago(recent[focus.id])}`;
     }
     empty.remove();
     if (!shown) {
       empty.textContent = onlyFav && !favorites.size
         ? "No favorites yet. Hover a card and select its star."
-        : onlyRecent && !Object.keys(recent).length
-          ? "No recently used focuses yet. Focuses you create queries from will show here."
-          : `No foci match${q ? ` “${filterInput.value.trim()}”` : ""}${activeFilterCount() ? " with the selected filters" : ""}${onlyFav ? " in your favorites" : onlyRecent ? " in your recent focuses" : ""}.`;
+        : onlyRecent && !FOCI.some((f) => isRecent(f.id))
+          ? "No focuses used in the last 7 days. Focuses you run queries from will show here. Favorite a focus to keep it handy."
+          : `No focuses match${q ? ` “${filterInput.value.trim()}”` : ""}${activeFilterCount() ? " with the selected filters" : ""}${onlyFav ? " in your favorites" : onlyRecent ? " in your recent focuses" : ""}.`;
       grid.append(empty);
     }
     lastShown = shown;
@@ -1054,10 +979,10 @@
       b.setAttribute("aria-pressed", String(active));
       if (b === favOnly) {
         b.dataset.tip = active ? "Show all" : "Show favorites only";
-        b.setAttribute("aria-label", active ? "Show all foci" : "Show favorites only");
+        b.setAttribute("aria-label", active ? "Show all focuses" : "Show favorites only");
       } else {
         b.dataset.tip = active ? "Show all" : "Show recently used";
-        b.setAttribute("aria-label", active ? "Show all foci" : "Show recently used focuses");
+        b.setAttribute("aria-label", active ? "Show all focuses" : "Show recently used focuses");
       }
     }
     applyFilter();
@@ -1066,17 +991,11 @@
   favOnly.addEventListener("click", () => setQuickView(favOnly, !isOn(favOnly)));
   recentOnly.addEventListener("click", () => setQuickView(recentOnly, !isOn(recentOnly)));
   addEventListener("keydown", (e) => {
-    if (e.key === "/" && !e.target.closest("input, textarea, select")) { e.preventDefault(); filterInput.focus(); }
-    if (e.key === "Escape" && expandedFocus) {
-      const f = expandedFocus;
-      toggleExpand(f, false);
-      cards.get(f.id).querySelector(".info-btn").focus();
-    }
     if (e.key === "Escape" && e.target.id === "fp-search" && e.target.value) return; // Esc clears the search first
     if (e.key === "Escape" && panelView && document.activeElement !== filterInput) closePanel();
   });
 
-  setMode(mode);
+  FOCI.forEach(paintInfo);
 </script>
 </body>
 </html>
