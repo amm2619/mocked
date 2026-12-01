@@ -99,9 +99,9 @@ Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/
 11,1,Story,Click a tag to filter focuses by that tag,"As a user, I want to click a tag to see every focus with that tag.
 
 Acceptance criteria:
-- Clicking a tag pill on a card or in the drawer adds the tag to the filter toolbar at the top.
+- Clicking a tag pill on a card or in the drawer adds a tag filter, shown as a pill under the filter bar at the top.
 - The grid then shows only focuses that have that tag.
-- The tag shows in the toolbar as a removable chip reading ""Tag: <name>"" (the same chips the Filter drawer uses); removing it clears that tag filter.
+- The pill reads ""Tag: <name>"" with a trash can button next to it (the same pills the Filter drawer uses); the trash can removes that tag filter.
 - Clicking a tag does not open the drawer.
 - The tag filter combines with the text and favorites-only filters.
 
@@ -215,8 +215,8 @@ Acceptance criteria:
 - Checking or unchecking a value filters the grid straight away.
 - Within one filter type, a focus matches if it has any of the checked values. Filters of different types must all match (for example Data source: ANSWERLAKE and Tag: summary).
 - Checked values are kept when the user switches filter type.
-- Each active filter shows as a chip in the filter bar at the top, for example ""Data source: ANSWERLAKE"", with an x to remove it.
-- The Filter button shows a badge with the number of active filters.
+- Each active filter shows as a pill in a row just under the filter bar, for example ""Data source: ANSWERLAKE"", with a trash can button next to it that removes that filter.
+- The Filter button in the left toolbar does not show a count badge.
 - Each filter type has a Clear button, the drawer has Clear all, and the footer reads ""Showing N of M focuses"".
 - These filters combine with the text filter and with the Recent and favorites-only views.
 
