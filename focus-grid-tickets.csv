@@ -5,7 +5,7 @@ The work is grouped into 7 stories: Card actions, Details drawer, Favorites, Rec
 
 Workflow:
 1. Browse: the focus browser shows all focuses as cards in a grid.
-2. Narrow down: type in the filter bar, click a tag, use the Filter drawer (data source or tag), or turn on Favorites only or Recent only.
+2. Narrow down: type in the filter bar and pick a suggestion to search the text everywhere, in tags or in data sources (each pick becomes a pill), click a tag, or turn on Favorites only or Recent only.
 3. Inspect: click the info button, or the card anywhere except a tag, the star or CREATE QUERY, to open the details drawer.
 4. Favorite (optional): use the star on the card or in the drawer.
 5. CREATE QUERY: on the card or in the drawer; it opens the focus form in the current view.
@@ -42,9 +42,9 @@ Covers: the Recent button in the filter bar and using the existing Recent focuse
 The acceptance criteria are in the sub-tasks.
 
 See attached mockup.",focus-browser,recent,,
-6,1,Story,Filtering,"As a user, I want to narrow the focuses by text, tag or data source.
+6,1,Story,Filtering,"As a user, I want to narrow the focuses by text, tag or data source, right from the filter bar.
 
-Covers: the text filter, clicking a tag to filter by it, the Filter drawer with the filter row under the filter bar, and the data source and tag lists from the API.
+Covers: the text filter, suggestions while typing (search the text everywhere, in tags or in data sources), clicking a tag to filter by it, and the filter pills under the filter bar.
 
 The acceptance criteria are in the sub-tasks.
 
@@ -70,7 +70,7 @@ Acceptance criteria:
 - Enter or Space on a card opens its details drawer.
 - Info, star, tags and CREATE QUERY are real buttons with clear labels, for example ""Favorite MOCK ANSWERLAKE: ug_event"".
 - The star announces whether it is pressed (favorited); the Recent and favorites-only buttons announce whether they are on.
-- The Filter drawer's checkboxes and Search field, and the filter row's remove (x) and trash buttons, work by keyboard and have clear labels.
+- The filter bar works as a combobox: Up/Down move through the suggestions, Enter adds the highlighted one, Esc closes the list, and the highlighted suggestion is announced. The filter pills' remove (x), trash and Clear all buttons work by keyboard and have clear labels.
 - Focus outlines are visible on all interactive elements.
 - Esc closes the open drawer and returns focus to whatever opened it.
 - Filter results are announced to screen readers, for example ""8 of 12 focuses"".
@@ -118,7 +118,6 @@ Acceptance criteria:
 - Clicking the info button on a card opens the details drawer for that focus.
 - Clicking anywhere else on the card also opens the drawer, except the tags, the star and CREATE QUERY.
 - The drawer opens on the left, next to the icon rail, and the Details rail item is highlighted. It is the same width as the existing Query Details panel.
-- The details drawer and the Filters drawer are never shown at the same time: opening the details closes Filters, and opening Filters closes the details.
 - The grid reflows to make room (for example from 4 columns to 3).
 - Clicking another card or its info button switches the drawer to that focus. Clicking the card (or info button) that is already showing leaves the drawer open.
 - The drawer closes with its X button, the Details rail item or the Esc key.
@@ -210,7 +209,7 @@ Acceptance criteria:
 - Recent belongs to the user's account (PKI login), so it is the same on any computer.
 - Cards do not show when they were last used.
 - Recent and the existing favorites-only filter are quick views: turning one on turns the other off.
-- Recent combines with the text and tag filters.
+- Recent combines with the text in the filter bar and the filter pills.
 - When on, the clock icon turns teal on a faint teal circle (same style as the existing favorites-only star when on), and its tooltip reads ""Show all""; when off, ""Show recently used"".
 - With nothing used in the last 7 days, the grid shows: ""No focuses used in the last 7 days. Focuses you run queries from will show here. Favorite a focus to keep it handy.""
 
@@ -229,59 +228,56 @@ See attached mockup.",focus-browser,backend,api,recent
 21,6,Sub-task,Filter focuses by text,"As a user, I want to type in the filter bar to narrow the focuses.
 
 Acceptance criteria:
-- Typing filters cards by title, full description (not just the two visible lines), tags and data source, ignoring upper/lower case.
+- Typing filters the cards straight away by title, full description (not just the two visible lines), tags and data source, ignoring upper/lower case.
 - Each typed word must appear somewhere, in any order: ""ug event"" finds ""MOCK ANSWERLAKE: ug_event"".
+- Typing also opens the suggestions under the filter bar (see the suggestions sub-task). Picking one turns the text into a pill; if the user doesn't pick one, the text stays in the box and keeps filtering.
+- Text in the box combines with the filter pills and with the Recent and favorites-only views.
 - When nothing matches, the grid shows a ""No focuses match"" message.
-- Clearing the field shows all focuses again.
+- Clearing the field removes the text filter; any pills still apply.
 
 See attached mockup.",focus-browser,filter,,
 22,6,Sub-task,Click a tag to filter focuses by that tag,"As a user, I want to click a tag to see every focus with that tag.
 
 Acceptance criteria:
-- Clicking a tag pill on a card or in the details drawer does exactly the same as checking that tag in the Filter drawer: the tag shows as a pill with the tag name in the Tag group of the Filters row under the filter bar, and its checkbox is checked in the Filter drawer.
+- Clicking a tag pill on a card or in the details drawer adds a Tag pill with that tag name to the Filters row under the filter bar (the same row and groups the suggestions use).
+- A clicked tag matches that exact tag. (Typing text and picking ""in tags"" matches any tag that contains the text.)
 - The tag is not typed into the filter bar. The filter bar stays free, so the user can type to narrow the results further (for example Tag: summary plus the text ""ug event"").
 - The grid then shows only focuses that have that tag.
 - With several tags added, a focus must have all of them: summary and fielded shows only focuses tagged with both.
-- Clicking a tag that is already in the filter removes that tag filter (it toggles off).
-- The tag shows as a chip in the Tag group (the same groups the Filter drawer uses); its (x) removes that tag, and the group's trash can removes all tag filters.
+- Clicking a tag that is already a pill removes that pill (it toggles off).
 - Clicking a tag does not open the drawer.
-- The tag filter combines with the text filter, the Filter drawer's data source filters, and the Recent and favorites-only views.
+- The tag filter combines with the text in the filter bar, the other pills, and the Recent and favorites-only views.
 
 See attached mockup.",focus-browser,filter,tags,
-23,6,Sub-task,Filter drawer in the left toolbar to filter focuses by data source or tag,"As a user, I want a filter drawer so I can narrow the focuses by data source or tag.
+23,6,Sub-task,"Suggestions under the filter bar: search the text everywhere, in tags or in data sources","As a user, I want to choose where my search text applies, so I can narrow the focuses by tag or data source right from the filter bar.
 
 Acceptance criteria:
-- A Filter button sits in the left toolbar, just above Details, using the Material UI filled filter icon (FilterAlt, the funnel) in white.
-- Clicking it opens the Filters drawer on the left. Clicking it again, the X, or Esc closes it.
-- Only one drawer is open at a time: opening Filters closes Focus Details, and opening a focus's details closes Filters.
-- The drawer has a ""Filter type"" dropdown with two options: Data source and Tag.
-- Below it, a second section lists the values for the chosen filter type, each with a checkbox and the number of focuses that have it. Data source lists all DX4 data sources (about 650), including ones no focus uses, which look the same as the others with a count of 0.
-- Above the value list is a Search field (""Search data sources"" / ""Search tags""), styled like the app's other Search fields. Typing narrows the list to values containing the text, case-insensitive. DX4 has about 650 data sources, so the list must not depend on scrolling alone.
-- The list shows a total (""650 data sources"") or, while searching, how many match (""3 of 650 data sources match""), and a message when nothing matches.
-- Values are listed alphabetically, with selected values first so they stay easy to find in a long list.
-- The list scrolls inside the drawer while the Filter type, the Search field and the footer stay in view.
-- Pressing Esc in a Search field that has text clears the text instead of closing the drawer.
-- Checking or unchecking a value filters the grid straight away.
-- A selected value shows a teal square with a dark filter (funnel) icon; an unselected value shows an empty outlined square. Rows are separated by thin dividers.
-- A focus must match every selected value, within a type and across types. For example Tag: summary and Tag: fielded shows only focuses with both tags, and Data source: ANSWERLAKE and FRONTIER shows only focuses that use both, which may be none. That is expected.
-- The user can add filters of more than one type: for example choose Data source: ANSWERLAKE, then switch Filter type to Tag and choose summary. Both filters apply together and each type shows as its own group.
-- Checked values are kept when the user switches filter type. The Filter type dropdown shows only the type names (Data source, Tag), with no selected counts.
-- Active filters show in a row just under the filter bar, starting with ""Filters:"". Each filter type is one outlined group (same outline as the filter bar) holding the type name, a chip for each selected value with an (x) that removes that value, and a trash can that removes the whole filter type. This follows the filter style of the results grid.
-- The Filter button in the left toolbar does not show a count badge.
-- Each filter type has a Clear button, the drawer has Clear all, and the footer reads ""Showing N of M focuses"".
-- These filters combine with the text filter and with the Recent and favorites-only views.
+- While the filter bar has focus and text in it, a list opens just under it (left-aligned, up to 480px wide) with three options, each with an icon: ""Search <text> everywhere"" (search icon), ""Search <text> in tags"" (tag icon) and ""Search <text> in data sources"" (data source icon). The typed text is shown in bold.
+- Everywhere means title, full description, tags and data source, with every word appearing somewhere in any order (same as the text filter). In tags means any tag that contains the text. In data sources means the data source name contains the text. All ignore upper/lower case.
+- Each option shows, on the right, how many focuses it would show, counting the pills already on and the Recent or favorites-only view. An option with 0 can still be picked.
+- The first option (everywhere) is highlighted when the list opens, so Enter searches everywhere.
+- Up/Down arrows move the highlight (wrapping at the ends). Hovering an option highlights it. Enter or a click picks the highlighted option.
+- Picking an option adds the text as a pill of that type (Everywhere, Tag or Data source; see the filter pills sub-task), clears the box and keeps focus in it, ready for the next one.
+- The same pill can't be added twice (same type and text, ignoring case).
+- Esc closes the list and leaves the text in the box; a second Esc clears the text. Clicking elsewhere or tabbing away also closes the list. It opens again when the user goes back to the box with text in it.
+- A hint line at the bottom of the list reads: ""Up Down to choose · Enter to add as a filter · Esc to close"" (shown with arrow keys).
+- While the list is open, the grid already filters by the text (everywhere), as the text filter does.
 
 Notes:
-- The real lists come from the API sub-task in this story (data source and tag lists).
+- This replaces the Filter drawer, which is no longer part of this work: the left toolbar has no Filter button.
+- Counts and matching use the focus list the page already loads, so no new API is needed.
 
-See attached mockup.",focus-browser,filter,drawer,
-24,6,Sub-task,API: data source and tag lists for the Filter drawer,"The Filter drawer needs the full list of data sources and the tags in use.
+See attached mockup.",focus-browser,filter,,
+24,6,Sub-task,Filter pills under the filter bar,"As a user, I want to see the filters I've added and remove them easily.
 
 Acceptance criteria:
-- The Filter drawer can get the full list of DX4 data sources (about 650), including ones no focus uses, each with how many focuses use it (0 if none).
-- The Filter drawer can get the list of tags in use, each with how many focuses have it.
+- Pills show in a row just under the filter bar, starting with ""Filters:"". Each filter type is one outlined group (same outline as the filter bar) holding the type name and a chip for each value, in this order: Everywhere, Tag, Data source. This follows the filter style of the results grid.
+- Pills come from the suggestions under the filter bar (any type) and from clicking a tag on a card or in the details drawer (Tag).
+- Each chip has an (x), tooltip ""Remove <value>"", that removes that value. Each group has a trash can, tooltip ""Remove <type> filter"", that removes the whole type. ""Clear all"" at the end of the row removes every pill.
+- After a pill is removed, focus goes back to the filter bar.
+- A focus must match every pill, within a type and across types. For example Tag: summary and Tag: fielded shows only focuses with both tags, and two Data source pills may match nothing. That is expected.
+- Pills combine with any text still in the filter bar and with the Recent and favorites-only views.
+- When nothing matches, the grid shows ""No focuses match with the selected filters"".
+- The row is hidden when there are no pills.
 
-Notes:
-- Consider server-side search for the data source list if it is too big to send at once.
-
-See attached mockup.",focus-browser,backend,api,
+See attached mockup.",focus-browser,filter,,
