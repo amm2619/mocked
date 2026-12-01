@@ -1,5 +1,7 @@
 Issue ID,Parent,Issue Type,Summary,Description,Labels,Labels,Labels,Labels
-1,,Epic,"Focus browser: hover actions, favorites, filters, details drawer and CREATE QUERY","Update the focus browser so users can find a focus, read its full details, favorite it and start a query from it.
+1,,Epic,Focus browser improvements,"Update the focus browser so users can find a focus, read its full details, favorite it and start a query from it.
+
+The work is grouped into 7 stories: Card actions, Details drawer, Favorites, Recent, Filtering, Top toolbar, and Keyboard and screen reader support. Each story's pieces are its sub-tasks.
 
 Workflow:
 1. Browse: the focus browser shows all focuses as cards in a grid.
@@ -12,7 +14,69 @@ Workflow:
 Use this workflow for end-to-end testing once the stories are done.
 
 See attached mockup.",focus-browser,,,
-2,1,Story,"Card hover state with info, favorite and CREATE QUERY actions","As a user, I want the card's actions to appear when I hover it, so the grid stays clean until I need them.
+2,1,Story,Card actions,"As a user, I want quick actions on each focus card, so I can favorite, inspect or start a query without extra steps.
+
+Covers: the card hover state, the CREATE QUERY button style, and CREATE QUERY opening the focus form in the current view.
+
+The acceptance criteria are in the sub-tasks.
+
+See attached mockup.",focus-browser,ui,,
+3,1,Story,Details drawer,"As a user, I want to read a focus's full details without leaving the focus browser.
+
+Covers: opening the drawer from the info button or a card click, the drawer's content, the selected card, and the focus details from the API.
+
+The acceptance criteria are in the sub-tasks.
+
+See attached mockup.",focus-browser,drawer,,
+4,1,Story,Favorites,"As a user, I want to favorite the focuses I use often, from the card or the details drawer, and see the same favorites in the QUERY menu.
+
+Covers: the star on the card, the star in the drawer, and using the existing favorite focuses from the QUERY menu.
+
+The acceptance criteria are in the sub-tasks.
+
+See attached mockup.",focus-browser,favorites,,
+5,1,Story,Recent,"As a user, I want to see the focuses I used in the last 7 days, the same ones listed under Recent focuses in the QUERY menu.
+
+Covers: the Recent button in the filter bar and using the existing Recent focuses from the QUERY menu.
+
+The acceptance criteria are in the sub-tasks.
+
+See attached mockup.",focus-browser,recent,,
+6,1,Story,Filtering,"As a user, I want to narrow the focuses by text, tag or data source.
+
+Covers: the text filter, clicking a tag to filter by it, the Filter drawer with the filter row under the filter bar, and the data source and tag lists from the API.
+
+The acceptance criteria are in the sub-tasks.
+
+See attached mockup.",focus-browser,filter,,
+7,1,Story,Top toolbar: only QUERY and IMPORT menus are enabled in the focus browser,"As a user browsing focuses, I should only be offered the menus that apply to this page.
+
+Acceptance criteria:
+- While the focus browser is shown, the QUERY and IMPORT menus in the top toolbar are enabled, with all their items available.
+- EDIT, LAYOUT, VIEW, SEND TO and SAVE AS are disabled: dimmed (Material UI disabled text, 38% white) and cannot be opened by mouse or keyboard.
+- Disabled menus are announced as disabled to screen readers.
+- The app-wide items on the right (notifications, DEV, ADMIN, PAGES, HELP, SETTINGS) stay enabled and unchanged.
+- When the user leaves the focus browser (for example CREATE QUERY opens the focus form), the toolbar shows the menus that apply to that view.
+
+Notes:
+- Disabled menus are only dimmed: no tooltip, and they are not hidden.
+
+See attached mockup.",focus-browser,toolbar,,
+8,1,Story,Keyboard and screen reader support for the focus browser (Section 508),"As a keyboard or screen reader user, I want to use every new feature without a mouse.
+
+Acceptance criteria:
+- Everything in this epic meets Section 508 (WCAG 2.0 AA).
+- Arrow keys move between cards in the grid (left/right along a row, up/down between rows). Tab moves from the grid into the focused card's buttons and on to the rest of the page.
+- Enter or Space on a card opens its details drawer.
+- Info, star, tags and CREATE QUERY are real buttons with clear labels, for example ""Favorite MOCK ANSWERLAKE: ug_event"".
+- The star announces whether it is pressed (favorited); the Recent and favorites-only buttons announce whether they are on.
+- The Filter drawer's checkboxes and Search field, and the filter row's remove (x) and trash buttons, work by keyboard and have clear labels.
+- Focus outlines are visible on all interactive elements.
+- Esc closes the open drawer and returns focus to whatever opened it.
+- Filter results are announced to screen readers, for example ""8 of 12 focuses"".
+
+See attached mockup.",focus-browser,accessibility,,
+9,2,Sub-task,"Card hover state with info, favorite and CREATE QUERY actions","As a user, I want the card's actions to appear when I hover it, so the grid stays clean until I need them.
 
 Acceptance criteria:
 - On hover the card gets a 1px grey outline (matching the app's existing hover style).
@@ -26,17 +90,7 @@ Notes:
 - Implementation note: keep the action buttons outside the card's own clickable element (layered on top of it), so the buttons aren't nested inside another button.
 
 See attached mockup.",focus-browser,ui,hover,
-3,1,Story,Selected card state,"As a user, I want to see which card's details are open in the drawer.
-
-Acceptance criteria:
-- The card whose details are in the drawer has a teal background: the same teal as a selected row in the app's lists.
-- Its info, star and CREATE QUERY stay visible while it is selected.
-- Selecting another card moves the teal state to that card; closing the drawer clears it.
-- When the drawer opens the grid narrows (for example 4 columns to 3) and cards move; if the selected card ends up off screen, scroll it into view.
-- If filtering hides the selected card, the drawer stays open on that focus; the card is selected again if it comes back into view.
-
-See attached mockup.",focus-browser,ui,drawer,
-4,1,Story,CREATE QUERY button style,"As a user, I want CREATE QUERY to look the same everywhere and match the app's other buttons.
+10,2,Sub-task,CREATE QUERY button style,"As a user, I want CREATE QUERY to look the same everywhere and match the app's other buttons.
 
 Acceptance criteria:
 - CREATE QUERY uses the app's primary button style, the same as its APPLY button: teal fill (#2e7a7a), white uppercase text, no icon, and the standard contained-button shadow.
@@ -45,53 +99,20 @@ Acceptance criteria:
 - Text contrast is at least 4.5:1 (white on #2e7a7a is about 5:1).
 
 See attached mockup.",focus-browser,ui,,
-5,1,Story,Favorite a focus from its card,"As a user, I want to favorite focuses I use often so I can find them quickly.
+11,2,Sub-task,CREATE QUERY opens the focus form in the current view,"As a user, I want CREATE QUERY to take me straight to the focus form without leaving the page.
 
 Acceptance criteria:
-- A star at the top right of the card toggles favorite on and off.
-- Not favorited: an outline star, shown on hover only.
-- Favorited: a white filled star that stays visible without hover.
-- Tooltip reads ""Add to favorites"" or ""Remove from favorites"".
-- Clicking the star does not open the drawer.
-- These are the same favorites listed under ""Favorite focuses"" in the QUERY menu: starring or unstarring here updates that list immediately, and adding or removing a favorite from the QUERY menu updates the stars here.
-- There is no limit on how many focuses a user can favorite.
-- The star change is the only feedback; no message is shown.
-- Favorited focuses keep their normal place in the grid; the favorites-only filter shows just them.
+- CREATE QUERY on a card (hover or selected) and in the drawer opens DX4's existing focus form for that focus.
+- The form replaces the focus grid in the current view: no new tab, window or pop-up.
+- If the details drawer is open, it closes when the form opens.
+- The form shows which focus it is for.
+- Submitting a query from the form adds the focus to Recent (existing DX4 behavior); opening the form alone does not.
+- The browser's Back button returns from the form to the focus browser with the filters, scroll position and any open drawer as the user left them.
+- Arriving at the focus browser any other way (reload, new login, a menu or link) starts fresh: filters are not saved.
+- Clicking CREATE QUERY does not open the drawer.
 
-Notes:
-- The mockup uses the app's existing favorite style: white filled when favorited, outline on hover.
-
-See attached mockup.",focus-browser,favorites,,
-6,1,Story,Favorite a focus from the details drawer,"As a user, I want to favorite a focus while reading its details.
-
-Acceptance criteria:
-- A star at the top right of the drawer, level with the focus title, toggles favorite.
-- It uses the same outline and white filled states as the card star.
-- The drawer star and the card star always stay in sync.
-
-See attached mockup.",focus-browser,favorites,drawer,
-7,1,Story,Filter focuses by text,"As a user, I want to type in the filter bar to narrow the focuses.
-
-Acceptance criteria:
-- Typing filters cards by title, full description (not just the two visible lines), tags and data source, ignoring upper/lower case.
-- Each typed word must appear somewhere, in any order: ""ug event"" finds ""MOCK ANSWERLAKE: ug_event"".
-- When nothing matches, the grid shows a ""No focuses match"" message.
-- Clearing the field shows all focuses again.
-
-See attached mockup.",focus-browser,filter,,
-8,1,Story,Click a tag to filter focuses by that tag,"As a user, I want to click a tag to see every focus with that tag.
-
-Acceptance criteria:
-- Clicking a tag pill on a card or in the drawer adds that tag to the Tag group in the filter row under the filter bar.
-- The grid then shows only focuses that have that tag.
-- With several tags added, a focus must have all of them: summary and fielded shows only focuses tagged with both.
-- Clicking a tag that is already in the filter removes that tag filter (it toggles off).
-- The tag shows as a chip in the Tag group (the same groups the Filter drawer uses); its (x) removes that tag, and the group's trash can removes all tag filters.
-- Clicking a tag does not open the drawer.
-- The tag filter combines with the text and favorites-only filters.
-
-See attached mockup.",focus-browser,filter,tags,
-9,1,Story,Open the details drawer from the info button or a card click,"As a user, I want to open a focus's full details without leaving the page.
+See attached mockup.",focus-browser,create-query,workflow,
+12,3,Sub-task,Open the details drawer from the info button or a card click,"As a user, I want to open a focus's full details without leaving the page.
 
 Acceptance criteria:
 - Clicking the info button on a card opens the details drawer for that focus.
@@ -105,7 +126,7 @@ Acceptance criteria:
 - The drawer always takes its own space and pushes the grid, even in a narrow window.
 
 See attached mockup.",focus-browser,drawer,,
-10,1,Story,Details drawer content,"As a user, I want the drawer to show everything I need to know about a focus.
+13,3,Sub-task,Details drawer content,"As a user, I want the drawer to show everything I need to know about a focus.
 
 Acceptance criteria:
 - Header: focus icon and title on one line, with the classification as a subheading below the title, shown with DX4's existing classification marking style.
@@ -123,46 +144,49 @@ Notes:
 - Example values: Data source: ANSWERLAKE; Query strategy: Component Search (All); Query string tokenization: Tokenized; Data view: RAW; Provided by: DataXplorer; POC: Contact DataXplorer Support to Help.
 
 See attached mockup.",focus-browser,drawer,,
-11,1,Story,CREATE QUERY opens the focus form in the current view,"As a user, I want CREATE QUERY to take me straight to the focus form without leaving the page.
+14,3,Sub-task,Selected card state,"As a user, I want to see which card's details are open in the drawer.
 
 Acceptance criteria:
-- CREATE QUERY on a card (hover or selected) and in the drawer opens DX4's existing focus form for that focus.
-- The form replaces the focus grid in the current view: no new tab, window or pop-up.
-- If the details drawer is open, it closes when the form opens.
-- The form shows which focus it is for.
-- Submitting a query from the form adds the focus to Recent (existing DX4 behavior); opening the form alone does not.
-- The browser's Back button returns from the form to the focus browser with the filters, scroll position and any open drawer as the user left them.
-- Arriving at the focus browser any other way (reload, new login, a menu or link) starts fresh: filters are not saved.
-- Clicking CREATE QUERY does not open the drawer.
+- The card whose details are in the drawer has a teal background: the same teal as a selected row in the app's lists.
+- Its info, star and CREATE QUERY stay visible while it is selected.
+- Selecting another card moves the teal state to that card; closing the drawer clears it.
+- When the drawer opens the grid narrows (for example 4 columns to 3) and cards move; if the selected card ends up off screen, scroll it into view.
+- If filtering hides the selected card, the drawer stays open on that focus; the card is selected again if it comes back into view.
 
-See attached mockup.",focus-browser,create-query,workflow,
-12,1,Story,Keyboard and screen reader support for the focus browser (Section 508),"As a keyboard or screen reader user, I want to use every new feature without a mouse.
-
-Acceptance criteria:
-- Everything in this epic meets Section 508 (WCAG 2.0 AA).
-- Arrow keys move between cards in the grid (left/right along a row, up/down between rows). Tab moves from the grid into the focused card's buttons and on to the rest of the page.
-- Enter or Space on a card opens its details drawer.
-- Info, star, tags and CREATE QUERY are real buttons with clear labels, for example ""Favorite MOCK ANSWERLAKE: ug_event"".
-- The star announces whether it is pressed (favorited); the Recent and favorites-only buttons announce whether they are on.
-- The Filter drawer's checkboxes and Search field, and the filter row's remove (x) and trash buttons, work by keyboard and have clear labels.
-- Focus outlines are visible on all interactive elements.
-- Esc closes the open drawer and returns focus to whatever opened it.
-- Filter results are announced to screen readers, for example ""8 of 12 focuses"".
-
-See attached mockup.",focus-browser,accessibility,,
-13,1,Task,API: give the focus browser the focus details and the full data source list,"The focus browser's cards, details drawer and Filter drawer need focus details that DX4 already stores, plus the full list of data sources.
+See attached mockup.",focus-browser,ui,drawer,
+15,3,Sub-task,API: include all focus details in the focus list,"The cards and the details drawer need focus details that DX4 already stores.
 
 Acceptance criteria:
 - The focus list the focus browser loads includes, for each focus: icon, title, classification, description, tags, data source, query strategy, query string tokenization, data view, provided by, POC text and link, and More Info links (title and URL). All of these already exist in the focus data.
 - Tags come from each focus's configuration, maintained by admins or focus owners. How tags are set does not change.
-- The Filter drawer can get the full list of DX4 data sources (about 650), including ones no focus uses, each with how many focuses use it (0 if none).
-- The Filter drawer can get the list of tags in use, each with how many focuses have it.
-
-Notes:
-- Consider server-side search for the data source list if it is too big to send at once.
 
 See attached mockup.",focus-browser,backend,api,
-14,1,Task,Use the existing favorite focuses (QUERY menu) for the focus browser stars,"The QUERY menu already lists the user's ""Favorite focuses"". The focus browser's stars must use those same favorites, not a new store.
+16,4,Sub-task,Favorite a focus from its card,"As a user, I want to favorite focuses I use often so I can find them quickly.
+
+Acceptance criteria:
+- A star at the top right of the card toggles favorite on and off.
+- Not favorited: an outline star, shown on hover only.
+- Favorited: a white filled star that stays visible without hover.
+- Tooltip reads ""Add to favorites"" or ""Remove from favorites"".
+- Clicking the star does not open the drawer.
+- These are the same favorites listed under ""Favorite focuses"" in the QUERY menu: starring or unstarring here updates that list immediately, and adding or removing a favorite from the QUERY menu updates the stars here.
+- There is no limit on how many focuses a user can favorite.
+- The star change is the only feedback; no message is shown.
+- Favorited focuses keep their normal place in the grid; the favorites-only filter shows just them.
+
+Notes:
+- The mockup uses the app's existing favorite style: white filled when favorited, outline on hover.
+
+See attached mockup.",focus-browser,favorites,,
+17,4,Sub-task,Favorite a focus from the details drawer,"As a user, I want to favorite a focus while reading its details.
+
+Acceptance criteria:
+- A star at the top right of the drawer, level with the focus title, toggles favorite.
+- It uses the same outline and white filled states as the card star.
+- The drawer star and the card star always stay in sync.
+
+See attached mockup.",focus-browser,favorites,drawer,
+18,4,Sub-task,Use the existing favorite focuses (QUERY menu) for the stars,"The QUERY menu already lists the user's ""Favorite focuses"". The focus browser's stars must use those same favorites, not a new store.
 
 Acceptance criteria:
 - The focus browser reads the user's favorite focuses from the same storage the QUERY menu's ""Favorite focuses"" list uses today.
@@ -175,7 +199,7 @@ Notes:
 - The existing favorites API already supports adding and removing favorites (confirmed by testing).
 
 See attached mockup.",focus-browser,backend,api,favorites
-15,1,Story,Recent button in the filter bar shows the user's recent focuses,"As a user, I want to jump back to the focuses I used in the last week.
+19,5,Sub-task,Recent button in the filter bar shows the user's recent focuses,"As a user, I want to jump back to the focuses I used in the last week.
 
 Acceptance criteria:
 - A Recent button (clock icon) sits in the filter bar, just left of the favorites star.
@@ -191,7 +215,7 @@ Acceptance criteria:
 - With nothing used in the last 7 days, the grid shows: ""No focuses used in the last 7 days. Focuses you run queries from will show here. Favorite a focus to keep it handy.""
 
 See attached mockup.",focus-browser,filter,recent,
-16,1,Task,Use the existing Recent focuses (QUERY menu) for the Recent button,"The QUERY menu already lists the user's ""Recent focuses"" (last 7 days, per account). The focus browser's Recent button must use that same list, not a new one.
+20,5,Sub-task,Use the existing Recent focuses (QUERY menu) for the Recent button,"The QUERY menu already lists the user's ""Recent focuses"" (last 7 days, per account). The focus browser's Recent button must use that same list, not a new one.
 
 Acceptance criteria:
 - The focus browser reads the same Recent focuses the QUERY menu shows.
@@ -202,7 +226,28 @@ Notes:
 - Open question: does the existing Recent focuses API return when each focus was last used? For now Recent is listed alphabetically like the rest of DX4, so the time is not needed.
 
 See attached mockup.",focus-browser,backend,api,recent
-17,1,Story,Filter drawer in the left toolbar to filter focuses by data source or tag,"As a user, I want a filter drawer so I can narrow the focuses by data source or tag.
+21,6,Sub-task,Filter focuses by text,"As a user, I want to type in the filter bar to narrow the focuses.
+
+Acceptance criteria:
+- Typing filters cards by title, full description (not just the two visible lines), tags and data source, ignoring upper/lower case.
+- Each typed word must appear somewhere, in any order: ""ug event"" finds ""MOCK ANSWERLAKE: ug_event"".
+- When nothing matches, the grid shows a ""No focuses match"" message.
+- Clearing the field shows all focuses again.
+
+See attached mockup.",focus-browser,filter,,
+22,6,Sub-task,Click a tag to filter focuses by that tag,"As a user, I want to click a tag to see every focus with that tag.
+
+Acceptance criteria:
+- Clicking a tag pill on a card or in the drawer adds that tag to the Tag group in the filter row under the filter bar.
+- The grid then shows only focuses that have that tag.
+- With several tags added, a focus must have all of them: summary and fielded shows only focuses tagged with both.
+- Clicking a tag that is already in the filter removes that tag filter (it toggles off).
+- The tag shows as a chip in the Tag group (the same groups the Filter drawer uses); its (x) removes that tag, and the group's trash can removes all tag filters.
+- Clicking a tag does not open the drawer.
+- The tag filter combines with the text and favorites-only filters.
+
+See attached mockup.",focus-browser,filter,tags,
+23,6,Sub-task,Filter drawer in the left toolbar to filter focuses by data source or tag,"As a user, I want a filter drawer so I can narrow the focuses by data source or tag.
 
 Acceptance criteria:
 - A Filter button sits in the left toolbar, just above Details, using the Material UI filled filter icon (FilterAlt, the funnel) in white.
@@ -226,19 +271,16 @@ Acceptance criteria:
 - These filters combine with the text filter and with the Recent and favorites-only views.
 
 Notes:
-- The real lists come from the focus data API task.
+- The real lists come from the API sub-task in this story (data source and tag lists).
 
 See attached mockup.",focus-browser,filter,drawer,
-18,1,Story,Top toolbar: only QUERY and IMPORT menus are enabled in the focus browser,"As a user browsing focuses, I should only be offered the menus that apply to this page.
+24,6,Sub-task,API: data source and tag lists for the Filter drawer,"The Filter drawer needs the full list of data sources and the tags in use.
 
 Acceptance criteria:
-- While the focus browser is shown, the QUERY and IMPORT menus in the top toolbar are enabled, with all their items available.
-- EDIT, LAYOUT, VIEW, SEND TO and SAVE AS are disabled: dimmed (Material UI disabled text, 38% white) and cannot be opened by mouse or keyboard.
-- Disabled menus are announced as disabled to screen readers.
-- The app-wide items on the right (notifications, DEV, ADMIN, PAGES, HELP, SETTINGS) stay enabled and unchanged.
-- When the user leaves the focus browser (for example CREATE QUERY opens the focus form), the toolbar shows the menus that apply to that view.
+- The Filter drawer can get the full list of DX4 data sources (about 650), including ones no focus uses, each with how many focuses use it (0 if none).
+- The Filter drawer can get the list of tags in use, each with how many focuses have it.
 
 Notes:
-- Disabled menus are only dimmed: no tooltip, and they are not hidden.
+- Consider server-side search for the data source list if it is too big to send at once.
 
-See attached mockup.",focus-browser,toolbar,,
+See attached mockup.",focus-browser,backend,api,
