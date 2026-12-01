@@ -214,8 +214,9 @@ Acceptance criteria:
 - Below it, a second section lists the values for the chosen filter type, taken from the focus data, each with a checkbox and the number of focuses that have it. For example, Data source lists ANSWERLAKE and FRONTIER.
 - Checking or unchecking a value filters the grid straight away.
 - Within one filter type, a focus matches if it has any of the checked values. Filters of different types must all match (for example Data source: ANSWERLAKE and Tag: summary).
-- Checked values are kept when the user switches filter type.
-- Each active filter shows as a pill in a row just under the filter bar, for example ""Data source: ANSWERLAKE"", with a trash can button next to it that removes that filter.
+- The user can add filters of more than one type: for example choose Data source: ANSWERLAKE, then switch Filter type to Tag and choose summary. Both filters apply together and each shows as its own pill.
+- Checked values are kept when the user switches filter type, and the Filter type dropdown shows how many values are selected for each type (for example ""Data source · 1 selected"").
+- Each active filter shows as a pill in a row just under the filter bar, for example ""Data source: ANSWERLAKE"", with a trash can button next to it that removes that filter. The pill outline matches the filter bar's outline.
 - The Filter button in the left toolbar does not show a count badge.
 - Each filter type has a Clear button, the drawer has Clear all, and the footer reads ""Showing N of M focuses"".
 - These filters combine with the text filter and with the Recent and favorites-only views.

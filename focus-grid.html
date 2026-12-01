@@ -119,9 +119,10 @@
   .filter-pills:empty { display: none; }
   .filter-pill {
     display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 3px 0 12px; border-radius: 14px;
-    background: var(--toggle-on-bg); border: 1px solid rgba(77, 182, 172, 0.45); color: var(--text-primary);
-    font: 400 13.5px var(--font); white-space: nowrap;
+    background: transparent; border: 1px solid var(--field-border); color: var(--text-primary); /* same outline as the filter bar */
+    font: 400 13.5px var(--font); white-space: nowrap; transition: border-color 120ms ease;
   }
+  .filter-pill:hover { border-color: #5a5a5a; }
   .filter-pill .k { color: var(--toggle-on); font-weight: 600; }
   .filter-pill button {
     width: 22px; height: 22px; border: 0; border-radius: 50%; background: transparent; color: var(--text-secondary);
@@ -772,14 +773,16 @@
     !set.size || FILTER_TYPES[type].values(focus).some((v) => set.has(v)));
   const activeFilterCount = () => selectedFilters.source.size + selectedFilters.tag.size;
 
+  const typeOptionLabel = (k) => FILTER_TYPES[k].label + (selectedFilters[k].size ? ` · ${selectedFilters[k].size} selected` : "");
+
   function renderFilters() {
     panelFoot.hidden = true;
     filtersFoot.hidden = false;
     const t = FILTER_TYPES[filterType];
     panelBody.innerHTML = `<div class="fp">
       <label class="fp-label" for="fp-type">Filter type</label>
-      <select class="fp-select" id="fp-type">${Object.entries(FILTER_TYPES).map(([k, v]) =>
-        `<option value="${k}"${k === filterType ? " selected" : ""}>${v.label}</option>`).join("")}</select>
+      <select class="fp-select" id="fp-type">${Object.keys(FILTER_TYPES).map((k) =>
+        `<option value="${k}"${k === filterType ? " selected" : ""}>${typeOptionLabel(k)}</option>`).join("")}</select>
       <div class="fp-values-head"><span class="fp-label" id="fp-values-label">${t.label}</span>
         <button class="link-btn" type="button" id="fp-clear-type">Clear</button></div>
       <ul class="fp-values" aria-labelledby="fp-values-label">${filterOptions(filterType).map(([v, n]) =>
@@ -833,6 +836,7 @@
     railFilters.setAttribute("aria-label", n ? `Filter (${n} active)` : "Filter");
     document.getElementById("filters-count").textContent = `Showing ${lastShown} of ${FOCI.length} focuses`;
     document.getElementById("filters-clear").disabled = !n;
+    document.querySelectorAll("#fp-type option").forEach((o) => { o.textContent = typeOptionLabel(o.value); });
     const clearType = document.getElementById("fp-clear-type");
     if (clearType) clearType.disabled = !selectedFilters[filterType].size;
   }
