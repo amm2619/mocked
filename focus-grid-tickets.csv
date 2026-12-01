@@ -89,7 +89,7 @@ Acceptance criteria:
 Notes:
 - Implementation note: keep the action buttons outside the card's own clickable element (layered on top of it), so the buttons aren't nested inside another button.
 
-See attached mockup.",focus-browser,ui,hover,
+See the mockups attached to the parent story.",focus-browser,ui,hover,
 10,2,Sub-task,CREATE QUERY button style,"As a user, I want CREATE QUERY to look the same everywhere and match the app's other buttons.
 
 Acceptance criteria:
@@ -98,7 +98,7 @@ Acceptance criteria:
 - On the teal selected card the button gets a light edge so it still stands out from the card.
 - Text contrast is at least 4.5:1 (white on #2e7a7a is about 5:1).
 
-See attached mockup.",focus-browser,ui,,
+See the mockups attached to the parent story.",focus-browser,ui,,
 11,2,Sub-task,CREATE QUERY opens the focus form in the current view,"As a user, I want CREATE QUERY to take me straight to the focus form without leaving the page.
 
 Acceptance criteria:
@@ -111,7 +111,7 @@ Acceptance criteria:
 - Arriving at the focus browser any other way (reload, new login, a menu or link) starts fresh: filters are not saved.
 - Clicking CREATE QUERY does not open the drawer.
 
-See attached mockup.",focus-browser,create-query,workflow,
+See the mockups attached to the parent story.",focus-browser,create-query,workflow,
 12,3,Sub-task,Open the details drawer from the info button or a card click,"As a user, I want to open a focus's full details without leaving the page.
 
 Acceptance criteria:
@@ -124,7 +124,7 @@ Acceptance criteria:
 - The Details button in the left toolbar is disabled until the user has picked a focus. After that it reopens the drawer on the last focus shown.
 - The drawer always takes its own space and pushes the grid, even in a narrow window.
 
-See attached mockup.",focus-browser,drawer,,
+See the mockups attached to the parent story.",focus-browser,drawer,,
 13,3,Sub-task,Details drawer content,"As a user, I want the drawer to show everything I need to know about a focus.
 
 Acceptance criteria:
@@ -142,7 +142,7 @@ Acceptance criteria:
 Notes:
 - Example values: Data source: ANSWERLAKE; Query strategy: Component Search (All); Query string tokenization: Tokenized; Data view: RAW; Provided by: DataXplorer; POC: Contact DataXplorer Support to Help.
 
-See attached mockup.",focus-browser,drawer,,
+See the mockups attached to the parent story.",focus-browser,drawer,,
 14,3,Sub-task,Selected card state,"As a user, I want to see which card's details are open in the drawer.
 
 Acceptance criteria:
@@ -152,14 +152,14 @@ Acceptance criteria:
 - When the drawer opens the grid narrows (for example 4 columns to 3) and cards move; if the selected card ends up off screen, scroll it into view.
 - If filtering hides the selected card, the drawer stays open on that focus; the card is selected again if it comes back into view.
 
-See attached mockup.",focus-browser,ui,drawer,
+See the mockups attached to the parent story.",focus-browser,ui,drawer,
 15,3,Sub-task,API: include all focus details in the focus list,"The cards and the details drawer need focus details that DX4 already stores.
 
 Acceptance criteria:
 - The focus list the focus browser loads includes, for each focus: icon, title, classification, description, tags, data source, query strategy, query string tokenization, data view, provided by, POC text and link, and More Info links (title and URL). All of these already exist in the focus data.
 - Tags come from each focus's configuration, maintained by admins or focus owners. How tags are set does not change.
 
-See attached mockup.",focus-browser,backend,api,
+See the mockups attached to the parent story.",focus-browser,backend,api,
 16,4,Sub-task,Favorite a focus from its card,"As a user, I want to favorite focuses I use often so I can find them quickly.
 
 Acceptance criteria:
@@ -176,7 +176,7 @@ Acceptance criteria:
 Notes:
 - The mockup uses the app's existing favorite style: white filled when favorited, outline on hover.
 
-See attached mockup.",focus-browser,favorites,,
+See the mockups attached to the parent story.",focus-browser,favorites,,
 17,4,Sub-task,Favorite a focus from the details drawer,"As a user, I want to favorite a focus while reading its details.
 
 Acceptance criteria:
@@ -184,7 +184,7 @@ Acceptance criteria:
 - It uses the same outline and white filled states as the card star.
 - The drawer star and the card star always stay in sync.
 
-See attached mockup.",focus-browser,favorites,drawer,
+See the mockups attached to the parent story.",focus-browser,favorites,drawer,
 18,4,Sub-task,Use the existing favorite focuses (QUERY menu) for the stars,"The QUERY menu already lists the user's ""Favorite focuses"". The focus browser's stars must use those same favorites, not a new store.
 
 Acceptance criteria:
@@ -197,7 +197,7 @@ Acceptance criteria:
 Notes:
 - The existing favorites API already supports adding and removing favorites (confirmed by testing).
 
-See attached mockup.",focus-browser,backend,api,favorites
+See the mockups attached to the parent story.",focus-browser,backend,api,favorites
 19,5,Sub-task,Recent button in the filter bar shows the user's recent focuses,"As a user, I want to jump back to the focuses I used in the last week.
 
 Acceptance criteria:
@@ -213,7 +213,7 @@ Acceptance criteria:
 - When on, the clock icon turns teal on a faint teal circle (same style as the existing favorites-only star when on), and its tooltip reads ""Show all""; when off, ""Show recently used"".
 - With nothing used in the last 7 days, the grid shows: ""No focuses used in the last 7 days. Focuses you run queries from will show here. Favorite a focus to keep it handy.""
 
-See attached mockup.",focus-browser,filter,recent,
+See the mockups attached to the parent story.",focus-browser,filter,recent,
 20,5,Sub-task,Use the existing Recent focuses (QUERY menu) for the Recent button,"The QUERY menu already lists the user's ""Recent focuses"" (last 7 days, per account). The focus browser's Recent button must use that same list, not a new one.
 
 Acceptance criteria:
@@ -224,7 +224,7 @@ Acceptance criteria:
 Notes:
 - Open question: does the existing Recent focuses API return when each focus was last used? For now Recent is listed alphabetically like the rest of DX4, so the time is not needed.
 
-See attached mockup.",focus-browser,backend,api,recent
+See the mockups attached to the parent story.",focus-browser,backend,api,recent
 21,6,Sub-task,Filter focuses by text,"As a user, I want to type in the filter bar to narrow the focuses.
 
 Acceptance criteria:
@@ -235,7 +235,7 @@ Acceptance criteria:
 - When nothing matches, the grid shows a ""No focuses match"" message.
 - Clearing the field removes the text filter; any pills still apply.
 
-See attached mockup.",focus-browser,filter,,
+See the mockups attached to the parent story.",focus-browser,filter,,
 22,6,Sub-task,Click a tag to filter focuses by that tag,"As a user, I want to click a tag to see every focus with that tag.
 
 Acceptance criteria:
@@ -248,7 +248,7 @@ Acceptance criteria:
 - Clicking a tag does not open the drawer.
 - The tag filter combines with the text in the filter bar, the other pills, and the Recent and favorites-only views.
 
-See attached mockup.",focus-browser,filter,tags,
+See the mockups attached to the parent story.",focus-browser,filter,tags,
 23,6,Sub-task,"Suggestions under the filter bar: search the text everywhere, in tags or in data sources","As a user, I want to choose where my search text applies, so I can narrow the focuses by tag or data source right from the filter bar.
 
 Acceptance criteria:
@@ -269,7 +269,7 @@ Notes:
 - This replaces the Filter drawer, which is no longer part of this work: the left toolbar has no Filter button.
 - Counts and matching use the focus list the page already loads, so no new API is needed.
 
-See attached mockup.",focus-browser,filter,,
+See the mockups attached to the parent story.",focus-browser,filter,,
 24,6,Sub-task,Filter pills under the filter bar,"As a user, I want to see the filters I've added and remove them easily.
 
 Acceptance criteria:
@@ -282,4 +282,4 @@ Acceptance criteria:
 - When nothing matches, the grid shows ""No focuses match with the selected filters"".
 - The row is hidden when there are no pills.
 
-See attached mockup.",focus-browser,filter,,
+See the mockups attached to the parent story.",focus-browser,filter,,
