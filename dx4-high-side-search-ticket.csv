@@ -1,4 +1,4 @@
-Issue Type,Summary,Description,Priority,Labels,Labels,Labels
+Issue Type,Summary,Description,Labels,Labels,Labels
 Story,Disable the Search button in the left toolbar on the high side version of DX4,"As a high side DX4 user, I should not be able to open Search, because it isn't supported on the high side version of DX4.
 
 Where: the Search button in the left toolbar (icon rail), above the Details button.
@@ -13,4 +13,4 @@ Acceptance criteria:
 
 Notes:
 - Open question: should going straight to the Search page by its URL on the high side also be blocked (for example redirect to Focuses)?
-- Open question: confirm the tooltip wording.",Medium,dx4,high-side,search
+- Open question: confirm the tooltip wording.",dx4,high-side,search

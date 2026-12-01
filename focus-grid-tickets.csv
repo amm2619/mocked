@@ -1,9 +1,9 @@
-Issue ID,Parent,Issue Type,Summary,Description,Priority,Labels,Labels,Labels,Labels
-1,,Epic,"Focus page: cards, favorites, details drawer and Create query","Update the focus selection page so users can find a focus, read its full details, favorite it and start a query from it.
+Issue ID,Parent,Issue Type,Summary,Description,Labels,Labels,Labels,Labels
+1,,Epic,"Focus browser: hover actions, favorites, filters, details drawer and Create query","Update the focus selection page so users can find a focus, read its full details, favorite it and start a query from it.
 
-Covers the new card layout, hover actions, favorites, filtering by text, tag and favorites, the details drawer, and Create query opening the focus form in the current view.
+Covers the card hover actions, favorites, Recent, filtering by text, tag and the Filter drawer, the details drawer, and Create query opening the focus form in the current view.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,,,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,,,
 2,1,Story,"Workflow: find a focus, view its details and create a query","As a user, I want a clear path from browsing focuses to creating a query, so I can pick the right focus quickly.
 
 Acceptance criteria:
@@ -17,18 +17,7 @@ Acceptance criteria:
 Notes:
 - Use this ticket for end-to-end QA once the stories below are done.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,workflow,,
-3,1,Story,"Focus card layout: icon, one-line title, two-line description and tag pills","As a user, I want compact, consistent focus cards so I can scan many focuses at once.
-
-Acceptance criteria:
-- Each card shows the focus icon (gradient tile), the title on one line and the description below it.
-- A title too long for one line ends with an ellipsis; the full title shows on hover (tooltip).
-- The description is cut off after two lines with an ellipsis.
-- Tag pills (outlined teal) appear below the description.
-- All cards are the same height, so pills line up across a row.
-- The grid fills the width: 4 columns on a 1920px screen, fewer when the drawer is open or the window is narrower.
-
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,ui,,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,workflow,,
 4,1,Story,"Card hover state with info, favorite and Create query actions","As a user, I want the card's actions to appear when I hover it, so the grid stays clean until I need them.
 
 Acceptance criteria:
@@ -38,7 +27,7 @@ Acceptance criteria:
 - The same actions appear when the card has keyboard focus.
 - On touch screens (no hover) the actions are always visible.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,ui,hover,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,ui,hover,
 5,1,Story,Selected card state,"As a user, I want to see which card's details are open in the drawer.
 
 Acceptance criteria:
@@ -46,7 +35,7 @@ Acceptance criteria:
 - Its info, star and Create query stay visible while it is selected.
 - Selecting another card moves the teal state to that card; closing the drawer clears it.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,ui,drawer,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,ui,drawer,
 6,1,Story,Create query button style,"As a user, I want Create query to look the same everywhere and be easy to read.
 
 Acceptance criteria:
@@ -54,7 +43,7 @@ Acceptance criteria:
 - This style is used on the card hover and on the selected card. In the details drawer, Create query uses the app's primary button coloring, the same as its APPLY button: teal fill (#2e7a7a) with white text.
 - Text contrast is at least 4.5:1, and the button stays clearly visible on the teal selected card.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,ui,,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,ui,,
 7,1,Story,Favorite a focus from its card,"As a user, I want to favorite focuses I use often so I can find them quickly.
 
 Acceptance criteria:
@@ -68,7 +57,7 @@ Acceptance criteria:
 Notes:
 - The mockup uses the app's existing favorite style: white filled when favorited, outline on hover.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,favorites,,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,favorites,,
 8,1,Story,Favorite a focus from the details drawer,"As a user, I want to favorite a focus while reading its details.
 
 Acceptance criteria:
@@ -76,7 +65,7 @@ Acceptance criteria:
 - It uses the same outline and white filled states as the card star.
 - The drawer star and the card star always stay in sync.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,favorites,drawer,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,favorites,drawer,
 9,1,Story,Favorites-only filter in the filter bar,"As a user, I want to show only my favorite focuses.
 
 Acceptance criteria:
@@ -86,7 +75,7 @@ Acceptance criteria:
 - Turning it on turns off the Recent filter (only one quick view at a time).
 - With no favorites, the grid shows: ""No favorites yet. Hover a card and select its star.""
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,favorites,filter,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,favorites,filter,
 10,1,Story,Filter focuses by text,"As a user, I want to type in the filter bar to narrow the focuses.
 
 Acceptance criteria:
@@ -95,7 +84,7 @@ Acceptance criteria:
 - When nothing matches, the grid shows a ""No focuses match"" message.
 - Clearing the field shows all focuses again.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,filter,,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,filter,,
 11,1,Story,Click a tag to filter focuses by that tag,"As a user, I want to click a tag to see every focus with that tag.
 
 Acceptance criteria:
@@ -108,7 +97,7 @@ Acceptance criteria:
 Notes:
 - Open question: when several tags are added, should a focus match all of them (AND) or any of them (OR)? The mockup matches any of them, the same as the Filter drawer.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,filter,tags,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,filter,tags,
 12,1,Story,Open the details drawer from the info button or a card click,"As a user, I want to open a focus's full details without leaving the page.
 
 Acceptance criteria:
@@ -121,7 +110,7 @@ Acceptance criteria:
 - The drawer closes with its X button, the Details rail item or the Esc key.
 - On narrow screens the drawer opens over the grid instead of pushing it.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,drawer,,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,drawer,,
 13,1,Story,Details drawer content,"As a user, I want the drawer to show everything I need to know about a focus.
 
 Acceptance criteria:
@@ -138,7 +127,7 @@ Notes:
 - The Tradecraft Hub icon in the mockup is a ""TH"" placeholder; use the real icon.
 - Example values: Data source: ANSWERLAKE; Query strategy: Component Search (All); Query string tokenization: Tokenized; Data view: RAW; Provided by: DataXplorer; POC: Contact DataXplorer Support to Help.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,drawer,,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,drawer,,
 14,1,Story,Create query opens the focus form in the current view,"As a user, I want Create query to take me straight to the focus form without leaving the page.
 
 Acceptance criteria:
@@ -151,7 +140,7 @@ Acceptance criteria:
 Notes:
 - Open question: should the details drawer stay open next to the form if it was open?
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,create-query,workflow,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,create-query,workflow,
 15,1,Story,Keyboard and screen reader support for focus cards and drawer,"As a keyboard or screen reader user, I want to use every new feature without a mouse.
 
 Acceptance criteria:
@@ -161,7 +150,7 @@ Acceptance criteria:
 - Focus outlines are visible on all interactive elements.
 - Esc closes the drawer and returns focus to the card that opened it.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,accessibility,,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,accessibility,,
 16,1,Task,API: provide focus metadata for cards and the details drawer,"The focus list needs extra fields to fill the cards and drawer.
 
 Acceptance criteria:
@@ -170,7 +159,7 @@ Acceptance criteria:
 - Each focus returns: provided by, POC, and a list of More Info links (title and URL).
 - The Filter drawer can get the full list of data sources (about 650) and tags, each with how many focuses use it. Consider server-side search if the list is too big to send at once.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,backend,api,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,backend,api,
 17,1,Task,API: save and load favorite focuses per user,"Favorites must be stored per user and kept between sessions and devices.
 
 Acceptance criteria:
@@ -178,7 +167,7 @@ Acceptance criteria:
 - The focus list can include whether each focus is a favorite for the current user.
 - Changes made from a card or the drawer are saved immediately.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,backend,api,favorites
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,backend,api,favorites
 18,1,Story,Recent button in the filter bar to show recently used focuses,"As a user, I want to jump back to the focuses I used most recently.
 
 Acceptance criteria:
@@ -196,7 +185,7 @@ Notes:
 - Open question: should opening a focus's details also count as using it, or only creating a query?
 - Open question: confirm the limit of 10 recent focuses.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,filter,recent,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,filter,recent,
 19,1,Task,API: record and return recently used focuses per user,"Recent must be stored per user and kept between sessions and devices.
 
 Acceptance criteria:
@@ -204,7 +193,7 @@ Acceptance criteria:
 - Return the user's recently used focuses with their last-used time, most recent first, up to the limit.
 - Older entries beyond the limit are dropped.
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,backend,api,recent
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,backend,api,recent
 20,1,Story,Filter drawer in the left toolbar to filter focuses by data source or tag,"As a user, I want a filter drawer so I can narrow the focuses by data source or tag.
 
 Acceptance criteria:
@@ -232,7 +221,7 @@ Notes:
 - The mock data also has a third data source, ""Uploaded result sets"" (Simple Import). The real values come from the focus data (see the focus metadata API task).
 - Open question: confirm the matching rule (any value within a type, all types together).
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,filter,drawer,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,filter,drawer,
 21,1,Story,Top toolbar: only Query and Import menus are enabled in the focus browser,"As a user browsing focuses, I should only be offered the menus that apply to this page.
 
 Acceptance criteria:
@@ -246,4 +235,4 @@ Notes:
 - Open question: confirm that the right-hand app-wide menus stay enabled in the focus browser.
 - Open question: should disabled menus show a tooltip explaining why, or be hidden instead of disabled?
 
-Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,toolbar,,
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",focus-grid,toolbar,,
