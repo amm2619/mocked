@@ -216,7 +216,7 @@ Acceptance criteria:
 - A selected value shows a teal square with a dark filter (funnel) icon; an unselected value shows an empty outlined square. Rows are separated by thin dividers.
 - Within one filter type, a focus matches if it has any of the checked values. Filters of different types must all match (for example Data source: ANSWERLAKE and Tag: summary).
 - The user can add filters of more than one type: for example choose Data source: ANSWERLAKE, then switch Filter type to Tag and choose summary. Both filters apply together and each type shows as its own group.
-- Checked values are kept when the user switches filter type, and the Filter type dropdown shows how many values are selected for each type (for example ""Data source · 1 selected"").
+- Checked values are kept when the user switches filter type. The Filter type dropdown shows only the type names (Data source, Tag), with no selected counts.
 - Active filters show in a row just under the filter bar, starting with ""Filters:"". Each filter type is one outlined group (same outline as the filter bar) holding the type name, a chip for each selected value with an (x) that removes that value, and a trash can that removes the whole filter type. This follows the filter style of the results grid.
 - The Filter button in the left toolbar does not show a count badge.
 - Each filter type has a Clear button, the drawer has Clear all, and the footer reads ""Showing N of M focuses"".

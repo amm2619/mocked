@@ -793,8 +793,6 @@
     !set.size || FILTER_TYPES[type].values(focus).some((v) => set.has(v)));
   const activeFilterCount = () => selectedFilters.source.size + selectedFilters.tag.size;
 
-  const typeOptionLabel = (k) => FILTER_TYPES[k].label + (selectedFilters[k].size ? ` · ${selectedFilters[k].size} selected` : "");
-
   function renderFilters() {
     panelFoot.hidden = true;
     filtersFoot.hidden = false;
@@ -802,7 +800,7 @@
     panelBody.innerHTML = `<div class="fp">
       <label class="fp-label" for="fp-type">Filter type</label>
       <select class="fp-select" id="fp-type">${Object.keys(FILTER_TYPES).map((k) =>
-        `<option value="${k}"${k === filterType ? " selected" : ""}>${typeOptionLabel(k)}</option>`).join("")}</select>
+        `<option value="${k}"${k === filterType ? " selected" : ""}>${FILTER_TYPES[k].label}</option>`).join("")}</select>
       <div class="fp-values-head"><span class="fp-label" id="fp-values-label">${t.label}</span>
         <button class="link-btn" type="button" id="fp-clear-type">Clear</button></div>
       <ul class="fp-values" aria-labelledby="fp-values-label">${filterOptions(filterType).map(([v, n]) =>
@@ -866,7 +864,6 @@
     railFilters.setAttribute("aria-label", n ? `Filter (${n} active)` : "Filter");
     document.getElementById("filters-count").textContent = `Showing ${lastShown} of ${FOCI.length} focuses`;
     document.getElementById("filters-clear").disabled = !n;
-    document.querySelectorAll("#fp-type option").forEach((o) => { o.textContent = typeOptionLabel(o.value); });
     const clearType = document.getElementById("fp-clear-type");
     if (clearType) clearType.disabled = !selectedFilters[filterType].size;
   }
