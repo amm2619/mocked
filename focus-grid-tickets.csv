@@ -51,7 +51,7 @@ Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/
 
 Acceptance criteria:
 - Create query is an opaque teal button with cream text and a lighter teal edge.
-- The same style is used on the card hover, on the selected card and in the drawer.
+- This style is used on the card hover and on the selected card. In the details drawer, Create query uses the app's primary button coloring, the same as its APPLY button: teal fill (#2e7a7a) with white text.
 - Text contrast is at least 4.5:1, and the button stays clearly visible on the teal selected card.
 
 Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,ui,,
@@ -233,3 +233,17 @@ Notes:
 - Open question: confirm the matching rule (any value within a type, all types together).
 
 Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",High,focus-grid,filter,drawer,
+21,1,Story,Top toolbar: only Query and Import menus are enabled in the focus browser,"As a user browsing focuses, I should only be offered the menus that apply to this page.
+
+Acceptance criteria:
+- While the focus browser is shown, the Query and Import menus in the top toolbar are enabled.
+- Edit, Layout, View, Send To and Save As are disabled: dimmed (Material UI disabled text, 38% white) and cannot be opened by mouse or keyboard.
+- Disabled menus are announced as disabled to screen readers.
+- The app-wide items on the right (notifications, Dev, Admin, Pages, Help, Settings) are unchanged.
+- When the user leaves the focus browser (for example Create query opens the focus form), the toolbar shows the menus that apply to that view.
+
+Notes:
+- Open question: confirm that the right-hand app-wide menus stay enabled in the focus browser.
+- Open question: should disabled menus show a tooltip explaining why, or be hidden instead of disabled?
+
+Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/mocked).",Medium,focus-grid,toolbar,,

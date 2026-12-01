@@ -47,11 +47,39 @@
   html, body { height: 100%; }
   body {
     margin: 0; background: var(--page-bg); color: var(--text-primary); font-family: var(--font);
-    display: flex; border-top: 1px solid var(--teal-line); overflow: hidden;
+    display: flex; flex-direction: column; overflow: hidden;
   }
   svg { display: block; fill: currentColor; }
   button { font-family: inherit; }
   a { color: var(--accent-text); }
+
+  /* ---------- app bar (top toolbar) ---------- */
+  .appbar {
+    flex: none; height: 36px; display: flex; align-items: center; gap: 4px; padding: 0 10px 0 16px;
+    background: var(--teal-line); color: #fff; z-index: 4;
+  }
+  .app-logo { font: 800 14px var(--font); letter-spacing: .05em; margin-right: 30px; }
+  .app-menus, .app-right { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .app-right { margin-left: auto; }
+  .app-menu {
+    display: inline-flex; align-items: center; height: 30px; padding: 0 2px 0 8px; border: 0; border-radius: 4px;
+    background: transparent; color: #fff; font: 600 13.5px var(--font); text-transform: uppercase; letter-spacing: .01em;
+    white-space: nowrap; cursor: pointer;
+  }
+  .app-menu svg { width: 22px; height: 22px; }
+  .app-menu:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+  .app-menu:disabled { color: rgba(255, 255, 255, 0.38); cursor: default; } /* Material UI disabled text */
+  .app-menu:focus-visible, .app-bell:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+  .app-bell { position: relative; width: 36px; height: 30px; border: 0; border-radius: 4px; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .app-bell svg { width: 22px; height: 22px; }
+  .app-bell:hover { background: rgba(255, 255, 255, 0.12); }
+  .app-badge {
+    position: absolute; top: -3px; right: -1px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px;
+    background: #d32f2f; color: #fff; font: 600 11px/18px var(--font); text-align: center;
+  }
+  .app-divider { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.25); margin: 0 6px; }
+  @media (max-width: 1100px) { .app-right .app-menu { display: none; } }
+  .shell { flex: 1; min-height: 0; display: flex; }
 
   /* ---------- app shell: icon rail + details panel + content ---------- */
   .rail {
@@ -89,7 +117,7 @@
   .content { flex: 1; min-width: 0; overflow: auto; padding: 9px 12px 32px; }
 
   @media (max-width: 760px) {
-    .panel { position: fixed; left: 60px; top: 1px; bottom: 0; }
+    .panel { position: fixed; left: 60px; top: 36px; bottom: 0; }
     .panel.open { width: min(400px, calc(100vw - 60px)); box-shadow: 12px 0 30px rgba(0, 0, 0, 0.5); }
     .panel-inner { width: min(400px, calc(100vw - 60px)); }
   }
@@ -345,8 +373,12 @@
   }
   .panel-btn svg { width: 18px; height: 18px; }
   .panel-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--text-primary); }
-  .panel-btn.primary { margin-left: auto; background: var(--cta-bg); border-color: var(--cta-border); color: var(--cream); }
-  .panel-btn.primary:hover { background: var(--cta-bg-hover); color: var(--cream); }
+  /* drawer Create query: the app's primary button coloring, same as its APPLY button */
+  .panel-btn.primary {
+    margin-left: auto; background: var(--teal-line); border-color: var(--teal-line); color: #fff;
+    box-shadow: 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
+  }
+  .panel-btn.primary:hover { background: #358787; border-color: #358787; color: #fff; }
 
   /* ---------- mockup-only controls (not part of the design) ---------- */
   .mock-switch {
@@ -369,6 +401,30 @@
 </head>
 <body>
 
+<header class="appbar">
+  <span class="app-logo" aria-label="DX4">DX4</span>
+  <nav class="app-menus" aria-label="Page menus">
+    <!-- In the focus browser only Query and Import are available -->
+    <button class="app-menu" type="button" data-menu="Query">Query<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+    <button class="app-menu" type="button" data-menu="Import">Import<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+    <button class="app-menu" type="button" data-menu="Edit" disabled>Edit<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+    <button class="app-menu" type="button" data-menu="Layout" disabled>Layout<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+    <button class="app-menu" type="button" data-menu="View" disabled>View<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+    <button class="app-menu" type="button" data-menu="Send to" disabled>Send to<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+    <button class="app-menu" type="button" data-menu="Save as" disabled>Save as<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+  </nav>
+  <div class="app-right">
+    <button class="app-bell" type="button" aria-label="Notifications, 10 unread"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2m6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1z"/></svg><span class="app-badge" aria-hidden="true">10</span></button>
+    <span class="app-divider" aria-hidden="true"></span>
+    <button class="app-menu" type="button" data-menu="Dev">Dev<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+    <button class="app-menu" type="button" data-menu="Admin">Admin<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+    <button class="app-menu" type="button" data-menu="Pages">Pages<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+    <button class="app-menu" type="button" data-menu="Help">Help<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+    <button class="app-menu" type="button" data-menu="Settings">Settings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5z"/></svg></button>
+  </div>
+</header>
+
+<div class="shell">
 <nav class="rail" aria-label="Main">
   <button class="rail-btn" type="button" data-decorative>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11.55C9.64 9.35 6.48 8 3 8v11c3.48 0 6.64 1.35 9 3.55 2.36-2.19 5.52-3.55 9-3.55V8c-3.48 0-6.64 1.35-9 3.55M12 8c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3"/></svg>Focuses
@@ -425,6 +481,7 @@
   <div class="filter-pills" id="active-filters" aria-label="Active filters"></div>
   <main class="grid" id="grid" aria-label="Foci"></main>
 </div>
+</div><!-- /shell -->
 
 <div class="mock-switch" role="group" aria-label="Mockup option: what the info button does">
   <strong>Mockup · Info button:</strong>
@@ -935,6 +992,8 @@
   });
   document.getElementById("panel-create").addEventListener("click", () => panelFocus && createQuery(panelFocus));
   document.querySelectorAll("[data-decorative]").forEach((b) => b.addEventListener("click", () => toast("Not part of this mockup")));
+  document.querySelectorAll(".app-menu:not(:disabled), .app-bell").forEach((b) => b.addEventListener("click", () =>
+    toast(`${b.dataset.menu || "Notifications"} menu (mock)`)));
 
   /* ---------- mockup switch ---------- */
   function setMode(next) {
