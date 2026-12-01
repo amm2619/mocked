@@ -113,7 +113,7 @@
   .create-btn svg { width: 18px; height: 18px; fill: currentColor; }
   .create-btn:hover { background: color-mix(in srgb, var(--accent) 28%, var(--card-bg-hover)); color: #fff; }
 
-  /* hidden until the card is hovered or focused; a favourited star always shows */
+  /* hidden until the card is hovered or focused; a favorited star always shows */
   .info-btn, .star-btn, .create-btn { opacity: 0; }
   .create-btn { transform: translateY(3px); }
   .MuiCard-root:is(:hover, .is-hover, :focus-within) :is(.info-btn, .star-btn, .create-btn),
@@ -188,7 +188,7 @@
 <body>
 <div class="page">
   <h1>Simple Import card: hover actions</h1>
-  <p>Mockup. Hover the card to show its actions. The star favourites the focus, the info icon opens the focus details, and Create query starts a query. All details are placeholder data.</p>
+  <p>Mockup. Hover the card to show its actions. The star favorites the focus, the info icon opens the focus details, and Create query starts a query. All details are placeholder data.</p>
 
   <section>
     <h2>Try it</h2>
@@ -200,8 +200,8 @@
     <div class="states">
       <div><p class="state-label">Default</p><div data-card></div></div>
       <div><p class="state-label">Hover</p><div data-card data-state="hover"></div></div>
-      <div><p class="state-label">Favourited, not hovered</p><div data-card data-favorite></div></div>
-      <div><p class="state-label">Favourited, hovered</p><div data-card data-state="hover" data-favorite></div></div>
+      <div><p class="state-label">Favorited, not hovered</p><div data-card data-favorite></div></div>
+      <div><p class="state-label">Favorited, hovered</p><div data-card data-state="hover" data-favorite></div></div>
     </div>
   </section>
 </div>
@@ -215,7 +215,7 @@
         <button class="icon-btn info-btn" type="button" data-tip="Focus details" aria-label="View details for Simple Import" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8"/></svg>
         </button>
-        <button class="icon-btn star-btn" type="button" data-tip="Add to favourites" aria-pressed="false" aria-label="Favourite Simple Import">
+        <button class="icon-btn star-btn" type="button" data-tip="Add to favorites" aria-pressed="false" aria-label="Favorite Simple Import">
           <svg class="star-outline" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 9.24-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28z"/></svg>
           <svg class="star-filled" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
         </button>
@@ -272,7 +272,7 @@
   <div class="dlg-foot">
     <button class="dlg-btn" type="button" id="dlg-star" aria-pressed="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path id="dlg-star-path" d=""/></svg>
-      <span>Add to favourites</span>
+      <span>Add to favorites</span>
     </button>
     <span class="spacer"></span>
     <button class="dlg-btn" type="button" data-close>Close</button>
@@ -304,14 +304,14 @@
   function setFavorite(card, on) {
     const star = card.querySelector(".star-btn");
     star.setAttribute("aria-pressed", String(on));
-    star.dataset.tip = on ? "Remove from favourites" : "Add to favourites";
+    star.dataset.tip = on ? "Remove from favorites" : "Add to favorites";
     if (card === openedFrom) syncDialogStar();
   }
   function syncDialogStar() {
     const on = openedFrom.querySelector(".star-btn").getAttribute("aria-pressed") === "true";
     dlgStar.setAttribute("aria-pressed", String(on));
     document.getElementById("dlg-star-path").setAttribute("d", on ? STAR_FILLED : STAR_OUTLINE);
-    dlgStar.querySelector("span").textContent = on ? "Favourited" : "Add to favourites";
+    dlgStar.querySelector("span").textContent = on ? "Favorited" : "Add to favorites";
   }
 
   function addRipple(button) {
@@ -352,7 +352,7 @@
     card.querySelector(".star-btn").addEventListener("click", (e) => {
       const on = e.currentTarget.getAttribute("aria-pressed") !== "true";
       setFavorite(card, on);
-      toast(on ? "Simple Import added to favourites" : "Simple Import removed from favourites");
+      toast(on ? "Simple Import added to favorites" : "Simple Import removed from favorites");
     });
     card.querySelector(".info-btn").addEventListener("click", () => {
       openedFrom = card;
@@ -367,7 +367,7 @@
   dlgStar.addEventListener("click", () => {
     const on = dlgStar.getAttribute("aria-pressed") !== "true";
     setFavorite(openedFrom, on);
-    toast(on ? "Simple Import added to favourites" : "Simple Import removed from favourites");
+    toast(on ? "Simple Import added to favorites" : "Simple Import removed from favorites");
   });
   document.getElementById("dlg-create").addEventListener("click", () => {
     dialog.close();
