@@ -181,7 +181,7 @@
     display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 3px 0 10px; border-radius: 12px;
     background: #3e3e3e; color: #fff; font-size: 13.5px;
   }
-  .vc-remove, .fg-trash { border: 0; padding: 0; background: transparent; display: grid; place-items: center; cursor: pointer; border-radius: 50%; }
+  .vc-remove, .fg-trash { position: relative; border: 0; padding: 0; background: transparent; display: grid; place-items: center; cursor: pointer; border-radius: 50%; }
   .vc-remove { width: 18px; height: 18px; color: #6e6e6d; }
   .vc-remove svg { width: 18px; height: 18px; }
   .vc-remove:hover { color: #a5a5a3; }
@@ -325,6 +325,8 @@
   .fd-props > div { display: flex; flex-wrap: wrap; column-gap: 6px; line-height: 1.45; }
   .fd-props dt { font-weight: 600; color: var(--teal-label); }
   .fd-props dd { margin: 0; color: var(--text-primary); overflow-wrap: anywhere; }
+  .fd-props dd a { color: var(--accent-text); }
+  .fd-dash { font-size: 14px; color: var(--text-secondary); }
   .fd-props + .fd-props { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--divider); }
   .fd-props > .stack { display: block; }
   .fd-links { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
@@ -531,7 +533,7 @@
       <h3 class="fd-title" title="${esc(focus.title)}">${esc(focus.title)}</h3>
       <div class="fd-class">${esc(focus.classification)}</div>
       <p class="fd-desc">${esc(focus.desc)}</p>
-      <div class="tags">${chips(focus)}</div></div></div>`;
+      <div class="tags">${chips(focus) || '<span class="fd-dash">Tags: -</span>'}</div></div></div>`;
   }
   function detailsBody(focus) {
     const row = (k, v) => `<div><dt>${k}:</dt><dd>${v || "-"}</dd></div>`;
@@ -544,8 +546,8 @@
       </dl>
       <dl class="fd-props">
         ${row("Provided by", esc(focus.providedBy))}
-        ${row("POC", esc(focus.poc))}
-        <div class="stack"><dt>More Info:</dt><dd><ul class="fd-links">${focus.links.map((l) =>
+        ${row("POC", focus.poc ? `<a href="#" data-mock-link>${esc(focus.poc)}</a>` : "")}
+        <div class="stack"><dt>More Info:</dt><dd>${focus.links.length ? "" : "-"}<ul class="fd-links">${focus.links.map((l) =>
           `<li><span class="th-icon" title="Tradecraft Hub" aria-label="Tradecraft Hub">TH</span><a href="#" data-mock-link>${esc(l)}</a></li>`).join("")}</ul></dd></div>
       </dl></div>`;
   }
@@ -896,8 +898,8 @@
       group.setAttribute("aria-label", `${label} filter`);
       group.innerHTML = `<span class="fg-name">${esc(label)}</span>` +
         [...set].map((v) => `<span class="value-chip"><span>${esc(v)}</span><button type="button" class="vc-remove" data-value="${esc(v)}"
-          title="Remove ${esc(v)}" aria-label="Remove ${esc(label)}: ${esc(v)}">${CANCEL_ICON}</button></span>`).join("") +
-        `<button type="button" class="fg-trash" title="Remove ${esc(label)} filter" aria-label="Remove ${esc(label)} filter">${TRASH_ICON}</button>`;
+          data-tip="Remove ${esc(v)}" aria-label="Remove ${esc(label)}: ${esc(v)}">${CANCEL_ICON}</button></span>`).join("") +
+        `<button type="button" class="fg-trash" data-tip="Remove ${esc(label)} filter" aria-label="Remove ${esc(label)} filter">${TRASH_ICON}</button>`;
       group.querySelectorAll(".vc-remove").forEach((b) => b.addEventListener("click", () => removeFilter(type, b.dataset.value)));
       group.querySelector(".fg-trash").addEventListener("click", () => clearFilterType(type));
       bar.append(group);
