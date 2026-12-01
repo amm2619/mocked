@@ -81,7 +81,7 @@ Mockup: focus-grid.html and mockups/focus-grid-details-drawer.png (repo amm2619/
 
 Acceptance criteria:
 - A star toggle at the right end of the filter bar shows favorites only.
-- When on, the star is white filled and only favorited focuses are shown.
+- When on, the star is filled teal on a faint teal circle, and only favorited focuses are shown.
 - It combines with the text and tag filters.
 - Turning it on turns off the Recent filter (only one quick view at a time).
 - With no favorites, the grid shows: ""No favorites yet. Hover a card and select its star.""
@@ -187,7 +187,7 @@ Acceptance criteria:
 - Recent keeps the user's last 10 focuses.
 - Recent and favorites-only are quick views: turning one on turns the other off.
 - Recent combines with the text and tag filters.
-- When on, the button is highlighted and its tooltip reads ""Show all""; when off, ""Show recently used"".
+- When on, the clock icon turns teal on a faint teal circle (same style as the favorites-only star when on), and its tooltip reads ""Show all""; when off, ""Show recently used"".
 - With no recent focuses, the grid shows: ""No recently used focuses yet. Focuses you create queries from will show here.""
 
 Notes:

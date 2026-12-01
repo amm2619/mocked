@@ -31,6 +31,8 @@
     --avatar-from: #81b6b6;
     --avatar-to: #0c3b3b;
     --star: #ffffff;
+    --toggle-on: #4db6ac;                     /* Recent / favorites filter when on: teal icon... */
+    --toggle-on-bg: rgba(77, 182, 172, 0.18); /* ...on a faint teal circle */
     --cta-bg: #2b7572;        /* Create query: opaque teal with cream text (4.6:1 contrast) */
     --cta-bg-hover: #2f7d79;
     --cta-border: #5aa7a3;    /* lighter edge so it stands out on the teal selected card */
@@ -107,7 +109,8 @@
   }
   :is(.filter-star, .filter-toggle) svg { width: 20px; height: 20px; }
   :is(.filter-star, .filter-toggle):hover { background: rgba(255, 255, 255, 0.08); }
-  :is(.filter-star, .filter-toggle)[aria-pressed="true"] { background: rgba(255, 255, 255, 0.16); }
+  .filter :is(.filter-star, .filter-toggle)[aria-pressed="true"] { color: var(--toggle-on); background: var(--toggle-on-bg); }
+  .filter :is(.filter-star, .filter-toggle)[aria-pressed="true"]:hover { background: rgba(77, 182, 172, 0.28); }
   .filter-star { margin-left: -4px; } /* keep the two quick filters together */
   .used-ago { display: none; margin-left: auto; align-self: center; padding-left: 8px; font-size: 12.5px; color: var(--text-muted); white-space: nowrap; }
   .grid.recent-mode .used-ago { display: inline; }
