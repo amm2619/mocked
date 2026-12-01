@@ -946,8 +946,8 @@
     const words = q.split(/\s+/).filter(Boolean); // every word must appear, in any order
     grid.classList.toggle("recent-mode", onlyRecent);
 
-    // Recent shows the most recently used first; otherwise the normal order.
-    const order = onlyRecent ? [...FOCI].sort((a, b) => (recent[b.id] || 0) - (recent[a.id] || 0)) : FOCI;
+    // Always alphabetical (the normal order), Recent included, like the rest of DX4.
+    const order = FOCI;
     const inDom = [...grid.querySelectorAll(":scope > .MuiCard-root")].map((c) => c.dataset.focus);
     if (order.some((f, i) => f.id !== inDom[i])) order.forEach((f) => grid.append(cards.get(f.id)));
 

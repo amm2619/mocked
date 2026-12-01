@@ -182,7 +182,7 @@ Acceptance criteria:
 - No new favorites storage is created.
 
 Notes:
-- Confirm the existing favorites API supports adding and removing favorites from the focus browser.
+- The existing favorites API already supports adding and removing favorites (confirmed by testing).
 
 See attached mockup.",focus-browser,backend,api,favorites
 16,1,Story,Recent button in the filter bar shows the user's recent focuses,"As a user, I want to jump back to the focuses I used in the last week.
@@ -190,7 +190,7 @@ See attached mockup.",focus-browser,backend,api,favorites
 Acceptance criteria:
 - A Recent button (clock icon) sits in the filter bar, just left of the favorites star.
 - Turning it on shows only the focuses in the user's Recent focuses: the same list as ""Recent focuses"" under the QUERY menu, which covers the last 7 days.
-- The most recently used focus is listed first.
+- Recent focuses are listed alphabetically, like the rest of DX4.
 - A focus counts as used when the user submits a query from it (existing DX4 behavior). Opening its details or its form does not count.
 - Focuses not used in the last 7 days drop out of Recent. Users who want to keep a focus handy should favorite it.
 - Recent belongs to the user's account (PKI login), so it is the same on any computer.
@@ -204,12 +204,12 @@ See attached mockup.",focus-browser,filter,recent,
 17,1,Task,Use the existing Recent focuses (QUERY menu) for the Recent button,"The QUERY menu already lists the user's ""Recent focuses"" (last 7 days, per account). The focus browser's Recent button must use that same list, not a new one.
 
 Acceptance criteria:
-- The focus browser reads the same Recent focuses the QUERY menu shows, including when each was last used, so it can list the most recent first.
+- The focus browser reads the same Recent focuses the QUERY menu shows.
 - After the user submits a query from a focus, it appears in Recent in both the QUERY menu and the focus browser.
 - No new storage for recent focuses is created.
 
 Notes:
-- Confirm the existing API returns the last-used time for each recent focus.
+- Open question: does the existing Recent focuses API return when each focus was last used? For now Recent is listed alphabetically like the rest of DX4, so the time is not needed.
 
 See attached mockup.",focus-browser,backend,api,recent
 18,1,Story,Filter drawer in the left toolbar to filter focuses by data source or tag,"As a user, I want a filter drawer so I can narrow the focuses by data source or tag.
