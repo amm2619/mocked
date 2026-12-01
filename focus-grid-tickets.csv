@@ -115,6 +115,7 @@ Acceptance criteria:
 - Clicking the info button on a card opens the details drawer for that focus.
 - Clicking anywhere else on the card also opens the drawer, except the tags, the star and Create query.
 - The drawer opens on the left, next to the icon rail, and the Details rail item is highlighted.
+- The details drawer and the Filters drawer are never shown at the same time: opening the details closes Filters, and opening Filters closes the details.
 - The grid reflows to make room (for example from 4 columns to 3).
 - Clicking another card or its info button switches the drawer to that focus.
 - The drawer closes with its X button, the Details rail item or the Esc key.
